@@ -1,3 +1,4 @@
+import { parseAppearancePx } from "./appearance-input";
 import {
   ItemView,
   requireApiVersion,
@@ -390,33 +391,40 @@ export class CodeEmbedSettings extends PluginSettingTab {
   }
 
   private pxField(
-    key: KeysOfType<number>,
-    name: string,
-    max: number,
-    min = 0,
+  key: KeysOfType<number>,
+  name: string,
+  max: number,
+  min = 0,
 ): SettingsRow {
+  const signed = min < 0;
   return {
     name,
-    desc: (min < 0 ? t("signedOffsetHelp") + " " : "") + t("zeroDefaultHelp") + " (" + min + "…" + max + " px)",
-    render: (row) => row.addText((field) => {
-const input = field.inputEl;
-input.type = "number";
-input.min = String(min);
-input.max = String(max);
-input.step = "1";
-input.setAttribute("aria-label", name);
-field.setValue(String(this.plugin.settings[key]));
-input.addEventListener("change", () => {
-  const parsed = input.value === "" ? 0 : input.valueAsNumber;
-  const value = Number.isFinite(parsed)
-    ? Math.max(min, Math.min(max, Math.round(parsed)))
-    : this.plugin.settings[key];
-  field.setValue(String(value));
-  void this.set(key, value);
-});
-    }),
+    desc: (signed ? t("signedOffsetHelp") + " (-16 / +16 px). " : "") +
+      t("zeroDefaultHelp") + " (" + min + "…" + max + " px)",
+    render: (row) => {
+      row.addText((field) => {
+        const input = field.inputEl;
+        input.inputMode = signed ? "text" : "numeric";
+        input.setAttribute("aria-label", name);
+        input.setAttribute("autocomplete", "off");
+        field.setPlaceholder(signed ? "-16 / +16" : "0");
+        field.setValue(String(this.plugin.settings[key]));
+        const commit = () => {
+          const current = this.plugin.settings[key];
+          const value = parseAppearancePx(input.value, min, max) ?? current;
+          field.setValue(String(value));
+          if (value !== current) void this.set(key, value);
+        };
+        input.addEventListener("blur", commit);
+        input.addEventListener("keydown", (event) => {
+          if (event.key !== "Enter" || event.isComposing) return;
+          event.preventDefault();
+          input.blur();
+        });
+      });
+    },
   };
-  }
+}
 
   private advancedGroup(refresh: () => void = () => this.refreshSettings()): SettingsGroup {
     const items: SettingsRow[] = [
@@ -437,14 +445,17 @@ input.addEventListener("change", () => {
     ];
     if (this.plugin.settings.showAdvancedAppearance) {
       items.push(
+        this.pxField("mobileTop", t("mobileTop"), 64, -64),
+        this.pxField("mobileBlockTop", t("mobileBlockTop"), 64, -64),
+        this.pxField("mobileButtonHeight", t("mobileButtonHeight"), 64),
+        this.pxField("mobileButtonPadding", t("mobileButtonPadding"), 24),
+        this.pxField("mobileNoteBottom", t("mobileNoteBottom"), 48),
         this.pxField("copyGutter", t("copyGutter"), 120),
         this.pxField("actionFont", t("actionFont"), 24),
         this.pxField("actionGap", t("actionGap"), 24),
         this.pxField("childIndent", t("childIndent"), 48),
         this.pxField("mobileTouch", t("mobileTouch"), 72),
         this.pxField("mobileGap", t("mobileGap"), 24),
-        this.pxField("mobileTop", t("mobileTop"), 64, -64),
-        this.pxField("mobileBlockTop", t("mobileBlockTop"), 64, -64),
         {
           name: t("resetAppearance"),
           desc: t("resetAppearanceHelp"),
@@ -460,6 +471,9 @@ input.addEventListener("change", () => {
                   mobileGap: 0,
                   mobileTop: 0,
                   mobileBlockTop: 0,
+                  mobileButtonHeight: 0,
+                  mobileButtonPadding: 0,
+                  mobileNoteBottom: 0,
                 });
                 await this.plugin.saveData(this.plugin.settings);
                 this.plugin.applyColors();

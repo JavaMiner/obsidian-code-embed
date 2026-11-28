@@ -186,5 +186,8 @@
   "resetAppearance": "Erweitertes Erscheinungsbild zurücksetzen",
   "resetAppearanceHelp": "Setzt alle Optionen des erweiterten Erscheinungsbilds auf ihre Standardwerte zurück.",
   "mobileBlockTop": "Vertikaler Versatz der Codeblockleiste auf Mobilgeräten (px)",
-  "signedOffsetHelp": "Negativ verschiebt nach oben, positiv nach unten."
+  "signedOffsetHelp": "Negativ verschiebt nach oben, positiv nach unten.",
+  "mobileButtonHeight": "Mindesthöhe der Leistenschaltflächen auf Mobilgeräten (px)",
+  "mobileButtonPadding": "Seitlicher Innenabstand der Leistenschaltflächen auf Mobilgeräten (px)",
+  "mobileNoteBottom": "Abstand unter der Notizleiste auf Mobilgeräten (px)"
 }

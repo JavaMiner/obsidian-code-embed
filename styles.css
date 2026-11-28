@@ -112,7 +112,7 @@ pre.ce-pre code.ce-hidden,
 }
 .is-mobile .ce-note-actions {
   /* Edge-to-edge Android themes can position the note beneath the floating view header. */
-  padding-block: calc(max(24px, env(safe-area-inset-top, 0px), var(--safe-area-inset-top, 0px)) + var(--view-header-height, 48px) + var(--ce-mobile-top, 0px)) var(--size-4-2);
+  padding-block: calc(max(24px, env(safe-area-inset-top, 0px), var(--safe-area-inset-top, 0px)) + var(--view-header-height, 48px) + var(--ce-mobile-top, 0px)) var(--ce-mobile-note-bottom, var(--size-4-2));
   padding-inline: var(--size-4-2);
 }
 .ce-note-root {
@@ -122,3 +122,8 @@ pre.ce-pre code.ce-hidden,
 }
 .ce-note-root .ce-action-label { overflow: hidden; text-overflow: ellipsis; }
 .is-mobile .ce-folder-with-action .nav-folder-title-content { flex: 1 1 auto; }
+
+.is-mobile :is(.ce-note-actions, .ce-bar, .ce-editor-actions) button {
+  min-height: var(--ce-mobile-button-height, var(--input-height, 32px));
+  padding-inline: var(--ce-mobile-button-padding-x, var(--size-4-3, 12px));
+}

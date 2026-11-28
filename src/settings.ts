@@ -48,6 +48,9 @@ export const DEFAULTS = {
   mobileGap: 0,
   mobileTop: 0,
   mobileBlockTop: 0,
+  mobileButtonHeight: 0,
+  mobileButtonPadding: 0,
+  mobileNoteBottom: 0,
 };
 
 export const COLOR_FALLBACK = {

@@ -186,5 +186,8 @@
   "resetAppearance": "Ripristina aspetto avanzato",
   "resetAppearanceHelp": "Ripristina il valore predefinito di tutte le opzioni di aspetto avanzato.",
   "mobileBlockTop": "Spostamento verticale della barra del blocco di codice su mobile (px)",
-  "signedOffsetHelp": "Un valore negativo sposta verso l’alto, uno positivo verso il basso."
+  "signedOffsetHelp": "Un valore negativo sposta verso l’alto, uno positivo verso il basso.",
+  "mobileButtonHeight": "Altezza minima dei pulsanti della barra su mobile (px)",
+  "mobileButtonPadding": "Spaziatura interna laterale dei pulsanti della barra su mobile (px)",
+  "mobileNoteBottom": "Spazio sotto la barra della nota su mobile (px)"
 }

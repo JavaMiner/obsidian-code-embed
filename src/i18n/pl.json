@@ -186,5 +186,8 @@
   "resetAppearance": "Przywróć zaawansowany wygląd",
   "resetAppearanceHelp": "Przywraca wartości domyślne wszystkich opcji zaawansowanego wyglądu.",
   "mobileBlockTop": "Pionowe przesunięcie paska bloku kodu na telefonie (px)",
-  "signedOffsetHelp": "Wartość ujemna przesuwa pasek w górę, dodatnia w dół."
+  "signedOffsetHelp": "Wartość ujemna przesuwa pasek w górę, dodatnia w dół.",
+  "mobileButtonHeight": "Minimalna wysokość przycisków paska na telefonie (px)",
+  "mobileButtonPadding": "Wewnętrzny odstęp po bokach przycisków paska na telefonie (px)",
+  "mobileNoteBottom": "Odstęp pod paskiem notatki na telefonie (px)"
 }
