@@ -380,6 +380,9 @@ class CodeEmbedPlugin extends Plugin {
       "--ce-mobile-gap",
       "--ce-mobile-top",
       "--ce-mobile-block-top",
+      "--ce-mobile-button-height",
+      "--ce-mobile-button-padding-x",
+      "--ce-mobile-note-bottom",
     ].forEach((p) => st.removeProperty(p));
   }
 
@@ -418,6 +421,9 @@ class CodeEmbedPlugin extends Plugin {
     setPx("--ce-mobile-gap", s.mobileGap);
     setColor("--ce-mobile-top", s.mobileTop ? s.mobileTop + "px" : null);
     setColor("--ce-mobile-block-top", s.mobileBlockTop ? s.mobileBlockTop + "px" : null);
+    setPx("--ce-mobile-button-height", Math.min(64, s.mobileButtonHeight));
+    setPx("--ce-mobile-button-padding-x", Math.min(24, s.mobileButtonPadding));
+    setPx("--ce-mobile-note-bottom", Math.min(48, s.mobileNoteBottom));
   }
 
   applySettings(key: keyof Settings | "all") {

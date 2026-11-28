@@ -186,5 +186,8 @@
   "resetAppearance": "Reset advanced appearance",
   "resetAppearanceHelp": "Restores the default value of every advanced appearance setting.",
   "mobileBlockTop": "Mobile code-block toolbar offset (px)",
-  "signedOffsetHelp": "Negative moves it up; positive moves it down."
+  "signedOffsetHelp": "Negative moves it up; positive moves it down.",
+  "mobileButtonHeight": "Mobile toolbar button minimum height (px)",
+  "mobileButtonPadding": "Mobile toolbar button side padding (px)",
+  "mobileNoteBottom": "Spacing below mobile note toolbar (px)"
 }

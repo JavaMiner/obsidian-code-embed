@@ -186,5 +186,8 @@
   "resetAppearance": "Geavanceerd uiterlijk herstellen",
   "resetAppearanceHelp": "Zet alle opties voor geavanceerd uiterlijk terug op de standaardwaarden.",
   "mobileBlockTop": "Verticale verschuiving van de codeblokbalk op mobiel (px)",
-  "signedOffsetHelp": "Negatief verplaatst omhoog, positief omlaag."
+  "signedOffsetHelp": "Negatief verplaatst omhoog, positief omlaag.",
+  "mobileButtonHeight": "Minimale hoogte van werkbalkknoppen op mobiel (px)",
+  "mobileButtonPadding": "Binnenruimte aan de zijkanten van werkbalkknoppen op mobiel (px)",
+  "mobileNoteBottom": "Ruimte onder de notitiebalk op mobiel (px)"
 }

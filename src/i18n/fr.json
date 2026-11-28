@@ -186,5 +186,8 @@
   "resetAppearance": "Réinitialiser l’apparence avancée",
   "resetAppearanceHelp": "Rétablit la valeur par défaut de toutes les options d’apparence avancée.",
   "mobileBlockTop": "Décalage vertical de la barre du bloc de code sur mobile (px)",
-  "signedOffsetHelp": "Une valeur négative décale vers le haut, une valeur positive vers le bas."
+  "signedOffsetHelp": "Une valeur négative décale vers le haut, une valeur positive vers le bas.",
+  "mobileButtonHeight": "Hauteur minimale des boutons de barre sur mobile (px)",
+  "mobileButtonPadding": "Marge intérieure latérale des boutons de barre sur mobile (px)",
+  "mobileNoteBottom": "Espacement sous la barre de note sur mobile (px)"
 }

@@ -447,6 +447,9 @@ export class CodeEmbedSettings extends PluginSettingTab {
       items.push(
         this.pxField("mobileTop", t("mobileTop"), 64, -64),
         this.pxField("mobileBlockTop", t("mobileBlockTop"), 64, -64),
+        this.pxField("mobileButtonHeight", t("mobileButtonHeight"), 64),
+        this.pxField("mobileButtonPadding", t("mobileButtonPadding"), 24),
+        this.pxField("mobileNoteBottom", t("mobileNoteBottom"), 48),
         this.pxField("copyGutter", t("copyGutter"), 120),
         this.pxField("actionFont", t("actionFont"), 24),
         this.pxField("actionGap", t("actionGap"), 24),
@@ -468,6 +471,9 @@ export class CodeEmbedSettings extends PluginSettingTab {
                   mobileGap: 0,
                   mobileTop: 0,
                   mobileBlockTop: 0,
+                  mobileButtonHeight: 0,
+                  mobileButtonPadding: 0,
+                  mobileNoteBottom: 0,
                 });
                 await this.plugin.saveData(this.plugin.settings);
                 this.plugin.applyColors();
