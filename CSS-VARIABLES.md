@@ -57,3 +57,5 @@ Code Embed stylizuje się w `styles.css`. Poniższe zmienne można nadpisać w s
 ## Pionowe przesunięcie pasków na urządzeniach mobilnych / Mobile toolbar offsets
 
 `--ce-mobile-top` — górny pasek notatki / note toolbar. `--ce-mobile-block-top` — pasek bloku kodu w edytorze i widoku czytania / code-block toolbar in editor and reading view. Zakres / range: −64…64 px; −16 przesuwa w górę / moves up, +16 w dół / moves down, 0 przywraca domyślne położenie / restores default.
+
+W ustawieniach wpisz `-16` lub `+16` i naciśnij Enter albo stuknij poza polem. / In settings, type `-16` or `+16` and press Enter or tap outside the field.
