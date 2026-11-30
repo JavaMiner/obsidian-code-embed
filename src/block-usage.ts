@@ -1,57 +1,96 @@
-import { findFences, frontmatterEnd, noteReferences } from "./action-markdown";
-import { fragmentLines } from "./fragments";
+import { noteReferences } from "./action-markdown";
+import { parseRef, fragmentLines, tagOffsets } from "./fragments";
 import { systemKey } from "./system-variables";
 
+export type UsageScope = "local" | "external" | "package";
+export interface Citation {
+  selector: string;
+  scope: UsageScope;
+}
 export interface UsageBlock {
+  from: number;
+  to: number;
   start: number;
   end: number;
   imports: boolean;
   exports: boolean;
+  local: boolean;
+  scope: UsageScope;
 }
-
-/** Count each fence or prose paragraph once per direction, even with repeated references. */
-export function blockUsage(source: string, externalSelectors: Iterable<string>) {
-  const lines = source.split("\n");
-  const fences = new Map(findFences(source).map((f) => [f.line, f]));
-  const blocks: UsageBlock[] = [];
-  let line = source.slice(0, frontmatterEnd(source)).split("\n").length - 1;
-  while (line < lines.length) {
-    const start = line;
-    const fence = fences.get(line);
-    if (fence) {
-      const text = source.slice(fence.start, fence.end).replace(/\n$/, "");
-      line += text.split("\n").length;
+export function blockUsage(
+  source: string,
+  externalSelectors: Iterable<string | Citation>,
+  scopeOf: (name: string) => UsageScope = () => "external",
+) {
+  const offsets = [0];
+  for (let i = 0; i < source.length; i++) if (source[i] === "\n") offsets.push(i + 1);
+  function lineAt(pos: number) {
+    let lo = 0,
+      hi = offsets.length;
+    while (lo + 1 < hi) {
+      const mid = (lo + hi) >>> 1;
+      if (offsets[mid] <= pos) lo = mid;
+      else hi = mid;
+    }
+    return lo;
+  }
+  const result: UsageBlock[] = [];
+  function add(from: number, to: number, imports: boolean, scope: UsageScope) {
+    result.push({
+      from,
+      to,
+      start: lineAt(from),
+      end: lineAt(Math.max(from, to - 1)) + 1,
+      imports,
+      exports: !imports,
+      local: scope === "local",
+      scope,
+    });
+  }
+  function target(selector: string, scope: UsageScope, text = source, base = 0) {
+    const tag = /^<<?([\w:.-]+)>>?$/.exec(selector);
+    let from, to;
+    if (tag) {
+      const span = tagOffsets(text, tag[1]);
+      from = span.from;
+      to = span.to;
     } else {
-      line++;
-      if (!lines[start].trim()) continue;
-      while (
-        line < lines.length &&
-        lines[line].trim() &&
-        !fences.has(line) &&
-        !/^ {0,3}#{1,6}\s/.test(lines[line])
-      )
-        line++;
+      const span = fragmentLines(text, selector);
+      const lines =
+        text === source ? offsets : [0, ...Array.from(text.matchAll(/\n/g), (m) => m.index + 1)];
+      from = lines[span.start] ?? text.length;
+      to = lines[span.end] !== undefined ? Math.max(from, lines[span.end] - 1) : text.length;
     }
-    blocks.push({ start, end: line, imports: false, exports: false });
+    add(base + from, base + to, false, scope);
   }
-  let offset = 0,
-    number = 0,
-    block = 0;
-  for (const ref of noteReferences(source)) {
-    if (systemKey(ref.ref)) continue;
-    for (; offset < ref.from; offset++) if (source.charCodeAt(offset) === 10) number++;
-    while (block < blocks.length && blocks[block].end <= number) block++;
-    if (blocks[block] && blocks[block].start <= number) blocks[block].imports = true;
-  }
-  for (const selector of new Set(externalSelectors)) {
-    let span;
+  for (const match of noteReferences(source)) {
+    if (systemKey(match.ref)) continue;
+    const p = parseRef(match.ref),
+      scope = p.name === "." ? "local" : scopeOf(p.name);
+    add(match.from, match.to, true, scope);
+    if (scope !== "local") continue;
     try {
-      span = fragmentLines(source, selector);
+      if (match.local !== null && !/^\d+-/.test(p.range)) {
+        const base = match.sectionStart;
+        try {
+          target(p.range, "local", match.local, base);
+          continue;
+        } catch {
+          /* Try the enclosing note. */
+        }
+      }
+      target(p.range, "local");
     } catch {
-      continue;
+      /* An unresolved selector has no target to mark. */
     }
-    for (const block of blocks)
-      if (block.start < span.end && span.start < block.end) block.exports = true;
   }
-  return blocks.filter((b) => b.imports || b.exports);
+  for (const selector of externalSelectors) {
+    try {
+      if (typeof selector === "string") target(selector, "external");
+      else target(selector.selector, selector.scope);
+    } catch {
+      /* Missing target. */
+    }
+  }
+  return result;
 }

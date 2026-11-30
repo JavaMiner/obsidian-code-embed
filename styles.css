@@ -152,16 +152,21 @@ pre.ce-pre code.ce-hidden,
 .ce-note-actions [data-action="permanent"]:disabled .ce-action-label { display: none; }
 .ce-usage-count { margin-inline-start: .3em; font-variant-numeric: tabular-nums; }
 .ce-note-actions [aria-pressed="true"] { box-shadow: inset 0 0 0 1px var(--interactive-accent); }
-.ce-show-usage .ce-marker-preview-content [data-ce-import-block],
-.ce-usage-import { --ce-usage-color: var(--color-blue, #558fdb); }
-.ce-usage-export { --ce-usage-color: var(--color-orange, #da942c); }
-.ce-show-usage .ce-marker-preview-content [data-ce-import-block],
-.view-content :is(.ce-usage-import, .ce-usage-export),
-.markdown-rendered :is(.ce-usage-import, .ce-usage-export) > pre {
-  box-shadow: inset 3px 0 var(--ce-usage-color);
-  background-color: color-mix(in srgb, var(--ce-usage-color) 15%, transparent);
+
+
+.ce-show-usage .ce-usage-external { --ce-marker-ink: var(--ce-usage-external, #558fdb); }
+.ce-show-usage .ce-usage-local { --ce-marker-ink: var(--ce-usage-local, #58b891); }
+.ce-show-usage .ce-usage-package { --ce-marker-ink: var(--ce-usage-package, #da942c); }
+.ce-focused-reference { --ce-marker-ink: var(--ce-err-text, var(--text-error)); }
+.ce-show-usage :is(.ce-usage-external,.ce-usage-local,.ce-usage-package), .ce-focused-reference {
+  background-color: color-mix(in srgb, var(--ce-marker-ink) 45%, transparent);
+  border-radius: 2px;
 }
-.view-content .ce-usage-import.ce-usage-export,
-.markdown-rendered .ce-usage-import.ce-usage-export > pre {
-  box-shadow: inset 3px 0 var(--color-blue, #558fdb), inset -3px 0 var(--color-orange, #da942c);
+@media (prefers-reduced-motion: no-preference) {
+  .ce-focused-reference, .ce-show-usage :is(.ce-usage-external,.ce-usage-local,.ce-usage-package) {
+    animation: ce-marker-blink 450ms ease-in-out 2;
+  }
+}
+@keyframes ce-marker-blink {
+  50% { background-color: color-mix(in srgb, var(--ce-marker-ink) 90%, transparent); }
 }

@@ -364,6 +364,9 @@ export class CodeEmbedSettings extends PluginSettingTab {
           this.color("cErrBorder", t("cErrBorder"), t("cErrBorderHelp")),
           this.color("cErrBg", t("cErrBg"), t("cErrBgHelp")),
           this.slider("cErrBgAlpha", t("cErrBgAlpha"), t("cErrBgAlphaHelp"), 0, 100, 5),
+          this.color("usageExternal", t("usageExternal"), ""),
+          this.color("usageLocal", t("usageLocal"), ""),
+          this.color("usagePackage", t("usagePackage"), ""),
           this.color("cErrText", t("cErrText"), t("cErrTextHelp")),
           this.color("cTreeTag", t("cTreeTag"), t("cTreeTagHelp")),
           this.color("cTreeImport", t("cTreeImport"), t("cTreeImportHelp")),
@@ -537,12 +540,8 @@ export class BrokenModal extends Modal {
       const row = box.createDiv({ cls: "ce-broken-row" });
       row.createDiv({ cls: "ce-broken-path", text: b.file.path + " : L" + (b.line + 1) });
       this.plugin.renderPackageLink(row, b.file);
-      row.createEl("code", { text: formatEmbed(b.ref) });
+      this.plugin.brokenLink(row, b, () => this.close());
       row.createDiv({ cls: "ce-broken-why", text: b.why });
-      row.onclick = () => {
-        this.close();
-        this.plugin.goTo(b.file, b.line, b.ch).catch(console.error);
-      };
     }
     new Setting(contentEl)
       .addButton((btn) =>

@@ -32,6 +32,8 @@ import type { EditorView } from "@codemirror/view";
 import {
   refreshEditor,
   usageDecorations,
+  focusReference,
+  referenceFocusDecoration,
   createCodeBlockExtension,
   createMarkdownExtension,
   createLinkNavigationExtension,
@@ -74,7 +76,6 @@ import {
   applyArgs,
   parseRef,
   isNativeHeading,
-  formatEmbed,
   normalizeTitle,
   fenceAware,
   slice,
@@ -197,6 +198,7 @@ class CodeEmbedPlugin extends Plugin {
 
     this.registerEditorExtension([
       usageDecorations(),
+      referenceFocusDecoration(),
       createCodeBlockExtension(this),
       createMarkdownExtension(this),
       createLinkNavigationExtension(this),
@@ -372,6 +374,9 @@ class CodeEmbedPlugin extends Plugin {
       "--ce-widget-bg",
       "--ce-err-border",
       "--ce-err-bg",
+      "--ce-usage-external",
+      "--ce-usage-local",
+      "--ce-usage-package",
       "--ce-err-text",
       "--ce-tag",
       "--ce-import",
@@ -411,6 +416,9 @@ class CodeEmbedPlugin extends Plugin {
     setColor("--ce-widget-bg", s.cWidgetBg ? rgba(s.cWidgetBg, s.cWidgetBgAlpha) : "");
     setColor("--ce-err-border", s.cErrBorder);
     setColor("--ce-err-bg", s.cErrBg ? rgba(s.cErrBg, s.cErrBgAlpha) : "");
+    setColor("--ce-usage-external", s.usageExternal);
+    setColor("--ce-usage-local", s.usageLocal);
+    setColor("--ce-usage-package", s.usagePackage);
     setColor("--ce-err-text", s.cErrText);
     setColor("--ce-package-color", s.packageColor);
     setColor("--ce-tag", s.cTreeTag);
@@ -566,6 +574,10 @@ class CodeEmbedPlugin extends Plugin {
     const editor = this.app.workspace.getActiveViewOfType(MarkdownView)?.editor;
     if (Platform.isMobile && editor?.hasFocus()) {
       const message = createFragment();
+      for (const entry of fresh.slice(0, 3)) {
+        const row = message.createDiv();
+        this.brokenLink(row, entry, () => notice.hide());
+      }
       const details = message.createEl("button", { text: t("broken") + " (" + fresh.length + ")" });
       const notice = new Notice(message, 8000);
       details.onclick = () => {
@@ -1011,6 +1023,7 @@ class CodeEmbedPlugin extends Plugin {
     local: string | null = null,
     root = this.packages().root(sourcePath),
     rules: ExpansionRules = {},
+    project?: (from: number, to: number, value: string, ref: string | null) => void,
   ): Promise<string> {
     const re = REF_RE();
     const parts = [];
@@ -1018,12 +1031,20 @@ class CodeEmbedPlugin extends Plugin {
       m;
     while ((m = re.exec(text)) !== null) {
       parts.push(text.slice(last, m.index));
+      project?.(last, m.index, parts[parts.length - 1], null);
       if (m.groups!.esc) parts.push(m.groups!.all);
       else
         parts.push(await this.resolve(m.groups!.ref, sourcePath, stack, mark, local, root, rules));
+      project?.(
+        m.index,
+        re.lastIndex,
+        parts[parts.length - 1],
+        m.groups!.esc ? null : m.groups!.ref,
+      );
       last = re.lastIndex;
     }
     parts.push(text.slice(last));
+    project?.(last, text.length, text.slice(last), null);
     return parts.join("");
   }
 
@@ -1322,7 +1343,17 @@ class CodeEmbedPlugin extends Plugin {
     return n.file.basename + (n.range ? (n.range.startsWith("#") ? n.range : ":" + n.range) : "");
   }
 
-  async goTo(file: TFile, line: number, ch: number) {
+  brokenLink(row: HTMLElement | DocumentFragment, entry: BrokenReference, close?: () => void) {
+    const link = row.createEl("a", { cls: "ce-link", text: "![" + entry.ref + "]", href: "#" });
+    link.title = entry.file.path + " · L" + (entry.line + 1);
+    link.onclick = (event) => {
+      event.preventDefault();
+      event.stopPropagation();
+      close?.();
+      void this.goTo(entry.file, entry.line, entry.ch, entry.ref).catch(console.error);
+    };
+  }
+  async goTo(file: TFile, line: number, ch: number, brokenRef?: string) {
     const ws = this.app.workspace;
     let leaf: WorkspaceLeaf | null = null;
     ws.iterateAllLeaves((l) => {
@@ -1338,9 +1369,25 @@ class CodeEmbedPlugin extends Plugin {
     }
     window.setTimeout(() => {
       const ed = view.editor;
-      if (!ed) return;
+      if (!ed || view.file?.path !== file.path) return;
       const last = Math.max(0, ed.lineCount() - 1);
       const pos = { line: Math.min(line, last), ch: ch || 0 };
+      if (brokenRef !== undefined) {
+        const cm = (ed as Editor & { cm?: EditorView }).cm;
+        const offset = ed.posToOffset(pos);
+        const nearest = Array.from(noteReferences(ed.getValue()))
+          .filter((m) => m.ref === brokenRef)
+          .sort((a, b) => Math.abs(a.from - offset) - Math.abs(b.from - offset))[0];
+        if (cm && nearest) {
+          cm.focus();
+          cm.dispatch({
+            selection: { anchor: nearest.from, head: nearest.to },
+            effects: focusReference.of({ from: nearest.from, to: nearest.to }),
+            scrollIntoView: true,
+          });
+          return;
+        }
+      }
       ed.setCursor(pos);
       ed.scrollIntoView({ from: pos, to: pos }, true);
       ed.focus();
@@ -1608,9 +1655,8 @@ class CodeEmbedPlugin extends Plugin {
       for (const e of g.list) {
         const row = kids.createDiv({ cls: "ce-native-row ce-error-row" });
         row.createSpan({ cls: "ce-chip", text: "L" + (e.line + 1) });
-        row.createEl("code", { text: formatEmbed(e.ref) });
+        this.brokenLink(row, e);
         row.createSpan({ cls: "ce-err", text: e.why });
-        row.onclick = () => this.goTo(e.file, e.line, e.ch);
       }
       upd();
     }
@@ -1835,10 +1881,20 @@ class CodeEmbedPlugin extends Plugin {
       const kind = blockKind(lang);
       const showActions = selectedKinds(this.settings.blockActionKinds).has(kind);
       const autoView = kind === "ce";
-      if (!showActions && !autoView && !hasEmbed(raw)) continue;
+      if (!showActions && !autoView && !hasEmbed(raw)) {
+        this.actions.usage.mapCode(code, raw, [], ctx.getSectionInfo?.(el)?.lineStart);
+        continue;
+      }
       pre.dataset.ce = "1";
+      const segments: { from: number; to: number; value: string; ref: string | null }[] = [];
       const expanded = hasEmbed(raw)
-        ? applyArgs(await this.expand(raw, path, [], false, raw), [], false)
+        ? applyArgs(
+            await this.expand(raw, path, [], false, raw, undefined, {}, (from, to, value, ref) =>
+              segments.push({ from, to, value: applyArgs(value, [], false), ref }),
+            ),
+            [],
+            false,
+          )
         : raw;
 
       if (!autoView && expanded !== raw) {
@@ -1851,6 +1907,7 @@ class CodeEmbedPlugin extends Plugin {
         if (rendered) code.replaceChildren(...rendered.childNodes);
         else code.textContent = expanded;
       }
+      this.actions.usage.mapCode(code, raw, segments, ctx.getSectionInfo?.(el)?.lineStart);
       let box: HTMLElement | null = null;
       const owner = new MarkdownRenderChild(pre);
       ctx.addChild(owner);
@@ -1893,6 +1950,7 @@ class CodeEmbedPlugin extends Plugin {
   ) {
     if (el.dataset.ce) return;
     el.dataset.ce = "1";
+    el.dataset.ceRef = ref;
     el.dataset.ceRendered = "1";
     el.classList.remove("internal-embed", "markdown-embed", "is-unresolved", "embed-block");
     el.classList.add("ce-inline-render", "markdown-rendered");
@@ -1938,12 +1996,10 @@ class CodeEmbedPlugin extends Plugin {
         const projected = isTagReference(ref) ? match[0].replace(/<[\w:.-]+>/, "") : match[0];
         if (projected !== match[0]) stripped.add(projected);
         if (!originals.has(projected)) originals.set(projected, []);
-        originals
-          .get(projected)!
-          .push({
-            ref,
-            literal: isQuotedTag(prose, match.index, match.index + match[0].length, ref),
-          });
+        originals.get(projected)!.push({
+          ref,
+          literal: isQuotedTag(prose, match.index, match.index + match[0].length, ref),
+        });
       }
     }
 
@@ -2045,6 +2101,7 @@ class CodeEmbedPlugin extends Plugin {
         }
         if (inlineCode || quoted || systemKey(ref)) {
           host.dataset.ceRendered = "1";
+          host.dataset.ceRef = ref;
           host.setText(await this.resolve(ref, path));
         } else await this.renderMarkdownRef(host, ref, path, ctx);
       }

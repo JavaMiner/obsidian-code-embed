@@ -34,6 +34,21 @@ import { renderErrorsInText } from "./render-errors";
 type WidgetElement = HTMLElement & { ceOwner?: Component | null; ceToken?: object | null };
 
 export const refresh = StateEffect.define();
+export const focusReference = StateEffect.define<{ from: number; to: number }>();
+export function referenceFocusDecoration() {
+  return StateField.define<DecorationSet>({
+    create: () => Decoration.none,
+    update(value, tr) {
+      for (const e of tr.effects)
+        if (e.is(focusReference))
+          return Decoration.set([
+            Decoration.mark({ class: "ce-focused-reference" }).range(e.value.from, e.value.to),
+          ]);
+      return value.map(tr.changes);
+    },
+    provide: (field) => EditorView.decorations.from(field),
+  });
+}
 export const showUsage = StateEffect.define<readonly UsageBlock[]>();
 const deferredRefresh = new WeakSet<EditorView>();
 
@@ -54,14 +69,11 @@ export function usageDecorations() {
         if (!effect.is(showUsage)) continue;
         const ranges = [];
         for (const block of effect.value) {
-          const cls = [block.imports && "ce-usage-import", block.exports && "ce-usage-export"]
-            .filter(Boolean)
-            .join(" ");
-          const deco = Decoration.line({ class: cls });
-          for (let i = block.start; i < Math.min(block.end, tr.state.doc.lines); i++)
-            ranges.push(deco.range(tr.state.doc.line(i + 1).from));
+          const cls = "ce-usage-" + block.scope;
+          if (block.to > block.from && block.to <= tr.state.doc.length)
+            ranges.push(Decoration.mark({ class: cls }).range(block.from, block.to));
         }
-        return Decoration.set(ranges);
+        return Decoration.set(ranges, true);
       }
       return value.map(tr.changes);
     },
@@ -92,6 +104,9 @@ class EmbedWidget extends WidgetType {
   toDOM() {
     const s: WidgetElement = createSpan();
     s.className = "ce-widget";
+    s.dataset.ceRef = this.ref;
+    s.className +=
+      " ce-usage-" + this.plugin.actions.usage.scopeOf(parseRef(this.ref).name, this.path);
     s.textContent = "…";
     const path = this.path;
     const owner = this.plugin.addChild(new Component());
@@ -323,6 +338,9 @@ export class MarkdownEmbedWidget extends WidgetType {
   toDOM(view: EditorView) {
     const el: WidgetElement = createEl(this.block ? "div" : "span");
     el.className = "ce-inline-render markdown-rendered";
+    el.dataset.ceRef = this.ref;
+    el.className +=
+      " ce-usage-" + this.plugin.actions.usage.scopeOf(parseRef(this.ref).name, this.path);
     el.dataset.ceRendered = "1";
     const owner = this.plugin.addChild(new Component());
     el.ceOwner = owner;

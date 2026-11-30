@@ -197,5 +197,8 @@
   "blockContentGapHelp": "Abstand zwischen Leiste und erster Codezeile (0–120 px).",
   "noteToolbarTopHelp": "Zusätzlicher Abstand unter dem Notizkopf (0–120 px).",
   "highlight": "Markieren",
-  "highlightCounts": "Blöcke mit Importen (blau): {imports}. In anderen Notizen verwendete Blöcke (bernsteinfarben): {exports}."
+  "highlightCounts": "Verweise in dieser Notiz: {imports}. Zitate dieser Notiz oder ihrer Teile: {exports}.",
+  "usageExternal": "Markierung: externe Notiz",
+  "usageLocal": "Markierung: aktuelle Notiz",
+  "usagePackage": "Markierung: andere Notiz im Paket"
 }

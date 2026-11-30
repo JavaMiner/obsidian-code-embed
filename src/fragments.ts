@@ -223,7 +223,7 @@ function lineRange(text: string, a: string, b: string) {
   return { start: from - 1, end: to };
 }
 
-function tagOffsets(text: string, tag: string) {
+export function tagOffsets(text: string, tag: string) {
   const open = "<" + tag + ">",
     close = "</" + tag + ">";
   // Keep offsets into the original text while excluding tag names inside references.
