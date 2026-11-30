@@ -158,7 +158,10 @@ test("only note actions offer a snapshot, enabled when references exist", () => 
         ? ["copy", "view", "actionSettings"]
         : ["copy", "view", "highlight", "permanent", "actionSettings"],
     );
-    if (hasRefs !== undefined) assert.equal(buttons.get("permanent")?.disabled, !hasRefs);
+    if (hasRefs !== undefined) {
+      assert.equal(buttons.get("permanent")?.disabled, !hasRefs);
+      assert.equal(buttons.get("highlight")?.disabled, true);
+    }
   }
 });
 

@@ -73,7 +73,7 @@ export function actionBar(
       button.setAttribute("aria-pressed", "false");
       button.createSpan({ cls: "ce-usage-count", text: "0/0" });
     }
-    button.disabled = action === "permanent" && !noteHasReferences;
+    button.disabled = action === "highlight" || (action === "permanent" && !noteHasReferences);
     let busy = false;
     button.onmousedown = (event) => event.preventDefault();
     button.onclick = (event) => {
@@ -112,7 +112,14 @@ export class NoteActions {
     if (!view.file) return;
     const cm =
       view.getMode() === "source" ? (view.editor as Editor & { cm?: EditorView }).cm : undefined;
-    return this.usage.sync(bar, view.contentEl, view.file.path, source, cm, toggle);
+    return this.usage.sync(
+      bar,
+      view.contentEl,
+      view.file.path,
+      cm?.state.doc.toString() ?? source.replace(/\r\n/g, "\n"),
+      cm,
+      toggle,
+    );
   }
 
   private get workspace() {

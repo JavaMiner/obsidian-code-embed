@@ -75,6 +75,7 @@ import {
   markErrors,
   hasErrors,
   applyArgs,
+  argumentTokens,
   parseRef,
   isNativeHeading,
   normalizeTitle,
@@ -1908,9 +1909,30 @@ class CodeEmbedPlugin extends Plugin {
       const segments: { from: number; to: number; value: string; ref: string | null }[] = [];
       const expanded = hasEmbed(raw)
         ? applyArgs(
-            await this.expand(raw, path, [], false, raw, undefined, {}, (from, to, value, ref) =>
-              segments.push({ from, to, value: applyArgs(value, [], false), ref }),
-            ),
+            await this.expand(raw, path, [], false, raw, undefined, {}, (from, to, value, ref) => {
+              if (ref || value.length !== to - from) {
+                segments.push({ from, to, value: applyArgs(value, [], false), ref });
+                return;
+              }
+              let start = 0;
+              for (const token of value.matchAll(argumentTokens())) {
+                if (!token[1]) continue;
+                segments.push({
+                  from: from + start,
+                  to: from + token.index,
+                  value: value.slice(start, token.index),
+                  ref: null,
+                });
+                start = token.index + token[0].length;
+                segments.push({
+                  from: from + token.index,
+                  to: from + start,
+                  value: token[2],
+                  ref: null,
+                });
+              }
+              segments.push({ from: from + start, to, value: value.slice(start), ref: null });
+            }),
             [],
             false,
           )
@@ -2157,7 +2179,11 @@ class CodeEmbedPlugin extends Plugin {
   onClick(e: MouseEvent) {
     const target = e.targetNode;
     if (!target?.instanceOf(Element)) return;
-    const ref = target.closest<HTMLElement>(".ce-fragment-boundary,[data-ce-ref]");
+    const ref =
+      target.closest<HTMLElement>(".ce-fragment-boundary,[data-ce-ref]") ??
+      target.closest<HTMLElement>(
+        ".ce-show-usage :is(.ce-usage-local,.ce-usage-external,.ce-usage-package)",
+      );
     if (ref && !target.closest("a,button")) {
       const pane = ref.closest(".view-content");
       pane?.querySelector(".ce-clicked-fragment")?.classList.remove("ce-clicked-fragment");

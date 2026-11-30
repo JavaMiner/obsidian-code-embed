@@ -115,6 +115,8 @@ export class UsageDisplay {
     };
     const btn = bar.querySelector<HTMLButtonElement>('[data-action="highlight"]');
     if (!btn) return;
+    btn.disabled = counts.imports === 0 && counts.exports === 0;
+    if (btn.disabled) display.active = false;
     btn.setAttribute("aria-pressed", String(display.active));
     btn.title = t("highlightCounts", counts);
     btn.setAttribute("aria-label", t("highlight") + " · " + btn.title);
@@ -172,8 +174,9 @@ export class UsageDisplay {
         if (length > 0) {
           const span = frag.createSpan({ text: node.data.slice(at, at + length) });
           if (line !== undefined) span.dataset.ceCodeLine = String(line + 1);
-          span.dataset.ceOffset = String(piece.ref ? piece.from : piece.from + used);
-          span.dataset.ceEnd = String(piece.ref ? piece.to : piece.from + used + length);
+          const atomic = !!piece.ref || piece.to - piece.from !== piece.value.length;
+          span.dataset.ceOffset = String(atomic ? piece.from : piece.from + used);
+          span.dataset.ceEnd = String(atomic ? piece.to : piece.from + used + length);
           if (piece.ref && !systemKey(piece.ref)) {
             span.dataset.ceRef = piece.ref;
             const group = groups.get(index) ?? [];
