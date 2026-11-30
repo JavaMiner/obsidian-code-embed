@@ -10,8 +10,9 @@ export interface Fence {
   language: string;
 }
 
+// Match single-bracket embeds. Existing named selectors with :# or :< remain readable.
 export function canonicalReferences() {
-  return /(?<esc>\\)?(?<all>!\[(?!\s*(?:\.\s*(?:[:\]]|$)|:))(?<ref>(?:\s*[#<][^[\]\r\n]*|[^[\]:#\r\n]+(?::[^[\]\r\n]+)?))\](?![[(\]]))/g;
+  return /(?<esc>\\)?(?<all>!\[(?!\s*\.\s*[:#<\]])(?<ref>(?:[^[\]:#<\r\n]*(?:[#<][^[\]\r\n]+|:\d+-(?:-\d+|\d*))|[^[\]:#<\r\n]+(?::[#<][^[\]\r\n]+)?))\](?![[(\]]))/g;
 }
 
 export function blockKind(language: string) {
@@ -31,7 +32,7 @@ export function selectedKinds(setting: string) {
   );
 }
 
-function frontmatterEnd(source: string) {
+export function frontmatterEnd(source: string) {
   const match = /^(?:\uFEFF)?---[ \t]*\r?\n[\s\S]*?^(?:---|\.\.\.)[ \t]*(?:\r?\n|$)/m.exec(source);
   return match?.index === 0 ? match[0].length : 0;
 }
@@ -104,7 +105,11 @@ function inlineCodeSpans(text: string) {
 }
 
 export function isTagReference(ref: string) {
-  return /^(?:[^:#<>]+:)?\s*(?:<<[\w:.-]+>>|<[\w:.-]+>)(?:\([\s\S]*\))?$/.test(ref.trim());
+  return /^(?:[^:#<>]+:?)?\s*(?:<<[\w:.-]+>>|<[\w:.-]+>)(?:\([\s\S]*\))?$/.test(ref.trim());
+}
+
+export function isQuotedTag(text: string, from: number, to: number, ref: string) {
+  return isTagReference(ref) && /['‘’]/.test(text.charAt(from - 1)) && /['’]/.test(text.charAt(to));
 }
 
 export function* referencesIn(text: string, prose = false) {
@@ -118,6 +123,7 @@ export function* referencesIn(text: string, prose = false) {
     if (inlineCode && !isTagReference(match.groups!.ref)) continue;
     yield {
       inlineCode,
+      quotedTag: isQuotedTag(text, match.index, match.index + match[0].length, match.groups!.ref),
       ref: match.groups!.ref,
       from: match.index,
       to: match.index + match[0].length,
@@ -182,6 +188,7 @@ export function* noteReferences(source: string) {
       yield {
         ref: match.ref,
         inlineCode: match.inlineCode,
+        quotedTag: match.quotedTag,
         from: from + match.from,
         to: from + match.to,
         local: fence ? text : null,

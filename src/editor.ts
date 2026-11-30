@@ -7,6 +7,7 @@ import {
   type Fence,
   blockKind,
 } from "./action-markdown";
+import type { UsageBlock } from "./block-usage";
 import { systemKey } from "./system-variables";
 import { actionBar, type BlockTarget } from "./note-actions";
 import { Component, editorInfoField, editorLivePreviewField } from "obsidian";
@@ -33,6 +34,41 @@ import { renderErrorsInText } from "./render-errors";
 type WidgetElement = HTMLElement & { ceOwner?: Component | null; ceToken?: object | null };
 
 export const refresh = StateEffect.define();
+export const showUsage = StateEffect.define<readonly UsageBlock[]>();
+const deferredRefresh = new WeakSet<EditorView>();
+
+export function refreshEditor(view: EditorView, deferWhileTyping: boolean) {
+  if (deferWhileTyping && (view.hasFocus || view.composing)) {
+    deferredRefresh.add(view);
+    return;
+  }
+  deferredRefresh.delete(view);
+  view.dispatch({ effects: [view.scrollSnapshot(), refresh.of(null)] });
+}
+
+export function usageDecorations() {
+  return StateField.define<DecorationSet>({
+    create: () => Decoration.none,
+    update(value, tr) {
+      for (const effect of tr.effects) {
+        if (!effect.is(showUsage)) continue;
+        const ranges = [];
+        for (const block of effect.value) {
+          const cls = [block.imports && "ce-usage-import", block.exports && "ce-usage-export"]
+            .filter(Boolean)
+            .join(" ");
+          const deco = Decoration.line({ class: cls });
+          for (let i = block.start; i < Math.min(block.end, tr.state.doc.lines); i++)
+            ranges.push(deco.range(tr.state.doc.line(i + 1).from));
+        }
+        return Decoration.set(ranges);
+      }
+      return value.map(tr.changes);
+    },
+    provide: (field) => EditorView.decorations.from(field),
+  });
+}
+
 class EmbedWidget extends WidgetType {
   constructor(
     readonly plugin: CodeEmbedPlugin,
@@ -153,10 +189,13 @@ export function createCodeBlockExtension(plugin: CodeEmbedPlugin, markerPath?: s
         bar?.classList.add("ce-hovered");
         this.hovered = bar ?? undefined;
       }
+      revision = plugin.revision;
       constructor(view: EditorView) {
         this.deco = this.build(view);
       }
       update(u: ViewUpdate) {
+        if (u.transactions.some((tr) => tr.effects.some((e) => e.is(refresh))))
+          this.revision = plugin.revision;
         if (
           u.docChanged ||
           u.focusChanged ||
@@ -194,13 +233,18 @@ export function createCodeBlockExtension(plugin: CodeEmbedPlugin, markerPath?: s
                 head >= fence.start &&
                 (head < fence.end || (head === doc.length && fence.end === head)),
             );
-            if (containsCaret)
-              b.add(opening.from, opening.from, Decoration.line({ class: "ce-caret-in-block" }));
             b.add(
-              opening.to,
-              opening.to,
+              opening.from,
+              opening.from,
+              Decoration.line({
+                class: containsCaret ? "ce-fence-opening ce-caret-in-block" : "ce-fence-opening",
+              }),
+            );
+            b.add(
+              opening.from,
+              opening.from,
               Decoration.widget({
-                side: 1,
+                side: -1,
                 widget: new BlockActionsWidget(plugin, path, {
                   line: fence.line,
                   language: lang,
@@ -225,14 +269,7 @@ export function createCodeBlockExtension(plugin: CodeEmbedPlugin, markerPath?: s
                 from,
                 to,
                 Decoration.replace({
-                  widget: new EmbedWidget(
-                    plugin,
-                    m.groups!.ref,
-                    plugin.revision,
-                    block,
-                    lang,
-                    path,
-                  ),
+                  widget: new EmbedWidget(plugin, m.groups!.ref, this.revision, block, lang, path),
                 }),
               );
             }
@@ -244,6 +281,12 @@ export function createCodeBlockExtension(plugin: CodeEmbedPlugin, markerPath?: s
     {
       decorations: (v) => v.deco,
       eventHandlers: {
+        blur(_event, view) {
+          if (deferredRefresh.has(view))
+            queueMicrotask(() => {
+              if (view.dom.isConnected && !view.hasFocus) refreshEditor(view, false);
+            });
+        },
         pointerover(event, view) {
           this.hover(view, event.target);
         },
@@ -313,7 +356,7 @@ export class MarkdownEmbedWidget extends WidgetType {
 }
 
 export function createMarkdownExtension(plugin: CodeEmbedPlugin, markerPath?: string) {
-  const build = (state: EditorState) => {
+  const build = (state: EditorState, revision: number) => {
     if (
       !plugin.settings.livePreview ||
       (!markerPath && !state.field(editorLivePreviewField, false))
@@ -327,7 +370,7 @@ export function createMarkdownExtension(plugin: CodeEmbedPlugin, markerPath?: st
       if (match.local !== null) continue;
       const line = doc.lineAt(match.from);
       if (/^(?: {4}|\t)/.test(line.text)) continue;
-      if (state.selection.ranges.some((r) => r.from <= line.to && r.to >= line.from)) continue;
+      if (state.selection.ranges.some((r) => r.from < match.to && r.to > match.from)) continue;
       const block = line.text.trim() === doc.sliceString(match.from, match.to);
       ranges.push(
         Decoration.replace({
@@ -335,9 +378,9 @@ export function createMarkdownExtension(plugin: CodeEmbedPlugin, markerPath?: st
             plugin,
             match.ref,
             path,
-            plugin.revision,
+            revision,
             block,
-            match.inlineCode || !!systemKey(match.ref),
+            match.inlineCode || match.quotedTag || !!systemKey(match.ref),
           ),
           block,
           inclusive: false,
@@ -346,8 +389,8 @@ export function createMarkdownExtension(plugin: CodeEmbedPlugin, markerPath?: st
     }
     return Decoration.set(ranges, true);
   };
-  return StateField.define<DecorationSet>({
-    create: build,
+  return StateField.define<{ revision: number; decorations: DecorationSet }>({
+    create: (state) => ({ revision: plugin.revision, decorations: build(state, plugin.revision) }),
     update(value, tr) {
       if (
         tr.docChanged ||
@@ -356,11 +399,13 @@ export function createMarkdownExtension(plugin: CodeEmbedPlugin, markerPath?: st
         tr.startState.field(editorLivePreviewField, false) !==
           tr.state.field(editorLivePreviewField, false) ||
         tr.effects.some((effect) => effect.is(refresh))
-      )
-        return build(tr.state);
+      ) {
+        const revision = tr.effects.some((e) => e.is(refresh)) ? plugin.revision : value.revision;
+        return { revision, decorations: build(tr.state, revision) };
+      }
       return value;
     },
-    provide: (field) => EditorView.decorations.from(field),
+    provide: (field) => EditorView.decorations.from(field, (v) => v.decorations),
   });
 }
 

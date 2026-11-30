@@ -189,5 +189,13 @@
   "signedOffsetHelp": "Negativ verschiebt nach oben, positiv nach unten.",
   "mobileButtonHeight": "Mindesthöhe der Leistenschaltflächen auf Mobilgeräten (px)",
   "mobileButtonPadding": "Seitlicher Innenabstand der Leistenschaltflächen auf Mobilgeräten (px)",
-  "mobileNoteBottom": "Abstand unter der Notizleiste auf Mobilgeräten (px)"
+  "mobileNoteBottom": "Abstand unter der Notizleiste auf Mobilgeräten (px)",
+  "blockToolbarTop": "Abstand über der Blockleiste (px)",
+  "blockContentGap": "Abstand unter der Blockleiste (px)",
+  "noteToolbarTop": "Abstand über der Notizleiste (px)",
+  "blockToolbarTopHelp": "Abstand vom oberen Rand des Codeblocks im Bearbeitungs- und Lesemodus (0–120 px).",
+  "blockContentGapHelp": "Abstand zwischen Leiste und erster Codezeile (0–120 px).",
+  "noteToolbarTopHelp": "Zusätzlicher Abstand unter dem Notizkopf (0–120 px).",
+  "highlight": "Markieren",
+  "highlightCounts": "Blöcke mit Importen (blau): {imports}. In anderen Notizen verwendete Blöcke (bernsteinfarben): {exports}."
 }

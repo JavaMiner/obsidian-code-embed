@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.4.0
+
+- Highlight imported blocks and blocks reused by other notes in both editing and reading views.
+- Preserve tag contents and markup in quoted prose, and keep the mobile editor focused during background updates and validation.
+- Use canonical heading, tag and line selectors, align the block toolbars, and localize the controls and syntax guides in all seven supported languages.
+- Show the lock icon alone when a note has no references to freeze.
+
 ## 0.3.1
 
 - Align block actions on the right in both reading and editing modes and add optional localized labels.

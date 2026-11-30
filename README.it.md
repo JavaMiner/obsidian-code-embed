@@ -15,7 +15,7 @@ Salva l’istruzione finale comune a più prompt in una nota chiamata `Modelli`.
 Inserisci il blocco seguente in un’altra nota. Premi **⧉ Copy+** e incolla il risultato: `Fornisci tre esempi.`
 
 ```ce
-![Modelli:<<VARIABILE>>]
+![Modelli<<VARIABILE>>]
 ```
 
 Inserisci queste definizioni equivalenti in note separate oppure termina la sezione con un’altra intestazione dello stesso livello.
@@ -41,19 +41,19 @@ Pacchetto `![<<sys:package>>]`, nota `![<<sys:note>>]`
 
 ## Incorporare il frammento
 
-`![sorgente:selettore(argomenti)]`
-
-Ometti la sorgente per usare la nota corrente. I due punti separano solo la sorgente dal selettore.
+I due punti introducono solo un intervallo di righe. `![:3-8]` seleziona le righe da 3 a 8 della nota corrente.
 
 - `![Modelli]` — Nota intera
 - `![Modelli:3-8]` — Righe, estremi inclusi
-- `![Modelli:#Stile]` — Sezione con intestazione
-- `![Modelli:##Stile]` — Contenuto della sezione
-- `![Modelli:##Capitolo#Stile]` — Contenuto della sottosezione
-- `![Modelli:<stile>]` — Elemento con entrambi i tag
-- `![Modelli:<<stile>>]` — Contenuto dell’elemento
+- `![Modelli#Stile]` — Sezione con intestazione
+- `![Modelli##Stile]` — Contenuto della sezione
+- `![Modelli##Capitolo#Stile]` — Contenuto della sottosezione
+- `![Modelli<stile>]` — Elemento con entrambi i tag
+- `![Modelli<<stile>>]` — Contenuto dell’elemento
 - `![#Stile]` · `![##Stile]` — Sezione locale
 - `![<stile>]` · `![<<stile>>]` — Tag locale
+
+🖍️ **Evidenzia** — Blocchi con importazioni (blu): ①. Blocchi usati in altre note (ambra): ②.
 
 ## Passare gli argomenti
 
@@ -68,7 +68,7 @@ Entrambe le chiamate producono il risultato seguente. `$1`–`$9` selezionano un
 Rispondi in italiano. Tono: diretto.
 ```
 
-`![Condivisi:##Tono($1)]`
+`![Condivisi##Tono($1)]`
 
 ## Visualizzare e copiare
 
@@ -96,7 +96,7 @@ Prompt/
     Stile.md
 ```
 
-`Prompt/Inizio.md` → `![Condivisi/Stile:##Tono]`
+`Prompt/Inizio.md` → `![Condivisi/Stile##Tono]`
 
 Il marcatore più vicino delimita l’intera espansione. I nomi brevi devono essere univoci. In caso di duplicati, scegli un percorso indicato nel messaggio di errore. I percorsi con una barra partono dalla radice del pacchetto. I pacchetti annidati sono indipendenti. Sposta la cartella insieme al marcatore per conservare i riferimenti.
 

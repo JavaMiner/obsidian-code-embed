@@ -15,7 +15,7 @@ Keep a closing instruction shared by several prompts in a note named `Templates`
 Insert the following block in another note. Select **⧉ Copy+** and paste the result: `Give three examples.`
 
 ```ce
-![Templates:<<VARIABLE>>]
+![Templates<<VARIABLE>>]
 ```
 
 Put these equivalent definitions in separate notes or end the section with another heading at the same level.
@@ -41,19 +41,19 @@ Package `![<<sys:package>>]`, note `![<<sys:note>>]`
 
 ## Embed a fragment
 
-`![source:selector(arguments)]`
-
-Omit the source to use the current note. Use a colon only between the source and the selector.
+Omit the source to use the current note. Start a heading selector with `#`, a tag selector with `<`, and a line range with `:`. For example, `![:3-8]` selects lines 3 through 8 of the current note.
 
 - `![Templates]` — Whole note
 - `![Templates:3-8]` — Lines, including both endpoints
-- `![Templates:#Style]` — Section with heading
-- `![Templates:##Style]` — Section body
-- `![Templates:##Chapter#Style]` — Subsection body
-- `![Templates:<style>]` — Element including its tags
-- `![Templates:<<style>>]` — Element content
+- `![Templates#Style]` — Section with heading
+- `![Templates##Style]` — Section body
+- `![Templates##Chapter#Style]` — Subsection body
+- `![Templates<style>]` — Element including its tags
+- `![Templates<<style>>]` — Element content
 - `![#Style]` · `![##Style]` — Local section
 - `![<style>]` · `![<<style>>]` — Local tag
+
+🖍️ **Highlight** — Imported blocks (blue): ①. Blocks used in other notes (amber): ②.
 
 ## Pass arguments
 
@@ -68,7 +68,7 @@ Both calls produce the result below. `$1`–`$9` select an argument, `$*` joins 
 Reply in English. Tone: direct.
 ```
 
-`![Shared:##Tone($1)]`
+`![Shared##Tone($1)]`
 
 ## Preview and copy
 
@@ -94,7 +94,7 @@ Prompts/
     Style.md
 ```
 
-`Prompts/Start.md` → `![Shared/Style:##Tone]`
+`Prompts/Start.md` → `![Shared/Style##Tone]`
 
 The nearest marker bounds the entire expansion. Short names must be unique. If a name is ambiguous, choose a path from the error message. Paths with a slash start at the package root. Nested packages are separate. Move the folder with its marker to preserve references.
 

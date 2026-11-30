@@ -28,3 +28,10 @@ test("mobile offsets accept signed integers and clamp saved values", () => {
   assert.equal(readSettings({ mobileBlockTop: -100 }).mobileBlockTop, -64);
   assert.equal(readSettings({ mobileTop: NaN }).mobileTop, 0);
 });
+
+test("block layout accepts zero spacing and bounds persisted overrides", () => {
+  const values = readSettings({ blockToolbarTop: 0, blockContentGap: 174, noteToolbarTop: NaN });
+  assert.equal(values.blockToolbarTop, 0);
+  assert.equal(values.blockContentGap, 120);
+  assert.equal(values.noteToolbarTop, DEFAULTS.noteToolbarTop);
+});

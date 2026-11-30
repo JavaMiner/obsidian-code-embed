@@ -15,7 +15,7 @@ Conservez la consigne finale commune à plusieurs prompts dans une note nommée 
 Insérez le bloc suivant dans une autre note. Sélectionnez **⧉ Copy+**, puis collez le résultat : `Donnez trois exemples.`
 
 ```ce
-![Modèles:<<VARIABLE>>]
+![Modèles<<VARIABLE>>]
 ```
 
 Placez ces définitions équivalentes dans deux notes distinctes ou terminez la section par un autre titre de même niveau.
@@ -41,19 +41,19 @@ Paquet `![<<sys:package>>]`, note `![<<sys:note>>]`
 
 ## Insérer un fragment
 
-`![source:sélecteur(arguments)]`
-
-Omettez la source pour utiliser la note courante. Le deux-points sépare uniquement la source du sélecteur.
+Les deux-points introduisent uniquement une plage de lignes. `![:3-8]` désigne les lignes 3 à 8 de la note active.
 
 - `![Modèles]` — Note entière
 - `![Modèles:3-8]` — Lignes, bornes incluses
-- `![Modèles:#Style]` — Section avec son titre
-- `![Modèles:##Style]` — Contenu de la section
-- `![Modèles:##Chapitre#Style]` — Contenu de la sous-section
-- `![Modèles:<style>]` — Élément avec ses balises
-- `![Modèles:<<style>>]` — Contenu de l’élément
+- `![Modèles#Style]` — Section avec son titre
+- `![Modèles##Style]` — Contenu de la section
+- `![Modèles##Chapitre#Style]` — Contenu de la sous-section
+- `![Modèles<style>]` — Élément avec ses balises
+- `![Modèles<<style>>]` — Contenu de l’élément
 - `![#Style]` · `![##Style]` — Section locale
 - `![<style>]` · `![<<style>>]` — Balise locale
+
+🖍️ **Surligner** — Blocs avec importations (bleu) : ①. Blocs utilisés dans d’autres notes (ambre) : ②.
 
 ## Passer des arguments
 
@@ -68,7 +68,7 @@ Les deux appels donnent le résultat ci-dessous. `$1`–`$9` sélectionnent un a
 Répondez en français. Ton : direct.
 ```
 
-`![Commun:##Ton($1)]`
+`![Commun##Ton($1)]`
 
 ## Prévisualiser et copier
 
@@ -94,7 +94,7 @@ Prompts/
     Style.md
 ```
 
-`Prompts/Départ.md` → `![Commun/Style:##Ton]`
+`Prompts/Départ.md` → `![Commun/Style##Ton]`
 
 Le marqueur le plus proche délimite toute la résolution. Un nom court doit être unique. En cas d’ambiguïté, choisissez un chemin proposé dans le message d’erreur. Un chemin contenant une barre oblique part de la racine du paquet. Les paquets imbriqués sont distincts. Déplacez le dossier avec son marqueur pour conserver les références.
 

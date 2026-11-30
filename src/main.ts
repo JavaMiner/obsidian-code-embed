@@ -22,13 +22,16 @@ import {
   validationDocument,
   noteReferences,
   isTagReference,
+  isQuotedTag,
+  referencesIn,
   blockKind,
   findFences,
   selectedKinds,
 } from "./action-markdown";
 import type { EditorView } from "@codemirror/view";
 import {
-  refresh,
+  refreshEditor,
+  usageDecorations,
   createCodeBlockExtension,
   createMarkdownExtension,
   createLinkNavigationExtension,
@@ -193,6 +196,7 @@ class CodeEmbedPlugin extends Plugin {
     this.addCommand({ id: "open-panel", name: t("openPanel"), callback: () => this.openPanel() });
 
     this.registerEditorExtension([
+      usageDecorations(),
       createCodeBlockExtension(this),
       createMarkdownExtension(this),
       createLinkNavigationExtension(this),
@@ -378,6 +382,9 @@ class CodeEmbedPlugin extends Plugin {
       "--ce-indent",
       "--ce-touch",
       "--ce-mobile-gap",
+      "--ce-block-top",
+      "--ce-block-content-gap",
+      "--ce-note-top",
       "--ce-mobile-top",
       "--ce-mobile-block-top",
       "--ce-mobile-button-height",
@@ -419,6 +426,13 @@ class CodeEmbedPlugin extends Plugin {
     setPx("--ce-indent", s.childIndent);
     setPx("--ce-touch", s.mobileTouch);
     setPx("--ce-mobile-gap", s.mobileGap);
+    const setSpacing = (
+      property: string,
+      key: "blockToolbarTop" | "blockContentGap" | "noteToolbarTop",
+    ) => setColor(property, s[key] === DEFAULTS[key] ? null : s[key] + "px");
+    setSpacing("--ce-block-top", "blockToolbarTop");
+    setSpacing("--ce-block-content-gap", "blockContentGap");
+    setSpacing("--ce-note-top", "noteToolbarTop");
     setColor("--ce-mobile-top", s.mobileTop ? s.mobileTop + "px" : null);
     setColor("--ce-mobile-block-top", s.mobileBlockTop ? s.mobileBlockTop + "px" : null);
     setPx("--ce-mobile-button-height", Math.min(64, s.mobileButtonHeight));
@@ -444,12 +458,13 @@ class CodeEmbedPlugin extends Plugin {
     this.timer = window.setTimeout(() => {
       this.cache.clear();
       this.revision++;
+      this.scheduleInject();
       this.app.workspace.iterateAllLeaves((leaf) => {
         const v = leaf.view;
         if (v instanceof MarkerEditor) v.refreshActions();
         if (v instanceof MarkdownView) {
           const cm = (v.editor as Editor & { cm?: EditorView })?.cm;
-          if (cm) cm.dispatch({ effects: [cm.scrollSnapshot(), refresh.of(null)] });
+          if (cm) refreshEditor(cm, Platform.isMobile && v.getMode() === "source");
           if (v.getMode() === "preview") v.previewMode.rerender(false);
         }
       });
@@ -547,7 +562,17 @@ class CodeEmbedPlugin extends Plugin {
     }
     if (silent || !prev) return;
     const fresh = [...cur.entries()].filter(([k]) => !prev.has(k)).map(([, v]) => v);
-    if (fresh.length) this.notifyBroken(fresh);
+    if (!fresh.length) return;
+    const editor = this.app.workspace.getActiveViewOfType(MarkdownView)?.editor;
+    if (Platform.isMobile && editor?.hasFocus()) {
+      const message = createFragment();
+      const details = message.createEl("button", { text: t("broken") + " (" + fresh.length + ")" });
+      const notice = new Notice(message, 8000);
+      details.onclick = () => {
+        notice.hide();
+        this.notifyBroken(fresh);
+      };
+    } else this.notifyBroken(fresh);
   }
 
   notifyBroken(list: BrokenReference[]) {
@@ -1039,7 +1064,7 @@ class CodeEmbedPlugin extends Plugin {
     const scope = root === null ? "" : " (" + t("package") + ": " + (root || "/") + ")";
     let localText: string | undefined;
     const isSelf = p.name === "." || p.name === "" || file?.path === sourcePath;
-    const searchBlock = isSelf && local !== null;
+    const searchBlock = isSelf && local !== null && !/^\d+-/.test(range);
     if (searchBlock) {
       try {
         localText = slice(local, range);
@@ -1135,7 +1160,7 @@ class CodeEmbedPlugin extends Plugin {
         codeEmbed: r.codeEmbed,
         range: p.range,
         heading: p.heading,
-        native: isNativeHeading(p),
+        native: !r.codeEmbed && isNativeHeading(p),
         line: r.line,
         ch: r.ch,
         fence: r.fence,
@@ -1797,10 +1822,13 @@ class CodeEmbedPlugin extends Plugin {
   async postProcess(el: HTMLElement, ctx: MarkdownPostProcessorContext) {
     if (el.closest("[data-ce-rendered]")) return;
     const path = ctx.sourcePath;
+    this.actions.usage.markSection(el, ctx);
     for (const pre of el.matches?.("pre") ? [el] : el.querySelectorAll("pre")) {
       const code = pre.querySelector("code");
       if (!code || pre.dataset.ce) continue;
       const raw = code.textContent ?? "";
+      if (hasEmbed(raw) && [...referencesIn(raw)].some((match) => !systemKey(match.ref)))
+        pre.dataset.ceImportBlock = "1";
       const lang =
         (pre.className + " " + code.className).match(/language-([\w+#.-]+)/i)?.[1]?.toLowerCase() ??
         "";
@@ -1861,6 +1889,7 @@ class CodeEmbedPlugin extends Plugin {
     ref: string,
     path: string,
     ctx?: MarkdownPostProcessorContext,
+    literal = false,
   ) {
     if (el.dataset.ce) return;
     el.dataset.ce = "1";
@@ -1877,18 +1906,18 @@ class CodeEmbedPlugin extends Plugin {
     try {
       const md = await this.resolve(ref, path, [], false, null);
       el.classList.toggle("ce-has-error", hasErrors(md));
-      if (systemKey(ref)) el.setText(md);
+      if (literal || systemKey(ref)) el.setText(md);
       else await this.renderEmbedMarkdown(md, el, path, owner);
     } catch (error) {
       renderErrorsInText(el, formatError(errorMessage(error)));
     }
   }
 
-  async restoreLocalTagEmbeds(root: HTMLElement, path: string, ctx: MarkdownPostProcessorContext) {
+  async restoreTagEmbeds(root: HTMLElement, path: string, ctx: MarkdownPostProcessorContext) {
     // Markdown treats <bi> inside ![<<bi>>] as inline HTML. After sanitization
     // the name can be missing and the brackets can span several text nodes.
-    const lost = /!\[(?:<>)?\](?![[(])/g;
-    if (!ctx?.getSectionInfo || !root.textContent.match(lost)) return;
+    const lost = /!\[[^[\]\r\n]*\](?![[(\]])/g;
+    if (!ctx?.getSectionInfo || !root.textContent.includes("![")) return;
     const section = ctx.getSectionInfo(root);
     if (!section) return;
     const sourceLines = section.text.split("\n");
@@ -1898,20 +1927,27 @@ class CodeEmbedPlugin extends Plugin {
         ? sourceLines.slice(section.lineStart, section.lineEnd + 1)
         : sourceLines;
     const fence = fenceAware(lines);
-    const originals = new Map<string, string[]>();
+    const originals = new Map<string, { ref: string; literal: boolean }[]>();
+    const stripped = new Set<string>();
     for (const [index, line] of lines.entries()) {
       if (fence[index]) continue;
       const prose = line.replace(/(`+).*?\1/g, "");
       for (const match of prose.matchAll(REF_RE())) {
         if (match.groups!.esc) continue;
         const ref = match.groups!.ref;
-        if (!/^(?:<[\w:.-]+>|<<[\w:.-]+>>)$/.test(ref)) continue;
-        const projected = match[0].replace(/<[\w:.-]+>/, "");
+        const projected = isTagReference(ref) ? match[0].replace(/<[\w:.-]+>/, "") : match[0];
+        if (projected !== match[0]) stripped.add(projected);
         if (!originals.has(projected)) originals.set(projected, []);
-        originals.get(projected)!.push(ref);
+        originals
+          .get(projected)!
+          .push({
+            ref,
+            literal: isQuotedTag(prose, match.index, match.index + match[0].length, ref),
+          });
       }
     }
 
+    if (!stripped.size) return;
     const ranges = new Map<string, Range[]>();
     const document = root.ownerDocument;
     const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
@@ -1920,7 +1956,7 @@ class CodeEmbedPlugin extends Plugin {
     const flush = () => {
       const text = nodes.map((node) => node.data).join("");
       for (const match of text.matchAll(lost)) {
-        if (!originals.has(match[0])) continue;
+        if (!stripped.has(match[0])) continue;
         const range = document.createRange();
         let offset = 0;
         for (const node of nodes) {
@@ -1953,17 +1989,18 @@ class CodeEmbedPlugin extends Plugin {
       const refs = originals.get(projected);
       if (!refs || refs.length !== matches.length) continue;
       for (let i = matches.length - 1; i >= 0; i--) {
+        if (!isTagReference(refs[i].ref)) continue;
         const host = createSpan();
         matches[i].deleteContents();
         matches[i].insertNode(host);
-        await this.renderMarkdownRef(host, refs[i], path, ctx);
+        await this.renderMarkdownRef(host, refs[i].ref, path, ctx, refs[i].literal);
       }
     }
   }
 
   async processEmbeds(root: HTMLElement, path: string, ctx: MarkdownPostProcessorContext) {
     if (root.closest("[data-ce-rendered]")) return;
-    await this.restoreLocalTagEmbeds(root, path, ctx);
+    await this.restoreTagEmbeds(root, path, ctx);
 
     // Custom references can survive Markdown rendering as plain text nodes.
     const walker = root.ownerDocument.createTreeWalker(root, NodeFilter.SHOW_TEXT, {
@@ -1982,7 +2019,7 @@ class CodeEmbedPlugin extends Plugin {
       const text = textNode.data,
         re = REF_RE(),
         frag = createFragment();
-      const pending: [HTMLElement, string][] = [];
+      const pending: [HTMLElement, string, boolean][] = [];
       const inlineCode = !!textNode.parentElement?.closest("code");
       let last = 0,
         m;
@@ -1991,14 +2028,22 @@ class CodeEmbedPlugin extends Plugin {
         frag.append(root.ownerDocument.createTextNode(text.slice(last, m.index)));
         const host = createSpan();
         frag.append(host);
-        pending.push([host, m.groups!.ref]);
+        pending.push([
+          host,
+          m.groups!.ref,
+          isQuotedTag(text, m.index, re.lastIndex, m.groups!.ref),
+        ]);
         last = re.lastIndex;
       }
       if (!pending.length) continue;
       frag.append(root.ownerDocument.createTextNode(text.slice(last)));
       textNode.replaceWith(frag);
-      for (const [host, ref] of pending) {
-        if (inlineCode || systemKey(ref)) {
+      for (const [host, ref, quoted] of pending) {
+        if (!systemKey(ref)) {
+          const block = host.closest<HTMLElement>("p, li, td, th, h1, h2, h3, h4, h5, h6") ?? host;
+          block.dataset.ceImportBlock = "1";
+        }
+        if (inlineCode || quoted || systemKey(ref)) {
           host.dataset.ceRendered = "1";
           host.setText(await this.resolve(ref, path));
         } else await this.renderMarkdownRef(host, ref, path, ctx);

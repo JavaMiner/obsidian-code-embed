@@ -189,5 +189,13 @@
   "signedOffsetHelp": "Negatief verplaatst omhoog, positief omlaag.",
   "mobileButtonHeight": "Minimale hoogte van werkbalkknoppen op mobiel (px)",
   "mobileButtonPadding": "Binnenruimte aan de zijkanten van werkbalkknoppen op mobiel (px)",
-  "mobileNoteBottom": "Ruimte onder de notitiebalk op mobiel (px)"
+  "mobileNoteBottom": "Ruimte onder de notitiebalk op mobiel (px)",
+  "blockToolbarTop": "Ruimte boven de blokwerkbalk (px)",
+  "blockContentGap": "Ruimte onder de blokwerkbalk (px)",
+  "noteToolbarTop": "Ruimte boven de notitiewerkbalk (px)",
+  "blockToolbarTopHelp": "Afstand vanaf de bovenrand van het codeblok tijdens bewerken en lezen (0–120 px).",
+  "blockContentGapHelp": "Ruimte tussen de werkbalk en de eerste coderegel (0–120 px).",
+  "noteToolbarTopHelp": "Extra ruimte onder de kop van de notitie (0–120 px).",
+  "highlight": "Markeren",
+  "highlightCounts": "Blokken met imports (blauw): {imports}. Blokken gebruikt in andere notities (oranje): {exports}."
 }

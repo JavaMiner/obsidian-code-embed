@@ -391,40 +391,48 @@ export class CodeEmbedSettings extends PluginSettingTab {
   }
 
   private pxField(
-  key: KeysOfType<number>,
-  name: string,
-  max: number,
-  min = 0,
-): SettingsRow {
-  const signed = min < 0;
-  return {
-    name,
-    desc: (signed ? t("signedOffsetHelp") + " (-16 / +16 px). " : "") +
-      t("zeroDefaultHelp") + " (" + min + "…" + max + " px)",
-    render: (row) => {
-      row.addText((field) => {
-        const input = field.inputEl;
-        input.inputMode = signed ? "text" : "numeric";
-        input.setAttribute("aria-label", name);
-        input.setAttribute("autocomplete", "off");
-        field.setPlaceholder(signed ? "-16 / +16" : "0");
-        field.setValue(String(this.plugin.settings[key]));
-        const commit = () => {
-          const current = this.plugin.settings[key];
-          const value = parseAppearancePx(input.value, min, max) ?? current;
-          field.setValue(String(value));
-          if (value !== current) void this.set(key, value);
-        };
-        input.addEventListener("blur", commit);
-        input.addEventListener("keydown", (event) => {
-          if (event.key !== "Enter" || event.isComposing) return;
-          event.preventDefault();
-          input.blur();
+    key: KeysOfType<number>,
+    name: string,
+    max: number,
+    min = 0,
+    help?: string,
+  ): SettingsRow {
+    const signed = min < 0;
+    return {
+      name,
+      desc:
+        help ??
+        (signed ? t("signedOffsetHelp") + " (-16 / +16 px). " : "") +
+          t("zeroDefaultHelp") +
+          " (" +
+          min +
+          "…" +
+          max +
+          " px)",
+      render: (row) => {
+        row.addText((field) => {
+          const input = field.inputEl;
+          input.inputMode = signed ? "text" : "numeric";
+          input.setAttribute("aria-label", name);
+          input.setAttribute("autocomplete", "off");
+          field.setPlaceholder(signed ? "-16 / +16" : "0");
+          field.setValue(String(this.plugin.settings[key]));
+          const commit = () => {
+            const current = this.plugin.settings[key];
+            const value = parseAppearancePx(input.value, min, max) ?? current;
+            field.setValue(String(value));
+            if (value !== current) void this.set(key, value);
+          };
+          input.addEventListener("blur", commit);
+          input.addEventListener("keydown", (event) => {
+            if (event.key !== "Enter" || event.isComposing) return;
+            event.preventDefault();
+            input.blur();
+          });
         });
-      });
-    },
-  };
-}
+      },
+    };
+  }
 
   private advancedGroup(refresh: () => void = () => this.refreshSettings()): SettingsGroup {
     const items: SettingsRow[] = [
@@ -433,18 +441,19 @@ export class CodeEmbedSettings extends PluginSettingTab {
         desc: t("showAdvancedAppearanceHelp"),
         render: (row) => {
           row.addToggle((toggle) =>
-            toggle
-              .setValue(this.plugin.settings.showAdvancedAppearance)
-              .onChange(async (value) => {
-                await this.set("showAdvancedAppearance", value);
-                refresh();
-              }),
+            toggle.setValue(this.plugin.settings.showAdvancedAppearance).onChange(async (value) => {
+              await this.set("showAdvancedAppearance", value);
+              refresh();
+            }),
           );
         },
       },
     ];
     if (this.plugin.settings.showAdvancedAppearance) {
       items.push(
+        this.pxField("blockToolbarTop", t("blockToolbarTop"), 120, 0, t("blockToolbarTopHelp")),
+        this.pxField("blockContentGap", t("blockContentGap"), 120, 0, t("blockContentGapHelp")),
+        this.pxField("noteToolbarTop", t("noteToolbarTop"), 120, 0, t("noteToolbarTopHelp")),
         this.pxField("mobileTop", t("mobileTop"), 64, -64),
         this.pxField("mobileBlockTop", t("mobileBlockTop"), 64, -64),
         this.pxField("mobileButtonHeight", t("mobileButtonHeight"), 64),
@@ -469,6 +478,9 @@ export class CodeEmbedSettings extends PluginSettingTab {
                   childIndent: 0,
                   mobileTouch: 0,
                   mobileGap: 0,
+                  blockToolbarTop: DEFAULTS.blockToolbarTop,
+                  blockContentGap: DEFAULTS.blockContentGap,
+                  noteToolbarTop: DEFAULTS.noteToolbarTop,
                   mobileTop: 0,
                   mobileBlockTop: 0,
                   mobileButtonHeight: 0,
@@ -585,9 +597,8 @@ export class EmbedSuggest extends EditorSuggest<string> {
     }
     const index = this.plugin.packages(),
       root = index.root(file.path);
-    const pos = query.indexOf(":"),
-      local = /^[#<]/.test(query);
-    if (pos < 0 && !local) {
+    const pos = query.search(/[:<#]/);
+    if (pos < 0) {
       const files =
         root === null ? this.app.vault.getMarkdownFiles() : index.groups.get(root) || [];
       return files
@@ -604,8 +615,9 @@ export class EmbedSuggest extends EditorSuggest<string> {
         })
         .slice(0, 80);
     }
-    const name = local ? "" : query.slice(0, pos),
-      prefix = local ? query : query.slice(pos + 1);
+    const name = query.slice(0, pos);
+    const prefix = query.slice(pos).replace(/^:(?=[#<])/, "");
+    if (prefix.startsWith(":")) return [];
     const target = this.plugin.findFile(name, file.path);
     if (!target) return [];
     const body = await this.plugin.read(target);
@@ -615,7 +627,7 @@ export class EmbedSuggest extends EditorSuggest<string> {
     ];
     return selectors
       .filter((s) => s.toLowerCase().startsWith(prefix.toLowerCase()))
-      .map((s) => formatEmbed((name ? name + ":" : "") + s))
+      .map((s) => formatEmbed(name + s))
       .slice(0, 80);
   }
   renderSuggestion(value: string, el: HTMLElement) {
@@ -624,8 +636,10 @@ export class EmbedSuggest extends EditorSuggest<string> {
   selectSuggestion(value: string) {
     if (!this.context) return;
     const { editor, start, end } = this.context;
-    editor.replaceRange(value, start, end);
-    editor.setCursor({ line: start.line, ch: start.ch + value.length });
+    editor.transaction({
+      changes: [{ from: start, to: end, text: value }],
+      selection: { from: { line: start.line, ch: start.ch + value.length } },
+    });
   }
 }
 

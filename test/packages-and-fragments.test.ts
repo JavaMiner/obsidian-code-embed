@@ -37,11 +37,12 @@ test("canonical forms, legacy input and native embeds", () => {
   for (const ref of [
     "S",
     "S:3-8",
-    "S:#Style",
-    "S:##Style",
-    "S:##R#Style",
-    "S:<x>",
-    "S:<<x>>",
+    "S#Style",
+    "S##Style",
+    "S##R#Style",
+    "S<x>",
+    "S<<x>>",
+    ":3-8",
     "#Style",
     "##Style(English)",
     "<x>",
@@ -49,14 +50,42 @@ test("canonical forms, legacy input and native embeds", () => {
   ]) {
     assert.equal(formatEmbed(ref), "![" + ref + "]");
   }
-  for (const raw of ["![[S:##Style]]", "$[S:##Style]", "![.:##Style]", "![S##Style]"])
+  for (const raw of ["![[S:##Style]]", "$[S:##Style]", "![.:##Style]"])
     assert.equal(REF_RE().test(raw), false);
   for (const raw of ["![alt](image.png)", "![alt][image]"]) assert.equal(REF_RE().test(raw), false);
   assert.equal(rewriteText("![[Note#Head]] ![[Image.png]]", () => "Other").count, 0);
   assert.equal(
     rewriteText("$[.:##Old(a)] ![S##Old(a)]", (r) => r.replace("Old", "New")).text,
-    "$[.:##Old(a)] ![S##Old(a)]",
+    "$[.:##Old(a)] ![S##New(a)]",
   );
+});
+
+test("named and local selectors expand through the same public entry point", async () => {
+  const text = "# Summary\nbefore <tone>calm</tone> after\n## Detail\nthree\n# Next\nfour";
+  const { plugin } = fixture({
+    "Report.md": text,
+    "Start.md": "one\ntwo\nthree",
+    "3-8.md": "numeric name",
+  });
+  const cases = [
+    ["![Report]", text],
+    ["![Report#Summary]", text.split("\n# Next")[0]],
+    ["![Report##Summary#Detail]", "three"],
+    ["![Report<tone>]", "<tone>calm</tone>"],
+    ["![Report<<tone>>]", "calm"],
+    ["![Report:3-4]", "## Detail\nthree"],
+    ["![:2-3]", "two\nthree"],
+    ["![3-8]", "numeric name"],
+  ];
+  for (const [reference, expected] of cases)
+    assert.equal(await plugin.expand(reference, "Start.md"), expected, reference);
+  assert.equal(
+    await plugin.expand("![:2-3]", "Start.md", [], false, "block\nsecond\nthird"),
+    "two\nthree",
+  );
+  const local = "![<tone>] then <tone>first</tone> followed by another tag";
+  const { plugin: localPlugin } = fixture({ "Local.md": local });
+  assert.equal(await localPlugin.expand("![<tone>]", "Local.md"), "<tone>first</tone>");
 });
 
 test("Markdown and XML expand identically with explicit forwarding", async () => {
@@ -67,7 +96,7 @@ test("Markdown and XML expand identically with explicit forwarding", async () =>
   });
   for (const raw of ["![##H(English)]", "![<<x>>(English)]"])
     assert.equal(await plugin.expand(raw, "A.md"), "Reply in English. Tone: neutral.");
-  for (const raw of ["![[A:##H]]", "$[##H]", "![.:<<x>>]", "![A##H]"]) {
+  for (const raw of ["![[A:##H]]", "$[##H]", "![.:<<x>>]"]) {
     assert.equal(await plugin.expand(raw, "A.md"), raw);
     assert.equal(plugin.rawRefs(raw).length, 0);
   }
@@ -178,7 +207,7 @@ test("package-aware Rename changes only references to the old target", async () 
   );
   assert.equal(
     files.find((f) => f.path === "P/Start.md")!.body,
-    "![New:#Tone] ![Sub/New:##Tone] ![[Style]]",
+    "![New#Tone] ![Sub/New##Tone] ![[Style]]",
   );
   assert.equal(files.find((f) => f.path === "Q/Start.md")!.body, "![Style:##Tone]");
 });
@@ -348,7 +377,7 @@ test("reading view restores two XML selectors split by Markdown HTML processing"
     const range = hostFixture<{ start: number[]; end: number[] }>(host);
     restored.push([range.start, range.end, await plugin.resolve(ref, sourcePath)]);
   };
-  await plugin.restoreLocalTagEmbeds(
+  await plugin.restoreTagEmbeds(
     hostFixture<HTMLElement>(root),
     path,
     hostFixture<MarkdownPostProcessorContext>({
