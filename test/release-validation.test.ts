@@ -45,20 +45,22 @@ test("release metadata, funding and build output", () => {
     assert.deepEqual({ ...locales[language] }, JSON.parse(read("src/i18n/" + language + ".json")));
 });
 
-test("seven guides share examples, using only canonical syntax", () => {
-  let expected;
+test("guides document system variables and support, and English examples use canonical selectors", () => {
+  let translatedExamples: string[] | undefined;
   for (const suffix of ["", ".pl", ".de", ".fr", ".es", ".nl", ".it"]) {
     const guide = read("README" + suffix + ".md");
     const prose = guide.replace(/```[^\n]*\n[\s\S]*?```/g, "");
     assert.ok(guide.includes("](SYSTEM-VARIABLES.md)"));
     for (const key of ["package", "note"]) assert.ok(guide.includes("![<<sys:" + key + ">>]"));
-    const samples = [...guide.matchAll(/`(!\[[^`]*?\]|\$\[[^`]*?\])`/g)].map((m) =>
-      m[1].replace(/[\p{L}\p{M}]+/gu, "word"),
-    );
-    if (expected) assert.deepEqual(samples, expected);
-    expected = samples;
+    if (suffix) {
+      const examples = [...guide.matchAll(/`(!\[[^`]*?\]|\$\[[^`]*?\])`/g)].map((m) =>
+        m[1].replace(/[\p{L}\p{M}]+/gu, "word"),
+      );
+      if (translatedExamples) assert.deepEqual(examples, translatedExamples);
+      translatedExamples = examples;
+    } else assert.doesNotMatch(prose, /!\[[^\]\n]*?:[#<]/);
     assert.ok(guide.includes("https://ko-fi.com/x480447"));
-    assert.doesNotMatch(prose, /!\[\[|\$\[|!\[\.:|!\[[\p{L}]+#/u);
+    assert.doesNotMatch(prose, /!\[\[|\$\[|!\[\.:/u);
   }
 });
 

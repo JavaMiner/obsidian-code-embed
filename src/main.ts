@@ -378,6 +378,9 @@ class CodeEmbedPlugin extends Plugin {
       "--ce-indent",
       "--ce-touch",
       "--ce-mobile-gap",
+      "--ce-block-top",
+      "--ce-block-content-gap",
+      "--ce-note-top",
       "--ce-mobile-top",
       "--ce-mobile-block-top",
       "--ce-mobile-button-height",
@@ -419,6 +422,11 @@ class CodeEmbedPlugin extends Plugin {
     setPx("--ce-indent", s.childIndent);
     setPx("--ce-touch", s.mobileTouch);
     setPx("--ce-mobile-gap", s.mobileGap);
+    const setSpacing = (property: string, key: "blockToolbarTop" | "blockContentGap" | "noteToolbarTop") =>
+      setColor(property, s[key] === DEFAULTS[key] ? null : s[key] + "px");
+    setSpacing("--ce-block-top", "blockToolbarTop");
+    setSpacing("--ce-block-content-gap", "blockContentGap");
+    setSpacing("--ce-note-top", "noteToolbarTop");
     setColor("--ce-mobile-top", s.mobileTop ? s.mobileTop + "px" : null);
     setColor("--ce-mobile-block-top", s.mobileBlockTop ? s.mobileBlockTop + "px" : null);
     setPx("--ce-mobile-button-height", Math.min(64, s.mobileButtonHeight));
@@ -1039,7 +1047,7 @@ class CodeEmbedPlugin extends Plugin {
     const scope = root === null ? "" : " (" + t("package") + ": " + (root || "/") + ")";
     let localText: string | undefined;
     const isSelf = p.name === "." || p.name === "" || file?.path === sourcePath;
-    const searchBlock = isSelf && local !== null;
+    const searchBlock = isSelf && local !== null && !/^\d+-/.test(range);
     if (searchBlock) {
       try {
         localText = slice(local, range);
@@ -1135,7 +1143,7 @@ class CodeEmbedPlugin extends Plugin {
         codeEmbed: r.codeEmbed,
         range: p.range,
         heading: p.heading,
-        native: isNativeHeading(p),
+        native: !r.codeEmbed && isNativeHeading(p),
         line: r.line,
         ch: r.ch,
         fence: r.fence,
@@ -1884,11 +1892,11 @@ class CodeEmbedPlugin extends Plugin {
     }
   }
 
-  async restoreLocalTagEmbeds(root: HTMLElement, path: string, ctx: MarkdownPostProcessorContext) {
+  async restoreTagEmbeds(root: HTMLElement, path: string, ctx: MarkdownPostProcessorContext) {
     // Markdown treats <bi> inside ![<<bi>>] as inline HTML. After sanitization
     // the name can be missing and the brackets can span several text nodes.
-    const lost = /!\[(?:<>)?\](?![[(])/g;
-    if (!ctx?.getSectionInfo || !root.textContent.match(lost)) return;
+    const lost = /!\[[^[\]\r\n]*\](?![[(\]])/g;
+    if (!ctx?.getSectionInfo || !root.textContent.includes("![")) return;
     const section = ctx.getSectionInfo(root);
     if (!section) return;
     const sourceLines = section.text.split("\n");
@@ -1899,19 +1907,21 @@ class CodeEmbedPlugin extends Plugin {
         : sourceLines;
     const fence = fenceAware(lines);
     const originals = new Map<string, string[]>();
+    const stripped = new Set<string>();
     for (const [index, line] of lines.entries()) {
       if (fence[index]) continue;
       const prose = line.replace(/(`+).*?\1/g, "");
       for (const match of prose.matchAll(REF_RE())) {
         if (match.groups!.esc) continue;
         const ref = match.groups!.ref;
-        if (!/^(?:<[\w:.-]+>|<<[\w:.-]+>>)$/.test(ref)) continue;
-        const projected = match[0].replace(/<[\w:.-]+>/, "");
+        const projected = isTagReference(ref) ? match[0].replace(/<[\w:.-]+>/, "") : match[0];
+        if (projected !== match[0]) stripped.add(projected);
         if (!originals.has(projected)) originals.set(projected, []);
         originals.get(projected)!.push(ref);
       }
     }
 
+    if (!stripped.size) return;
     const ranges = new Map<string, Range[]>();
     const document = root.ownerDocument;
     const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
@@ -1920,7 +1930,7 @@ class CodeEmbedPlugin extends Plugin {
     const flush = () => {
       const text = nodes.map((node) => node.data).join("");
       for (const match of text.matchAll(lost)) {
-        if (!originals.has(match[0])) continue;
+        if (!stripped.has(match[0])) continue;
         const range = document.createRange();
         let offset = 0;
         for (const node of nodes) {
@@ -1953,6 +1963,7 @@ class CodeEmbedPlugin extends Plugin {
       const refs = originals.get(projected);
       if (!refs || refs.length !== matches.length) continue;
       for (let i = matches.length - 1; i >= 0; i--) {
+        if (!isTagReference(refs[i])) continue;
         const host = createSpan();
         matches[i].deleteContents();
         matches[i].insertNode(host);
@@ -1963,7 +1974,7 @@ class CodeEmbedPlugin extends Plugin {
 
   async processEmbeds(root: HTMLElement, path: string, ctx: MarkdownPostProcessorContext) {
     if (root.closest("[data-ce-rendered]")) return;
-    await this.restoreLocalTagEmbeds(root, path, ctx);
+    await this.restoreTagEmbeds(root, path, ctx);
 
     // Custom references can survive Markdown rendering as plain text nodes.
     const walker = root.ownerDocument.createTreeWalker(root, NodeFilter.SHOW_TEXT, {

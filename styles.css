@@ -1,24 +1,45 @@
 .ce-pre { position: relative; }
-/* Keep Obsidian's copy target at the end of the fence clear, even in a narrow pane. */
-.ce-bar, .ce-editor-actions { --ce-copy-gutter: var(--ce-gutter, max(44px, 3em)); }
-.ce-pre > .ce-bar {
+.ce-pre > .ce-bar, .cm-line .ce-editor-actions {
+  --ce-copy-gutter: var(--ce-gutter, max(44px, 3em));
+  --ce-fence-space: min(12ch, 24%);
   display: flex;
+  align-items: center;
   flex-wrap: wrap;
   justify-content: flex-end;
   gap: var(--ce-action-gap, .3em);
-  margin-inline-end: var(--ce-copy-gutter);
-  margin-block-end: var(--size-4-2);
+  margin-inline: auto var(--ce-copy-gutter);
   white-space: normal;
 }
-.ce-note-actions, .ce-editor-actions { display: inline-flex; align-items: center; flex-wrap: wrap; gap: var(--ce-action-gap, .35em); }
-.ce-note-actions { flex: 0 0 auto; justify-content: flex-end; padding: .25em var(--size-4-3); }
+.markdown-rendered pre.ce-pre {
+  padding-block-start: max(0px, calc(var(--ce-block-top, 4px) + var(--ce-block-offset, 0px)));
+}
+.ce-pre > .ce-bar {
+  max-inline-size: calc(100% - var(--ce-copy-gutter) - var(--ce-fence-space));
+  margin-block-end: var(--ce-block-content-gap, 4px);
+}
+.ce-pre > code { display: block; }
 .cm-line .ce-editor-actions {
-  display: flex;
-  width: fit-content;
-  max-width: calc(100% - var(--ce-copy-gutter));
-  margin-inline: auto var(--ce-copy-gutter);
-  margin-block-start: var(--input-height, 32px);
+  float: inline-end;
+  margin-block: max(0px, calc(var(--ce-block-top, 4px) + var(--ce-block-offset, 0px))) var(--ce-block-content-gap, 4px);
+  margin-inline-end: calc(var(--ce-copy-gutter) + var(--size-4-4, 16px));
+  max-inline-size: calc(100% - var(--ce-copy-gutter) - var(--size-4-4, 16px) - var(--ce-fence-space));
+}
+.cm-line.ce-fence-opening .code-block-flair {
+  box-sizing: border-box;
+  max-inline-size: var(--ce-gutter, max(44px, 3em));
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+.cm-line.ce-fence-opening::after { content: ""; display: block; clear: both; }
+.ce-note-actions {
+  display: inline-flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--ce-action-gap, .35em);
+  flex: 0 0 auto;
   justify-content: flex-end;
+  padding: var(--ce-note-top, 4px) var(--size-4-3) .25em;
 }
 .ce-editor-actions button, .ce-note-actions button, .ce-bar button { font-size: var(--ce-action-font, var(--font-ui-smaller)); }
 .ce-rendered { white-space: normal; }
@@ -106,13 +127,13 @@ pre.ce-pre code.ce-hidden,
   white-space: normal;
   gap: var(--ce-mobile-gap, var(--size-2-2));
 }
+.is-mobile { --ce-block-offset: var(--ce-mobile-block-top, 0px); }
 .is-mobile .ce-pre > .ce-bar, .is-mobile .cm-line .ce-editor-actions {
-  position: relative;
-  inset-block-start: var(--ce-mobile-block-top, 0px);
+  gap: var(--ce-mobile-gap, var(--size-2-2));
 }
 .is-mobile .ce-note-actions {
   /* Edge-to-edge Android themes can position the note beneath the floating view header. */
-  padding-block: calc(max(24px, env(safe-area-inset-top, 0px), var(--safe-area-inset-top, 0px)) + var(--view-header-height, 48px) + var(--ce-mobile-top, 0px)) var(--ce-mobile-note-bottom, var(--size-4-2));
+  padding-block: calc(var(--ce-note-top, 4px) + max(24px, env(safe-area-inset-top, 0px), var(--safe-area-inset-top, 0px)) + var(--view-header-height, 48px) + var(--ce-mobile-top, 0px)) var(--ce-mobile-note-bottom, var(--size-4-2));
   padding-inline: var(--size-4-2);
 }
 .ce-note-root {

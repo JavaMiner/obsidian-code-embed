@@ -19,7 +19,7 @@ const selectorCases = [
   ["Report##Chapter#Summary", "Report", "##Chapter#Summary", null],
   ["Shared/Report##Summary: details", "Shared/Report", "##Summary: details", null],
   ["Report<tone>", "Report", "<tone>", null],
-  ["Report<<prompt:tone>>(\"concise, direct\")", "Report", "<<prompt:tone>>", ["concise, direct"]],
+  ['Report<<prompt:tone>>("concise, direct")', "Report", "<<prompt:tone>>", ["concise, direct"]],
   ["<<sys:note>>", ".", "<<sys:note>>", null],
   ["Report:3-8", "Report", "3-8", null],
   [":3-8", ".", "3-8", null],
@@ -35,6 +35,9 @@ for (const [reference, name, range, args] of selectorCases) {
     assert.equal(matches.length, 1);
     assert.equal(matches[0].groups!.ref, reference);
     const parsed = parseRef(matches[0].groups!.ref);
-    assert.deepEqual([parsed.name, parsed.range, parsed.args], [name, range, args]);
+    assert.deepEqual(
+      [parsed.name, parsed.range, parsed.args && Array.from(parsed.args)],
+      [name, range, args],
+    );
   });
 }

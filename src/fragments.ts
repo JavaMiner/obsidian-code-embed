@@ -1,7 +1,6 @@
 import { canonicalReferences } from "./action-markdown";
 import { CE_LOCALES, t } from "./locale";
 
-// A local selector starts with # or <. Named sources require a colon before a selector.
 export const REF_RE = canonicalReferences;
 export const hasEmbed = (text: string) => REF_RE().test(text);
 
@@ -78,24 +77,13 @@ export function fenceAware(lines: string[]) {
 }
 
 export function parseRef(ref: string) {
-  if (/^\d+-(?:-\d+|\d*)$/.test(ref.trim())) ref = ".:" + ref.trim();
-  if (/^\s*[:<#]/.test(ref)) ref = ".:" + ref.trimStart().replace(/^:/, "");
-  const hashAt = ref.indexOf("#"),
-    colAt = ref.indexOf(":");
-  let name,
-    range = "",
-    heading = false;
-  if (hashAt >= 0 && (colAt < 0 || hashAt < colAt)) {
-    name = ref.slice(0, hashAt);
-    range = ref.slice(hashAt).trim();
-    heading = true;
-  } else if (colAt >= 0 && !ref.slice(0, colAt).includes("|")) {
-    name = ref.slice(0, colAt);
-    range = ref.slice(colAt + 1).trim();
-  } else {
-    name = ref;
-  }
-  name = name.split("|")[0].trim();
+  const source = ref.trim();
+  const marker = source.search(/[:<#|]/);
+  const name = (marker < 0 ? source : source.slice(0, marker)).trim() || ".";
+  const delimiter = source[marker];
+  const heading = delimiter === "#";
+  let range =
+    marker < 0 || delimiter === "|" ? "" : source.slice(marker + Number(delimiter === ":")).trim();
   let args = null;
   const am = /^(<[\w:.-]+>>?|<<[\w:.-]+>>|#[^(]*?)\(([\s\S]*)\)$/.exec(range);
   if (am) {
@@ -120,7 +108,8 @@ export function argumentSuffix(ref: string, parsed: ReturnType<typeof parseRef>)
 export function formatEmbed(ref: string) {
   const p = parseRef(ref);
   const source = p.name === "." ? "" : p.name;
-  return "![" + source + (source && p.range ? ":" : "") + p.range + argumentSuffix(ref, p) + "]";
+  const prefix = /^\d+-/.test(p.range) ? ":" : "";
+  return "![" + source + prefix + p.range + argumentSuffix(ref, p) + "]";
 }
 
 export const normalizeTitle = (s: string) =>
@@ -232,27 +221,18 @@ function sliceLines(text: string, a: string, b: string) {
 function sliceTag(text: string, tag: string, inner: boolean) {
   const open = "<" + tag + ">",
     close = "</" + tag + ">";
-  let i = -1,
-    from = 0;
-  while ((i = text.indexOf(open, from)) !== -1) {
-    if (i > 0 && text[i - 1] === "<") {
-      from = i + 1;
-      continue;
-    }
-    break;
-  }
+  // Keep offsets into the original text while excluding tag names inside references.
+  const definitions = text.replace(REF_RE(), (match) => " ".repeat(match.length));
+  const i = definitions.indexOf(open);
   if (i < 0) throw new Error(t("missingTag", { tag: "<" + tag + ">" }));
-  const j = text.indexOf(close, i + open.length);
+  const j = definitions.indexOf(close, i + open.length);
   if (j < 0) throw new Error(t("missingTag", { tag: "</" + tag + ">" }));
   if (inner) {
     let s = text.slice(i + open.length, j);
     s = s.replace(/^\r?\n/, "").replace(/\r?\n$/, "");
     return s.includes("\n") ? s : s.trim();
   }
-  const ls = text.lastIndexOf("\n", i) + 1;
-  let le = text.indexOf("\n", j);
-  if (le < 0) le = text.length;
-  return text.slice(ls, le);
+  return text.slice(i, j + close.length);
 }
 
 export function slice(text: string, range: string) {

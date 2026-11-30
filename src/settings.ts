@@ -46,6 +46,9 @@ export const DEFAULTS = {
   childIndent: 0,
   mobileTouch: 0,
   mobileGap: 0,
+  blockToolbarTop: 4,
+  blockContentGap: 4,
+  noteToolbarTop: 4,
   mobileTop: 0,
   mobileBlockTop: 0,
   mobileButtonHeight: 0,
@@ -79,6 +82,12 @@ export function readSettings(data: unknown): Settings {
   settings.blockOpacity = Number.isFinite(settings.blockOpacity)
     ? Math.min(100, Math.max(0, settings.blockOpacity))
     : DEFAULTS.blockOpacity;
+  for (const key of ["blockToolbarTop", "blockContentGap", "noteToolbarTop"] as const) {
+    const value = settings[key];
+    settings[key] = Number.isFinite(value)
+      ? Math.max(0, Math.min(120, Math.round(value)))
+      : DEFAULTS[key];
+  }
   for (const key of ["mobileTop", "mobileBlockTop"] as const) {
     const value = settings[key];
     settings[key] = Number.isFinite(value) ? Math.max(-64, Math.min(64, Math.round(value))) : 0;

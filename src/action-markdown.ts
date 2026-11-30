@@ -10,8 +10,9 @@ export interface Fence {
   language: string;
 }
 
+// Match single-bracket embeds. Existing named selectors with :# or :< remain readable.
 export function canonicalReferences() {
-  return /(?<esc>\\)?(?<all>!\[(?!\s*(?:\.\s*(?:[:\]]|$)|:))(?<ref>(?:\s*[#<][^[\]\r\n]*|[^[\]:#\r\n]+(?::[^[\]\r\n]+)?))\](?![[(\]]))/g;
+  return /(?<esc>\\)?(?<all>!\[(?!\s*\.\s*[:#<\]])(?<ref>(?:[^[\]:#<\r\n]*(?:[#<][^[\]\r\n]+|:\d+-(?:-\d+|\d*))|[^[\]:#<\r\n]+(?::[#<][^[\]\r\n]+)?))\](?![[(\]]))/g;
 }
 
 export function blockKind(language: string) {
@@ -104,7 +105,7 @@ function inlineCodeSpans(text: string) {
 }
 
 export function isTagReference(ref: string) {
-  return /^(?:[^:#<>]+:)?\s*(?:<<[\w:.-]+>>|<[\w:.-]+>)(?:\([\s\S]*\))?$/.test(ref.trim());
+  return /^(?:[^:#<>]+:?)?\s*(?:<<[\w:.-]+>>|<[\w:.-]+>)(?:\([\s\S]*\))?$/.test(ref.trim());
 }
 
 export function* referencesIn(text: string, prose = false) {

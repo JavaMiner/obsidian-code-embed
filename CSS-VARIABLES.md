@@ -1,6 +1,6 @@
 # CSS variables
 
-Code Embed styles itself in `styles.css`. The variables below can be overridden in a CSS snippet (`body { --ce-indent: 2em; }`) or, for the values marked "settings", in **Settings → Code Embed → Advanced appearance**. A value set in the settings takes precedence over a snippet; set it back to 0 (or use Reset) to let the stylesheet or your snippet apply again.
+Code Embed styles itself in `styles.css`. The variables below can be overridden in a CSS snippet (`body { --ce-indent: 2em; }`) or, for the values marked "settings", in **Settings → Code Embed → Advanced appearance**. Custom values in settings take precedence over snippets. Reset restores the stylesheet defaults.
 
 ## Set from the settings
 
@@ -14,10 +14,16 @@ Code Embed styles itself in `styles.css`. The variables below can be overridden 
 | `--ce-tag`, `--ce-import` | Colours of tags and imports in the View tree | theme |
 | `--ce-chip` | Colour of the line markers (such as L12) in the sidebars | theme |
 
-## Advanced appearance (hidden by default; 0 = default)
+## Advanced appearance
+
+Enable advanced appearance to adjust these values. The three toolbar spacing fields accept 0–120 px, including zero for flush alignment. Reset restores 4 px for each. The mobile block offset is added before layout, with a minimum top spacing of zero.
 
 | Variable | Meaning | Default |
 |---|---|---|
+| `--ce-block-top` | Space above the code block toolbar in editing and reading views | `4px` |
+| `--ce-block-content-gap` | Space between the toolbar and the first code line | `4px` |
+| `--ce-note-top` | Space above the note toolbar | `4px` |
+| `--ce-mobile-block-top` | Additional top offset for code block toolbars on phones | `0px` |
 | `--ce-gutter` | Gap between the toolbar and Obsidian's copy button | `max(44px, 3em)` |
 | `--ce-action-font` | Font size of the toolbar buttons | `--font-ui-smaller` |
 | `--ce-action-gap` | Gap between toolbar buttons | `.3em` (block), `.35em` (note) |

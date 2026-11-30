@@ -194,13 +194,18 @@ export function createCodeBlockExtension(plugin: CodeEmbedPlugin, markerPath?: s
                 head >= fence.start &&
                 (head < fence.end || (head === doc.length && fence.end === head)),
             );
-            if (containsCaret)
-              b.add(opening.from, opening.from, Decoration.line({ class: "ce-caret-in-block" }));
             b.add(
-              opening.to,
-              opening.to,
+              opening.from,
+              opening.from,
+              Decoration.line({
+                class: containsCaret ? "ce-fence-opening ce-caret-in-block" : "ce-fence-opening",
+              }),
+            );
+            b.add(
+              opening.from,
+              opening.from,
               Decoration.widget({
-                side: 1,
+                side: -1,
                 widget: new BlockActionsWidget(plugin, path, {
                   line: fence.line,
                   language: lang,
