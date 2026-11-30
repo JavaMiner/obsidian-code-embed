@@ -53,6 +53,8 @@ Omit the source to use the current note. Start a heading selector with `#`, a ta
 - `![#Style]` · `![##Style]` — Local section
 - `![<style>]` · `![<<style>>]` — Local tag
 
+🖍️ **Highlight** — Imported blocks (blue): ①. Blocks used in other notes (amber): ②.
+
 ## Pass arguments
 
 Both calls produce the result below. `$1`–`$9` select an argument, `$*` joins all arguments, and `${2:direct}` supplies a default when the second argument is missing or empty. Quote arguments containing commas. Pass arguments explicitly to nested embeds.

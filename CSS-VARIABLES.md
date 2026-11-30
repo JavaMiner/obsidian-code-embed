@@ -34,7 +34,7 @@ Enable advanced appearance to adjust these values. The three toolbar spacing fie
 
 # Zmienne CSS (po polsku)
 
-Code Embed stylizuje się w `styles.css`. Poniższe zmienne można nadpisać w snippecie CSS (`body { --ce-indent: 2em; }`) albo, dla wartości oznaczonych jako ustawienia, w **Ustawienia → Code Embed → Zaawansowany wygląd**. Wartość z ustawień ma pierwszeństwo przed snippetem. Ustaw 0 (albo użyj przycisku Przywróć), żeby znowu działał arkusz lub Twój snippet.
+Code Embed stylizuje się w `styles.css`. Poniższe zmienne można nadpisać w snippecie CSS (`body { --ce-indent: 2em; }`) albo, dla wartości oznaczonych jako ustawienia, w **Ustawienia → Code Embed → Zaawansowany wygląd**. Wartość z ustawień ma pierwszeństwo przed snippetem. Przycisk Przywróć przywraca wartości domyślne arkusza.
 
 ## Ustawiane z ustawień
 
@@ -48,14 +48,20 @@ Code Embed stylizuje się w `styles.css`. Poniższe zmienne można nadpisać w s
 | `--ce-tag`, `--ce-import` | Kolory tagów i importów w drzewie View | z motywu |
 | `--ce-chip` | Kolor znaczników linii (np. L12) w panelach bocznych | z motywu |
 
-## Zaawansowany wygląd (domyślnie ukryty; 0 = wartość domyślna)
+## Zaawansowany wygląd
+
+Odstępy nad paskiem bloku, pod nim i nad paskiem notatki można ustawić w zakresie 0–120 px. Domyślnie wynoszą 4 px.
 
 | Zmienna | Znaczenie | Domyślnie |
 |---|---|---|
+| `--ce-block-top` | Odstęp nad paskiem bloku podczas edycji i odczytu | `4px` |
+| `--ce-block-content-gap` | Odstęp między paskiem a pierwszym wierszem kodu | `4px` |
+| `--ce-note-top` | Odstęp nad paskiem notatki | `4px` |
+| `--ce-mobile-block-top` | Dodatkowe przesunięcie paska bloku na telefonie | `0px` |
 | `--ce-gutter` | Odstęp paska od przycisku kopiowania Obsidiana | `max(44px, 3em)` |
 | `--ce-action-font` | Rozmiar czcionki przycisków paska | `--font-ui-smaller` |
 | `--ce-action-gap` | Odstęp między przyciskami paska | `.3em` (blok), `.35em` (notatka) |
-| `--ce-indent` | Wcięcie zagnieżdżony fragmentów | `1em` |
+| `--ce-indent` | Wcięcie zagnieżdżonych fragmentów | `1em` |
 | `--ce-touch` | Minimalny cel dotyku przycisku akcji przy folderze na telefonie | `44px` |
 | `--ce-mobile-gap` | Odstęp między przyciskami na telefonie | `--size-2-2` |
 | `--ce-mobile-top` | Dodatkowe odsunięcie od góry paska akcji notatki na telefonie, ponad bezpieczny obszar i nagłówek | `0px` |

@@ -6,7 +6,10 @@ import type * as locale from "../src/locale";
 import type { MarkdownEmbedWidget } from "../src/editor";
 
 type TestApi = Pick<typeof fragments, "parseRef" | "REF_RE" | "formatEmbed" | "rewriteText"> &
-  Pick<typeof locale, "t" | "CE_LOCALES"> & { MarkdownEmbedWidget: typeof MarkdownEmbedWidget };
+  Pick<typeof locale, "t" | "CE_LOCALES"> & {
+    MarkdownEmbedWidget: typeof MarkdownEmbedWidget;
+    blockUsage: typeof import("../src/block-usage").blockUsage;
+  };
 const hostTypes = new Proxy(
   {},
   {
@@ -25,7 +28,7 @@ export function loadBundle(path = "dist/main.js", globals: Context = {}) {
   context.createSpan = () => ({});
   runInNewContext(readFileSync(path, "utf8"), context, { filename: path });
   const api: TestApi = runInNewContext(
-    "({ parseRef, REF_RE, formatEmbed, rewriteText, MarkdownEmbedWidget, t, CE_LOCALES })",
+    "({ parseRef, REF_RE, formatEmbed, rewriteText, blockUsage, MarkdownEmbedWidget, t, CE_LOCALES })",
     context,
   );
   const Plugin = context.module.exports as new () => CodeEmbedPlugin;

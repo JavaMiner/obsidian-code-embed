@@ -15,7 +15,7 @@ Guarda la instrucción final de varios prompts en una nota llamada `Plantillas`.
 Inserta el siguiente bloque en otra nota. Pulsa **⧉ Copy+** y pega el resultado: `Da tres ejemplos.`
 
 ```ce
-![Plantillas:<<VARIABLE>>]
+![Plantillas<<VARIABLE>>]
 ```
 
 Coloca estas definiciones equivalentes en notas distintas o termina la sección con otro encabezado del mismo nivel.
@@ -41,19 +41,19 @@ Paquete `![<<sys:package>>]`, nota `![<<sys:note>>]`
 
 ## Insertar el fragmento
 
-`![origen:selector(argumentos)]`
-
-Omite el origen para usar la nota actual. Los dos puntos solo separan el origen del selector.
+Los dos puntos solo introducen un intervalo de líneas. `![:3-8]` selecciona las líneas 3 a 8 de la nota actual.
 
 - `![Plantillas]` — Nota completa
 - `![Plantillas:3-8]` — Líneas, extremos incluidos
-- `![Plantillas:#Estilo]` — Sección con encabezado
-- `![Plantillas:##Estilo]` — Contenido de la sección
-- `![Plantillas:##Capitulo#Estilo]` — Contenido de la subsección
-- `![Plantillas:<estilo>]` — Elemento con sus etiquetas
-- `![Plantillas:<<estilo>>]` — Contenido del elemento
+- `![Plantillas#Estilo]` — Sección con encabezado
+- `![Plantillas##Estilo]` — Contenido de la sección
+- `![Plantillas##Capitulo#Estilo]` — Contenido de la subsección
+- `![Plantillas<estilo>]` — Elemento con sus etiquetas
+- `![Plantillas<<estilo>>]` — Contenido del elemento
 - `![#Estilo]` · `![##Estilo]` — Sección local
 - `![<estilo>]` · `![<<estilo>>]` — Etiqueta local
+
+🖍️ **Resaltar** — Bloques con importaciones (azul): ①. Bloques usados en otras notas (ámbar): ②.
 
 ## Pasar argumentos
 
@@ -68,7 +68,7 @@ Ambas llamadas producen el resultado siguiente. `$1`–`$9` seleccionan un valor
 Responde en español. Tono: directo.
 ```
 
-`![Compartido:##Tono($1)]`
+`![Compartido##Tono($1)]`
 
 ## Previsualizar y copiar
 
@@ -96,7 +96,7 @@ Prompts/
     Estilo.md
 ```
 
-`Prompts/Inicio.md` → `![Compartido/Estilo:##Tono]`
+`Prompts/Inicio.md` → `![Compartido/Estilo##Tono]`
 
 El marcador más cercano delimita toda la expansión. Los nombres cortos deben ser únicos. Si hay duplicados, utiliza una ruta indicada en el mensaje de error. Las rutas con barra parten de la raíz del paquete. Los paquetes anidados son independientes. Mueve la carpeta con su marcador para conservar las referencias.
 
