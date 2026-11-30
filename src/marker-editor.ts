@@ -9,8 +9,13 @@ import {
 import { EditorState } from "@codemirror/state";
 import { EditorView, keymap } from "@codemirror/view";
 import { defaultKeymap, history, historyKeymap } from "@codemirror/commands";
-import { createCodeBlockExtension, createMarkdownExtension, refresh } from "./editor";
-import { noteReferences } from "./action-markdown";
+import {
+  createCodeBlockExtension,
+  createMarkdownExtension,
+  refreshEditor,
+  usageDecorations,
+} from "./editor";
+import { noteReferences, isTagReference } from "./action-markdown";
 import { actionBar, type Action } from "./note-actions";
 import type CodeEmbedPlugin from "./main";
 import { MARKER } from "./package-index";
@@ -87,6 +92,7 @@ export class MarkerEditor extends ItemView {
       );
       if (mode === "preview") await this.renderPreview(text);
       else this.openEditor(text);
+      this.updateLock();
     }
     await super.setState(state, result);
   }
@@ -104,6 +110,7 @@ export class MarkerEditor extends ItemView {
           role: "textbox",
           "aria-multiline": "true",
         }),
+        usageDecorations(),
         history(),
         keymap.of([...defaultKeymap, ...historyKeymap]),
         createCodeBlockExtension(this.plugin, this.path),
@@ -133,11 +140,15 @@ export class MarkerEditor extends ItemView {
   private updateLock() {
     const lock = this.bar?.querySelector<HTMLButtonElement>("[data-action=permanent]");
     if (lock) lock.disabled = !this.hasReferences();
+    if (this.bar)
+      void this.plugin.actions.usage
+        .sync(this.bar, this.contentEl, this.path, this.text, this.editor)
+        .catch(this.report);
   }
 
   refreshActions() {
-    if (this.editor)
-      this.editor.dispatch({ effects: [this.editor.scrollSnapshot(), refresh.of(null)] });
+    this.updateLock();
+    if (this.editor) refreshEditor(this.editor, Platform.isMobile);
     if (this.mode === "preview") void this.renderPreview(this.text).catch(this.report);
   }
 
@@ -157,10 +168,38 @@ export class MarkerEditor extends ItemView {
     this.preview?.remove();
     this.previewOwner = this.addChild(new Component());
     this.preview = this.contentEl.createDiv({ cls: "ce-marker-preview-content markdown-rendered" });
-    await this.plugin.renderMd(text, this.preview, this.path, this.previewOwner);
+    // A hidden note has no section metadata for recovering tag selectors stripped as HTML.
+    const parts: string[] = [];
+    let from = 0;
+    for (const match of noteReferences(text)) {
+      if (match.local !== null || match.inlineCode || !isTagReference(match.ref)) continue;
+      parts.push(
+        text.slice(from, match.from),
+        text
+          .slice(match.from, match.to)
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;"),
+      );
+      from = match.to;
+    }
+    parts.push(text.slice(from));
+    await this.plugin.renderMd(parts.join(""), this.preview, this.path, this.previewOwner);
   }
 
   private async run(action: Action) {
+    if (action === "highlight") {
+      if (this.bar)
+        await this.plugin.actions.usage.sync(
+          this.bar,
+          this.contentEl,
+          this.path,
+          this.text,
+          this.editor,
+          true,
+        );
+      return;
+    }
     if (action === "actionSettings") return this.plugin.openActionSettings();
     if (action === "view") {
       const mode = this.mode === "preview" ? "source" : "preview";

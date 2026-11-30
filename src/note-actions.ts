@@ -5,6 +5,7 @@ import {
   Modal,
   Notice,
   Platform,
+  type Editor,
   type TFile,
   type WorkspaceLeaf,
 } from "obsidian";
@@ -18,11 +19,19 @@ import {
   selectedKinds,
   type ResolveReference,
 } from "./action-markdown";
+import type { EditorView } from "@codemirror/view";
+import { UsageDisplay } from "./usage-display";
 import { snapshotName } from "./snapshot-name";
 import { applyArgs } from "./fragments";
 import { t } from "./locale";
 
-const icons = { copy: "copy", view: "👁️", permanent: "🔒", actionSettings: "⚙️" } as const;
+const icons = {
+  copy: "copy",
+  view: "👁️",
+  highlight: "🖍️",
+  permanent: "🔒",
+  actionSettings: "⚙️",
+} as const;
 export type Action = keyof typeof icons;
 export interface BlockTarget {
   line: number;
@@ -37,8 +46,9 @@ export function actionBar(
   noteHasReferences?: boolean,
 ) {
   const bar = parent.createSpan({ cls });
-  for (const action of ["copy", "view", "permanent", "actionSettings"] as const) {
-    if (action === "permanent" && noteHasReferences === undefined) continue;
+  for (const action of ["copy", "view", "highlight", "permanent", "actionSettings"] as const) {
+    if ((action === "permanent" || action === "highlight") && noteHasReferences === undefined)
+      continue;
     const label = t(action === "permanent" ? "saveSnapshot" : action);
     const button = bar.createEl("button", {
       attr: { type: "button", "data-action": action, "aria-label": label, title: label },
@@ -52,12 +62,17 @@ export function actionBar(
           {
             copy: "copyLabel",
             view: "previewLabel",
+            highlight: "highlight",
             permanent: "freezeLabel",
             actionSettings: "settingsLabel",
           } as const
         )[action],
       ),
     });
+    if (action === "highlight") {
+      button.setAttribute("aria-pressed", "false");
+      button.createSpan({ cls: "ce-usage-count", text: "0/0" });
+    }
     button.disabled = action === "permanent" && !noteHasReferences;
     let busy = false;
     button.onmousedown = (event) => event.preventDefault();
@@ -83,7 +98,22 @@ export class NoteActions {
 
   private readonly reservedPaths = new Set<string>();
 
-  constructor(private readonly plugin: CodeEmbedPlugin) {}
+  readonly usage: UsageDisplay;
+  constructor(private readonly plugin: CodeEmbedPlugin) {
+    this.usage = new UsageDisplay(plugin);
+  }
+
+  private syncUsage(
+    view: MarkdownView,
+    bar: HTMLElement,
+    toggle = false,
+    source = view.getViewData(),
+  ) {
+    if (!view.file) return;
+    const cm =
+      view.getMode() === "source" ? (view.editor as Editor & { cm?: EditorView }).cm : undefined;
+    return this.usage.sync(bar, view.contentEl, view.file.path, source, cm, toggle);
+  }
 
   private get workspace() {
     return this.plugin.app.workspace;
@@ -134,7 +164,8 @@ export class NoteActions {
     for (const leaf of this.workspace.getLeavesOfType("markdown")) {
       const view = leaf.view;
       if (!(view instanceof MarkdownView) || !view.file) continue;
-      const hasRefs = !noteReferences(view.getViewData()).next().done;
+      const source = view.getViewData();
+      const hasRefs = !noteReferences(source).next().done;
       const mobile = Platform.isMobile;
       const host = mobile
         ? view.contentEl.querySelector<HTMLElement>(
@@ -152,6 +183,7 @@ export class NoteActions {
       const lock = bar.querySelector<HTMLButtonElement>("[data-action=permanent]");
       if (lock) lock.disabled = !hasRefs;
       this.updatePackageAction(bar, view.file);
+      void this.syncUsage(view, bar, false, source)?.catch(console.error);
     }
   }
 
@@ -183,6 +215,11 @@ export class NoteActions {
     if (!file) return;
     if (action === "actionSettings") return this.plugin.openActionSettings();
     if (action === "view") return this.split(view);
+    if (action === "highlight") {
+      const bar = view.contentEl.querySelector<HTMLElement>(".ce-note-actions");
+      if (bar) await this.syncUsage(view, bar, true);
+      return;
+    }
 
     const other = this.workspace
       .getLeavesOfType("markdown")

@@ -115,3 +115,17 @@ test("snapshot names use local dates, custom patterns and distinct fallback vers
   assert.equal(snapshotName("[name].archive", "test", date, 2), "test.archive.v2.md");
   assert.throws(() => snapshotName("../[name].md", "test", date, 1));
 });
+
+test("tag references in quoted prose retain their literal presentation", () => {
+  const text = "'![<tone>]' ‘![Book<<tone>>]’ \x60![<<tone>>]\x60 ![<plain>]";
+  const matches = [...noteReferences(text)];
+  assert.deepEqual(
+    matches.map((m) => [m.ref, m.quotedTag, m.inlineCode]),
+    [
+      ["<tone>", true, false],
+      ["Book<<tone>>", true, false],
+      ["<<tone>>", false, true],
+      ["<plain>", false, false],
+    ],
+  );
+});

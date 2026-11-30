@@ -146,7 +146,7 @@ test("only note actions offer a snapshot, enabled when references exist", () => 
     const buttons = new Map<string, { disabled: boolean }>();
     const bar = {
       createEl(_tag: string, options: { attr: Record<string, string> }) {
-        const button = { createSpan() {}, disabled: false };
+        const button = { createSpan() {}, setAttribute() {}, disabled: false };
         buttons.set(options.attr["data-action"], button);
         return button;
       },
@@ -156,7 +156,7 @@ test("only note actions offer a snapshot, enabled when references exist", () => 
       [...buttons.keys()],
       hasRefs === undefined
         ? ["copy", "view", "actionSettings"]
-        : ["copy", "view", "permanent", "actionSettings"],
+        : ["copy", "view", "highlight", "permanent", "actionSettings"],
     );
     if (hasRefs !== undefined) assert.equal(buttons.get("permanent")?.disabled, !hasRefs);
   }

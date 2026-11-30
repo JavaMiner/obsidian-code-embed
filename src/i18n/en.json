@@ -189,5 +189,13 @@
   "signedOffsetHelp": "Negative moves it up; positive moves it down.",
   "mobileButtonHeight": "Mobile toolbar button minimum height (px)",
   "mobileButtonPadding": "Mobile toolbar button side padding (px)",
-  "mobileNoteBottom": "Spacing below mobile note toolbar (px)"
+  "mobileNoteBottom": "Spacing below mobile note toolbar (px)",
+  "blockToolbarTop": "Space above block toolbar (px)",
+  "blockContentGap": "Space below block toolbar (px)",
+  "noteToolbarTop": "Space above note toolbar (px)",
+  "blockToolbarTopHelp": "Distance from the top of the code block in editing and reading views (0–120 px).",
+  "blockContentGapHelp": "Distance between the toolbar and the first line of code (0–120 px).",
+  "noteToolbarTopHelp": "Additional space below the note header (0–120 px).",
+  "highlight": "Highlight",
+  "highlightCounts": "Imported blocks (blue): {imports}. Blocks used in other notes (amber): {exports}."
 }

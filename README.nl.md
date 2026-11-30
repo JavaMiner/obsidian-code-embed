@@ -15,7 +15,7 @@ Bewaar de gedeelde slotinstructie van meerdere prompts in een notitie met de naa
 Plaats het volgende blok in een andere notitie. Kies **⧉ Copy+** en plak de tekst: `Geef drie voorbeelden.`
 
 ```ce
-![Sjablonen:<<VARIABELE>>]
+![Sjablonen<<VARIABELE>>]
 ```
 
 Zet deze gelijkwaardige definities in aparte notities of sluit de sectie af met een volgende kop van hetzelfde niveau.
@@ -41,19 +41,19 @@ Pakket `![<<sys:package>>]`, notitie `![<<sys:note>>]`
 
 ## Het fragment invoegen
 
-`![bron:selector(argumenten)]`
-
-Laat de bron weg voor de huidige notitie. Een dubbele punt staat alleen tussen de bron en de selector.
+Gebruik een dubbele punt alleen voor een regelbereik. `![:3-8]` selecteert regel 3 tot en met 8 van de huidige notitie.
 
 - `![Sjablonen]` — Hele notitie
 - `![Sjablonen:3-8]` — Regels inclusief beide grenzen
-- `![Sjablonen:#Stijl]` — Sectie met kop
-- `![Sjablonen:##Stijl]` — Inhoud van de sectie
-- `![Sjablonen:##Hoofdstuk#Stijl]` — Inhoud van de subsectie
-- `![Sjablonen:<stijl>]` — Element met beide tags
-- `![Sjablonen:<<stijl>>]` — Inhoud van het element
+- `![Sjablonen#Stijl]` — Sectie met kop
+- `![Sjablonen##Stijl]` — Inhoud van de sectie
+- `![Sjablonen##Hoofdstuk#Stijl]` — Inhoud van de subsectie
+- `![Sjablonen<stijl>]` — Element met beide tags
+- `![Sjablonen<<stijl>>]` — Inhoud van het element
 - `![#Stijl]` · `![##Stijl]` — Lokale sectie
 - `![<stijl>]` · `![<<stijl>>]` — Lokale tag
+
+🖍️ **Markeren** — Blokken met imports (blauw): ①. Blokken gebruikt in andere notities (oranje): ②.
 
 ## Argumenten doorgeven
 
@@ -68,7 +68,7 @@ Beide aanroepen geven het onderstaande resultaat. `$1`–`$9` kiezen een waarde,
 Antwoord in het Nederlands. Toon: direct.
 ```
 
-`![Gedeeld:##Toon($1)]`
+`![Gedeeld##Toon($1)]`
 
 ## Bekijken en kopiëren
 
@@ -96,7 +96,7 @@ Prompts/
     Stijl.md
 ```
 
-`Prompts/Begin.md` → `![Gedeeld/Stijl:##Toon]`
+`Prompts/Begin.md` → `![Gedeeld/Stijl##Toon]`
 
 De dichtstbijzijnde markering begrenst de volledige uitwerking. Een korte naam moet uniek zijn. Kies bij dubbele namen een pad uit de foutmelding. Paden met een schuine streep beginnen bij de hoofdmap van het pakket. Geneste pakketten staan op zichzelf. Verplaats de map samen met de markering om verwijzingen te behouden.
 

@@ -15,7 +15,7 @@ Speichere die gemeinsame Schlussanweisung mehrerer Prompts in einer Notiz namens
 Füge den folgenden Block in eine andere Notiz ein. Wähle **⧉ Copy+** und füge das Ergebnis ein: `Nenne drei Beispiele.`
 
 ```ce
-![Vorlagen:<<VARIABLE>>]
+![Vorlagen<<VARIABLE>>]
 ```
 
 Lege diese gleichwertigen Definitionen in getrennten Notizen an oder schließe den Abschnitt mit einer weiteren Überschrift derselben Ebene ab.
@@ -41,19 +41,19 @@ Paket `![<<sys:package>>]`, Notiz `![<<sys:note>>]`
 
 ## Fragment einbetten
 
-`![Quelle:Selektor(Argumente)]`
-
-Lass die Quelle weg, um die aktuelle Notiz zu verwenden. Der Doppelpunkt steht nur zwischen Quelle und Selektor.
+Ein Doppelpunkt leitet ausschließlich einen Zeilenbereich ein. `![:3-8]` bezeichnet die Zeilen 3–8 der aktuellen Notiz.
 
 - `![Vorlagen]` — Ganze Notiz
 - `![Vorlagen:3-8]` — Zeilen einschließlich beider Grenzen
-- `![Vorlagen:#Stil]` — Abschnitt mit Überschrift
-- `![Vorlagen:##Stil]` — Abschnittsinhalt
-- `![Vorlagen:##Kapitel#Stil]` — Inhalt des Unterabschnitts
-- `![Vorlagen:<stil>]` — Element mit seinen Tags
-- `![Vorlagen:<<stil>>]` — Inhalt des Elements
+- `![Vorlagen#Stil]` — Abschnitt mit Überschrift
+- `![Vorlagen##Stil]` — Abschnittsinhalt
+- `![Vorlagen##Kapitel#Stil]` — Inhalt des Unterabschnitts
+- `![Vorlagen<stil>]` — Element mit seinen Tags
+- `![Vorlagen<<stil>>]` — Inhalt des Elements
 - `![#Stil]` · `![##Stil]` — Lokaler Abschnitt
 - `![<stil>]` · `![<<stil>>]` — Lokales Tag
+
+🖍️ **Markieren** — Blöcke mit Importen (blau): ①. In anderen Notizen verwendete Blöcke (bernsteinfarben): ②.
 
 ## Argumente übergeben
 
@@ -68,7 +68,7 @@ Beide Aufrufe liefern das folgende Ergebnis. `$1`–`$9` wählen ein Argument au
 Antworte auf Deutsch. Ton: sachlich.
 ```
 
-`![Gemeinsam:##Ton($1)]`
+`![Gemeinsam##Ton($1)]`
 
 ## Vorschau und Kopieren
 
@@ -94,7 +94,7 @@ Prompts/
     Stil.md
 ```
 
-`Prompts/Start.md` → `![Gemeinsam/Stil:##Ton]`
+`Prompts/Start.md` → `![Gemeinsam/Stil##Ton]`
 
 Die nächstgelegene Markierungsdatei begrenzt die gesamte Auflösung. Kurznamen müssen eindeutig sein. Wähle bei Mehrdeutigkeit einen Pfad aus der Fehlermeldung. Pfade mit Schrägstrich beginnen an der Paketwurzel. Verschachtelte Pakete sind eigenständig. Verschiebe den Ordner zusammen mit seiner Markierung, damit Verweise erhalten bleiben.
 

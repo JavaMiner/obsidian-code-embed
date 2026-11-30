@@ -15,7 +15,7 @@ Piszesz kilka promptów, które mają kończyć się takim samym poleceniem. Zap
 W innej notatce wstaw poniższy blok. Stuknij **⧉ Copy+** i wklej wynik. Otrzymasz `Podaj trzy przykłady.`
 
 ```ce
-![Szablony:<<ZMIENNA>>]
+![Szablony<<ZMIENNA>>]
 ```
 
 Umieść te równoważne definicje w oddzielnych notatkach lub zakończ sekcję kolejnym nagłówkiem tego samego poziomu.
@@ -41,19 +41,19 @@ Pakiet `![<<sys:package>>]`, notatka `![<<sys:note>>]`
 
 ## Osadź fragment
 
-`![źródło:selektor(argumenty)]`
-
-Pomiń źródło dla bieżącej notatki. Dwukropek wpisz tylko między źródłem a selektorem.
+Dwukropek rozpoczyna wyłącznie zakres linii. Zapis `![:3-8]` oznacza linie 3–8 bieżącej notatki.
 
 - `![Szablony]` — Cała notatka
 - `![Szablony:3-8]` — Linie włącznie
-- `![Szablony:#Styl]` — Sekcja z nagłówkiem
-- `![Szablony:##Styl]` — Treść sekcji
-- `![Szablony:##Rozdział#Styl]` — Treść podsekcji
-- `![Szablony:<styl>]` — Zewnętrzny tag z treścią
-- `![Szablony:<<styl>>]` — Wnętrze tagu
+- `![Szablony#Styl]` — Sekcja z nagłówkiem
+- `![Szablony##Styl]` — Treść sekcji
+- `![Szablony##Rozdział#Styl]` — Treść podsekcji
+- `![Szablony<styl>]` — Zewnętrzny tag z treścią
+- `![Szablony<<styl>>]` — Wnętrze tagu
 - `![#Styl]` · `![##Styl]` — Sekcja lokalna
 - `![<styl>]` · `![<<styl>>]` — Tag lokalny
+
+🖍️ **Podświetl** — Bloki z importem (niebieskie): ①. Bloki używane w innych notatkach (bursztynowe): ②.
 
 ## Przekaż argumenty
 
@@ -68,7 +68,7 @@ Oba wywołania dają poniższy wynik. `$1`–`$9` wybierają argument, `$*` łą
 Odpowiedz po polsku. Ton: rzeczowy.
 ```
 
-`![Wspólne:##Ton($1)]`
+`![Wspólne##Ton($1)]`
 
 ## Podejrzyj i skopiuj
 
@@ -96,7 +96,7 @@ Prompts/
     Styl.md
 ```
 
-`Prompts/Start.md` → `![Wspólne/Styl:##Ton]`
+`Prompts/Start.md` → `![Wspólne/Styl##Ton]`
 
 Najbliższy znacznik wyznacza granicę całego rozwinięcia. Krótka nazwa musi być jednoznaczna. Przy duplikacie wybierz ścieżkę podaną w błędzie. Ścieżki z ukośnikiem zaczynają się w korzeniu. Zagnieżdżone pakiety są odrębne. Przenieś katalog razem ze znacznikiem, aby zachować odwołania.
 

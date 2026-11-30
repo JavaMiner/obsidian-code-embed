@@ -451,27 +451,9 @@ export class CodeEmbedSettings extends PluginSettingTab {
     ];
     if (this.plugin.settings.showAdvancedAppearance) {
       items.push(
-        this.pxField(
-          "blockToolbarTop",
-          "Space above block toolbar (px)",
-          120,
-          0,
-          "Distance from the top of the code block in editing and reading views (0–120 px).",
-        ),
-        this.pxField(
-          "blockContentGap",
-          "Space below block toolbar (px)",
-          120,
-          0,
-          "Distance between the toolbar and the first line of code (0–120 px).",
-        ),
-        this.pxField(
-          "noteToolbarTop",
-          "Space above note toolbar (px)",
-          120,
-          0,
-          "Additional space below the note header (0–120 px).",
-        ),
+        this.pxField("blockToolbarTop", t("blockToolbarTop"), 120, 0, t("blockToolbarTopHelp")),
+        this.pxField("blockContentGap", t("blockContentGap"), 120, 0, t("blockContentGapHelp")),
+        this.pxField("noteToolbarTop", t("noteToolbarTop"), 120, 0, t("noteToolbarTopHelp")),
         this.pxField("mobileTop", t("mobileTop"), 64, -64),
         this.pxField("mobileBlockTop", t("mobileBlockTop"), 64, -64),
         this.pxField("mobileButtonHeight", t("mobileButtonHeight"), 64),
@@ -654,8 +636,10 @@ export class EmbedSuggest extends EditorSuggest<string> {
   selectSuggestion(value: string) {
     if (!this.context) return;
     const { editor, start, end } = this.context;
-    editor.replaceRange(value, start, end);
-    editor.setCursor({ line: start.line, ch: start.ch + value.length });
+    editor.transaction({
+      changes: [{ from: start, to: end, text: value }],
+      selection: { from: { line: start.line, ch: start.ch + value.length } },
+    });
   }
 }
 

@@ -155,7 +155,7 @@ function findSection(
     const isFenceLine = FENCE_RE.test(lines[i]);
     if (includeFencedHeadings) {
       if (isFenceLine) {
-        if (start >= 0) return lines.slice(withHeading ? start - 1 : start, i).join("\n");
+        if (start >= 0) return { start: withHeading ? start - 1 : start, end: i };
         continue;
       }
     } else if (fence[i]) {
@@ -169,14 +169,14 @@ function findSection(
         level = h[1].length;
       }
     } else if (h[1].length <= level) {
-      return lines.slice(withHeading ? start - 1 : start, i).join("\n");
+      return { start: withHeading ? start - 1 : start, end: i };
     }
   }
   if (start < 0) throw sectionError(text, title);
-  return lines.slice(withHeading ? start - 1 : start).join("\n");
+  return { start: withHeading ? start - 1 : start, end: lines.length };
 }
 
-function sliceSection(text: string, spec: string) {
+function sectionLines(text: string, spec: string) {
   const withHeading = !spec.startsWith("##");
   const titles = spec
     .replace(/^#+\s*/, "")
@@ -186,12 +186,17 @@ function sliceSection(text: string, spec: string) {
   if (!titles.length) throw new Error(t("emptySection"));
   function selectHeadingPath(includeFencedHeadings: boolean) {
     let section = stripFrontmatter(text);
+    let start = countNewlines(text.slice(0, text.length - section.length));
+    let length = 0;
     for (const [index, title] of titles.entries()) {
       if (title.startsWith("^")) throw new Error(t("blockUnsupported"));
       const includeHeading = withHeading && index === titles.length - 1;
-      section = findSection(section, title, includeHeading, includeFencedHeadings);
+      const found = findSection(section, title, includeHeading, includeFencedHeadings);
+      start += found.start;
+      length = found.end - found.start;
+      section = section.split("\n").slice(found.start, found.end).join("\n");
     }
-    return section;
+    return { start, end: start + length };
   }
 
   try {
@@ -205,7 +210,7 @@ function sliceSection(text: string, spec: string) {
   }
 }
 
-function sliceLines(text: string, a: string, b: string) {
+function lineRange(text: string, a: string, b: string) {
   const lines = text.split("\n");
   const from = Number(a);
   let to;
@@ -215,10 +220,10 @@ function sliceLines(text: string, a: string, b: string) {
   if (from < 1 || from > lines.length || to < from || to > lines.length) {
     throw new Error(t("invalidRange", { range: a + "-" + (b ?? ""), last: lines.length }));
   }
-  return lines.slice(from - 1, to).join("\n");
+  return { start: from - 1, end: to };
 }
 
-function sliceTag(text: string, tag: string, inner: boolean) {
+function tagOffsets(text: string, tag: string) {
   const open = "<" + tag + ">",
     close = "</" + tag + ">";
   // Keep offsets into the original text while excluding tag names inside references.
@@ -227,20 +232,45 @@ function sliceTag(text: string, tag: string, inner: boolean) {
   if (i < 0) throw new Error(t("missingTag", { tag: "<" + tag + ">" }));
   const j = definitions.indexOf(close, i + open.length);
   if (j < 0) throw new Error(t("missingTag", { tag: "</" + tag + ">" }));
+  return { from: i, to: j + close.length, innerFrom: i + open.length, innerTo: j };
+}
+
+function sliceTag(text: string, tag: string, inner: boolean) {
+  const span = tagOffsets(text, tag);
   if (inner) {
-    let s = text.slice(i + open.length, j);
+    let s = text.slice(span.innerFrom, span.innerTo);
     s = s.replace(/^\r?\n/, "").replace(/\r?\n$/, "");
     return s.includes("\n") ? s : s.trim();
   }
-  return text.slice(i, j + close.length);
+  return text.slice(span.from, span.to);
 }
 
 export function slice(text: string, range: string) {
   if (!range) return stripFrontmatter(text);
   let m;
   if ((m = /^(<<?)([\w:.-]+)>>?$/.exec(range))) return sliceTag(text, m[2], m[1] === "<<");
-  if (range.startsWith("#")) return sliceSection(text, range);
-  if ((m = /^(\d+)-(-\d+|\d*)$/.exec(range))) return sliceLines(text, m[1], m[2]);
+  const lines = fragmentLines(text, range);
+  return text.split("\n").slice(lines.start, lines.end).join("\n");
+}
+
+// Zero-based, end-exclusive source lines. A tagged fragment includes its boundary lines.
+export function fragmentLines(text: string, range: string) {
+  if (!range)
+    return {
+      start: countNewlines(text.slice(0, text.length - stripFrontmatter(text).length)),
+      end: text.split("\n").length,
+    };
+  const tag = /^<<?([\w:.-]+)>>?$/.exec(range);
+  if (tag) {
+    const span = tagOffsets(text, tag[1]);
+    return {
+      start: countNewlines(text.slice(0, span.from)),
+      end: countNewlines(text.slice(0, span.to)) + 1,
+    };
+  }
+  if (range.startsWith("#")) return sectionLines(text, range);
+  let m;
+  if ((m = /^(\d+)-(-\d+|\d*)$/.exec(range))) return lineRange(text, m[1], m[2]);
   throw new Error(t("unknownSelector") + ": " + range);
 }
 

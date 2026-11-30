@@ -45,20 +45,21 @@ test("release metadata, funding and build output", () => {
     assert.deepEqual({ ...locales[language] }, JSON.parse(read("src/i18n/" + language + ".json")));
 });
 
-test("guides document system variables and support, and English examples use canonical selectors", () => {
-  let translatedExamples: string[] | undefined;
+test("all seven guides document the same canonical selectors, system variables and support", () => {
+  let expectedExamples: string[] | undefined;
   for (const suffix of ["", ".pl", ".de", ".fr", ".es", ".nl", ".it"]) {
     const guide = read("README" + suffix + ".md");
     const prose = guide.replace(/```[^\n]*\n[\s\S]*?```/g, "");
     assert.ok(guide.includes("](SYSTEM-VARIABLES.md)"));
     for (const key of ["package", "note"]) assert.ok(guide.includes("![<<sys:" + key + ">>]"));
-    if (suffix) {
+    {
       const examples = [...guide.matchAll(/`(!\[[^`]*?\]|\$\[[^`]*?\])`/g)].map((m) =>
         m[1].replace(/[\p{L}\p{M}]+/gu, "word"),
       );
-      if (translatedExamples) assert.deepEqual(examples, translatedExamples);
-      translatedExamples = examples;
-    } else assert.doesNotMatch(prose, /!\[[^\]\n]*?:[#<]/);
+      if (expectedExamples) assert.deepEqual(examples, expectedExamples);
+      expectedExamples = examples;
+    }
+    assert.doesNotMatch(prose, /!\[[^\]\n]*?:[#<]/);
     assert.ok(guide.includes("https://ko-fi.com/x480447"));
     assert.doesNotMatch(prose, /!\[\[|\$\[|!\[\.:/u);
   }

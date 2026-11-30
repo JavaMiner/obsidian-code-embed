@@ -189,5 +189,13 @@
   "signedOffsetHelp": "Une valeur négative décale vers le haut, une valeur positive vers le bas.",
   "mobileButtonHeight": "Hauteur minimale des boutons de barre sur mobile (px)",
   "mobileButtonPadding": "Marge intérieure latérale des boutons de barre sur mobile (px)",
-  "mobileNoteBottom": "Espacement sous la barre de note sur mobile (px)"
+  "mobileNoteBottom": "Espacement sous la barre de note sur mobile (px)",
+  "blockToolbarTop": "Espace au-dessus de la barre du bloc (px)",
+  "blockContentGap": "Espace sous la barre du bloc (px)",
+  "noteToolbarTop": "Espace au-dessus de la barre de la note (px)",
+  "blockToolbarTopHelp": "Distance depuis le haut du bloc de code en édition et en lecture (0–120 px).",
+  "blockContentGapHelp": "Espace entre la barre et la première ligne de code (0–120 px).",
+  "noteToolbarTopHelp": "Espace supplémentaire sous l’en-tête de la note (0–120 px).",
+  "highlight": "Surligner",
+  "highlightCounts": "Blocs avec importations (bleu) : {imports}. Blocs utilisés dans d’autres notes (ambre) : {exports}."
 }
