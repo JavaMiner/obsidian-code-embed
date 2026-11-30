@@ -226,10 +226,7 @@ export class CodeEmbedSettings extends PluginSettingTab {
         );
       }
       const controls = [this.toggle("showActionLabels", t("showActionLabels"), "")];
-      if (kind) controls.push(this.blockOpacity());
       if (!kind) controls.push(this.templateRow());
-      if (kind === "markdown" || kind === "xml")
-        controls.push(this.toggle("viewTree", t("viewTree"), t("viewTreeHelp")));
       if (kind === "xml") controls.push(this.toggle("xmlPlain", t("xmlPlain"), t("xmlPlainHelp")));
       if (kind === "ce")
         controls.push(
@@ -309,7 +306,6 @@ export class CodeEmbedSettings extends PluginSettingTab {
         type: "group",
         heading: t("previewMode"),
         items: [
-          this.toggle("viewTree", t("viewTree"), t("viewTreeHelp")),
           this.toggle("xmlPlain", t("xmlPlain"), t("xmlPlainHelp")),
           this.slider("treeOpenDepth", t("treeOpenDepth"), t("treeOpenDepthHelp"), 0, 10, 1),
           this.slider("inlineMax", t("inlineMax"), t("inlineMaxHelp"), 0, 200, 10),
@@ -318,11 +314,7 @@ export class CodeEmbedSettings extends PluginSettingTab {
       {
         type: "group",
         heading: t("blockKinds"),
-        items: [
-          this.toggle("showActionLabels", t("showActionLabels"), ""),
-          this.blockOpacity(),
-          ...this.blockKinds(),
-        ],
+        items: [this.toggle("showActionLabels", t("showActionLabels"), ""), ...this.blockKinds()],
       },
       { type: "group", heading: t("noteActions"), items: [this.templateRow()] },
       {
@@ -454,6 +446,8 @@ export class CodeEmbedSettings extends PluginSettingTab {
     ];
     if (this.plugin.settings.showAdvancedAppearance) {
       items.push(
+        this.blockOpacity(),
+        this.toggle("viewTree", t("viewTree"), t("viewTreeHelp")),
         this.pxField("blockToolbarTop", t("blockToolbarTop"), 120, 0, t("blockToolbarTopHelp")),
         this.pxField("blockContentGap", t("blockContentGap"), 120, 0, t("blockContentGapHelp")),
         this.pxField("noteToolbarTop", t("noteToolbarTop"), 120, 0, t("noteToolbarTopHelp")),

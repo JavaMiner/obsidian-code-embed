@@ -198,7 +198,7 @@
   "noteToolbarTopHelp": "Extra ruimte onder de kop van de notitie (0–120 px).",
   "highlight": "Markeren",
   "highlightCounts": "Verwijzingen in deze notitie: {imports}. Citaten uit deze notitie: {exports}.",
-  "usageExternal": "Markering: externe notitie",
+  "usageExternal": "Definitie aangehaald in een andere pakketnotitie",
   "usageLocal": "Markering: huidige notitie",
-  "usagePackage": "Markering: andere notitie in dit pakket"
+  "usagePackage": "Import uit een andere pakketnotitie"
 }

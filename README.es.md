@@ -53,7 +53,7 @@ Los dos puntos solo introducen un intervalo de líneas. `![:3-8]` selecciona las
 - `![#Estilo]` · `![##Estilo]` — Sección local
 - `![<estilo>]` · `![<<estilo>>]` — Etiqueta local
 
-🖍️ **Resaltar** — Referencias en la nota: ①. Citas de la nota o sus fragmentos: ②. Marcador: nota externa · Marcador: nota actual · Marcador: otra nota del paquete.
+🖍️ **Resaltar** — Referencias en la nota: ①. Citas de la nota o sus fragmentos: ②. Definición citada por otra nota del paquete · Marcador: nota actual · Importación desde otra nota del paquete.
 
 ## Pasar argumentos
 

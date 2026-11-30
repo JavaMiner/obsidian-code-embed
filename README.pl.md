@@ -53,7 +53,7 @@ Dwukropek rozpoczyna wyłącznie zakres linii. Zapis `![:3-8]` oznacza linie 3�
 - `![#Styl]` · `![##Styl]` — Sekcja lokalna
 - `![<styl>]` · `![<<styl>>]` — Tag lokalny
 
-🖍️ **Podświetl** — Odnośniki w tej notatce: ①. Cytowania notatki lub jej fragmentów: ②. Marker: notatka spoza pakietu · Marker: ta sama notatka · Marker: inna notatka w pakiecie.
+🖍️ **Podświetl** — Odnośniki w tej notatce: ①. Cytowania notatki lub jej fragmentów: ②. Definicja używana w innej notatce pakietu · Marker: ta sama notatka · Import z innej notatki pakietu.
 
 ## Przekaż argumenty
 

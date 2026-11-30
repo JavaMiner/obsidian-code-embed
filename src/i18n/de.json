@@ -198,7 +198,7 @@
   "noteToolbarTopHelp": "Zusätzlicher Abstand unter dem Notizkopf (0–120 px).",
   "highlight": "Markieren",
   "highlightCounts": "Verweise in dieser Notiz: {imports}. Zitate dieser Notiz oder ihrer Teile: {exports}.",
-  "usageExternal": "Markierung: externe Notiz",
+  "usageExternal": "In einer anderen Paketnotiz zitierte Definition",
   "usageLocal": "Markierung: aktuelle Notiz",
-  "usagePackage": "Markierung: andere Notiz im Paket"
+  "usagePackage": "Import aus einer anderen Paketnotiz"
 }

@@ -198,7 +198,7 @@
   "noteToolbarTopHelp": "Dodatkowy odstęp pod nagłówkiem notatki (0–120 px).",
   "highlight": "Podświetl",
   "highlightCounts": "Odnośniki w tej notatce: {imports}. Cytowania notatki lub jej fragmentów: {exports}.",
-  "usageExternal": "Marker: notatka spoza pakietu",
+  "usageExternal": "Definicja używana w innej notatce pakietu",
   "usageLocal": "Marker: ta sama notatka",
-  "usagePackage": "Marker: inna notatka w pakiecie"
+  "usagePackage": "Import z innej notatki pakietu"
 }

@@ -149,7 +149,8 @@ pre.ce-pre code.ce-hidden,
   padding-inline: var(--ce-mobile-button-padding-x, var(--size-4-3, 12px));
 }
 
-.ce-note-actions [data-action="permanent"]:disabled .ce-action-label { display: none; }
+.ce-note-actions :is([data-action="permanent"],[data-action="highlight"]):disabled .ce-action-label,
+.ce-note-actions [data-action="highlight"]:disabled .ce-usage-count { display: none; }
 .ce-usage-count { margin-inline-start: .3em; font-variant-numeric: tabular-nums; }
 .ce-note-actions [aria-pressed="true"] { box-shadow: inset 0 0 0 1px var(--interactive-accent); }
 
@@ -168,5 +169,18 @@ pre.ce-pre code.ce-hidden,
   }
 }
 @keyframes ce-marker-blink {
-  50% { background-color: color-mix(in srgb, var(--ce-marker-ink) 90%, transparent); }
+  50% { opacity: .35; background-color: var(--ce-marker-ink); }
+}
+
+.ce-show-usage .ce-fragment-boundary,
+.ce-show-usage :is(.ce-widget,.ce-inline-render)[data-ce-ref],
+.ce-focused-reference {
+  outline: 1px solid var(--ce-marker-ink, var(--text-accent));
+  outline-offset: 1px;
+  border-radius: 2px;
+}
+
+.ce-clicked-fragment {
+  outline: 1px solid var(--ce-marker-ink,var(--text-accent));
+  background-color: color-mix(in srgb, var(--ce-marker-ink,var(--text-accent)) 45%, transparent);
 }

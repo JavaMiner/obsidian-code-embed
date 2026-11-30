@@ -198,7 +198,7 @@
   "noteToolbarTopHelp": "Spazio aggiuntivo sotto l’intestazione della nota (0–120 px).",
   "highlight": "Evidenzia",
   "highlightCounts": "Riferimenti nella nota: {imports}. Citazioni della nota o dei suoi frammenti: {exports}.",
-  "usageExternal": "Evidenziatore: nota esterna",
+  "usageExternal": "Definizione citata da un’altra nota del pacchetto",
   "usageLocal": "Evidenziatore: nota corrente",
-  "usagePackage": "Evidenziatore: altra nota del pacchetto"
+  "usagePackage": "Importazione da un’altra nota del pacchetto"
 }

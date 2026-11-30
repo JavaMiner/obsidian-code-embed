@@ -105,8 +105,8 @@ class EmbedWidget extends WidgetType {
     const s: WidgetElement = createSpan();
     s.className = "ce-widget";
     s.dataset.ceRef = this.ref;
-    s.className +=
-      " ce-usage-" + this.plugin.actions.usage.scopeOf(parseRef(this.ref).name, this.path);
+    const scope=this.plugin.actions.usage.scopeOf(parseRef(this.ref).name,this.path);
+    if(scope) s.className+=" ce-usage-"+scope;
     s.textContent = "…";
     const path = this.path;
     const owner = this.plugin.addChild(new Component());
@@ -339,8 +339,8 @@ export class MarkdownEmbedWidget extends WidgetType {
     const el: WidgetElement = createEl(this.block ? "div" : "span");
     el.className = "ce-inline-render markdown-rendered";
     el.dataset.ceRef = this.ref;
-    el.className +=
-      " ce-usage-" + this.plugin.actions.usage.scopeOf(parseRef(this.ref).name, this.path);
+    const scope=this.plugin.actions.usage.scopeOf(parseRef(this.ref).name,this.path);
+    if(scope) el.className+=" ce-usage-"+scope;
     el.dataset.ceRendered = "1";
     const owner = this.plugin.addChild(new Component());
     el.ceOwner = owner;

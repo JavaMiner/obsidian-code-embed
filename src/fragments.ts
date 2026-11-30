@@ -41,9 +41,11 @@ export function splitArgs(s: string) {
   return out;
 }
 
+export const argumentTokens = () => /\\\$|\$\{([1-9]):([^}]*)\}|\$([1-9*])/g;
+
 export function applyArgs(text: string, args: string[], hasParens: boolean) {
   return text.replace(
-    /\\\$|\$\{([1-9]):([^}]*)\}|\$([1-9*])/g,
+    argumentTokens(),
     (m: string, d: string | undefined, def: string = "", n: string | undefined) => {
       if (m === "\\$") return hasParens ? "$" : m;
       if (d) {
