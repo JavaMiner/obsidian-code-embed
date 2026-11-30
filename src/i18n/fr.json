@@ -197,5 +197,8 @@
   "blockContentGapHelp": "Espace entre la barre et la première ligne de code (0–120 px).",
   "noteToolbarTopHelp": "Espace supplémentaire sous l’en-tête de la note (0–120 px).",
   "highlight": "Surligner",
-  "highlightCounts": "Blocs avec importations (bleu) : {imports}. Blocs utilisés dans d’autres notes (ambre) : {exports}."
+  "highlightCounts": "Références dans la note : {imports}. Citations de la note ou de ses fragments : {exports}.",
+  "usageExternal": "Marqueur : note externe",
+  "usageLocal": "Marqueur : note active",
+  "usagePackage": "Marqueur : autre note du paquet"
 }

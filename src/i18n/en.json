@@ -197,5 +197,8 @@
   "blockContentGapHelp": "Distance between the toolbar and the first line of code (0–120 px).",
   "noteToolbarTopHelp": "Additional space below the note header (0–120 px).",
   "highlight": "Highlight",
-  "highlightCounts": "Imported blocks (blue): {imports}. Blocks used in other notes (amber): {exports}."
+  "highlightCounts": "References in this note: {imports}. Citations of this note or its fragments: {exports}.",
+  "usageExternal": "Marker: external note",
+  "usageLocal": "Marker: current note",
+  "usagePackage": "Marker: another note in this package"
 }

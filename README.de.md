@@ -53,7 +53,7 @@ Ein Doppelpunkt leitet ausschließlich einen Zeilenbereich ein. `![:3-8]` bezeic
 - `![#Stil]` · `![##Stil]` — Lokaler Abschnitt
 - `![<stil>]` · `![<<stil>>]` — Lokales Tag
 
-🖍️ **Markieren** — Blöcke mit Importen (blau): ①. In anderen Notizen verwendete Blöcke (bernsteinfarben): ②.
+🖍️ **Markieren** — Verweise in dieser Notiz: ①. Zitate dieser Notiz oder ihrer Teile: ②. Markierung: externe Notiz · Markierung: aktuelle Notiz · Markierung: andere Notiz im Paket.
 
 ## Argumente übergeben
 

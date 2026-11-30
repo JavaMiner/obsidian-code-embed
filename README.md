@@ -53,7 +53,7 @@ Omit the source to use the current note. Start a heading selector with `#`, a ta
 - `![#Style]` · `![##Style]` — Local section
 - `![<style>]` · `![<<style>>]` — Local tag
 
-🖍️ **Highlight** — Imported blocks (blue): ①. Blocks used in other notes (amber): ②.
+🖍️ **Highlight** — References in this note: ①. Citations of this note or its fragments: ②. Marker: external note · Marker: current note · Marker: another note in this package.
 
 ## Pass arguments
 

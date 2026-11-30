@@ -197,5 +197,8 @@
   "blockContentGapHelp": "Ruimte tussen de werkbalk en de eerste coderegel (0–120 px).",
   "noteToolbarTopHelp": "Extra ruimte onder de kop van de notitie (0–120 px).",
   "highlight": "Markeren",
-  "highlightCounts": "Blokken met imports (blauw): {imports}. Blokken gebruikt in andere notities (oranje): {exports}."
+  "highlightCounts": "Verwijzingen in deze notitie: {imports}. Citaten uit deze notitie: {exports}.",
+  "usageExternal": "Markering: externe notitie",
+  "usageLocal": "Markering: huidige notitie",
+  "usagePackage": "Markering: andere notitie in dit pakket"
 }

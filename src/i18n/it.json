@@ -197,5 +197,8 @@
   "blockContentGapHelp": "Spazio tra la barra e la prima riga di codice (0–120 px).",
   "noteToolbarTopHelp": "Spazio aggiuntivo sotto l’intestazione della nota (0–120 px).",
   "highlight": "Evidenzia",
-  "highlightCounts": "Blocchi con importazioni (blu): {imports}. Blocchi usati in altre note (ambra): {exports}."
+  "highlightCounts": "Riferimenti nella nota: {imports}. Citazioni della nota o dei suoi frammenti: {exports}.",
+  "usageExternal": "Evidenziatore: nota esterna",
+  "usageLocal": "Evidenziatore: nota corrente",
+  "usagePackage": "Evidenziatore: altra nota del pacchetto"
 }

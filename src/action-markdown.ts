@@ -192,6 +192,7 @@ export function* noteReferences(source: string) {
         from: from + match.from,
         to: from + match.to,
         local: fence ? text : null,
+        sectionStart: from,
       };
   }
 }

@@ -53,7 +53,7 @@ Gebruik een dubbele punt alleen voor een regelbereik. `![:3-8]` selecteert regel
 - `![#Stijl]` · `![##Stijl]` — Lokale sectie
 - `![<stijl>]` · `![<<stijl>>]` — Lokale tag
 
-🖍️ **Markeren** — Blokken met imports (blauw): ①. Blokken gebruikt in andere notities (oranje): ②.
+🖍️ **Markeren** — Verwijzingen in deze notitie: ①. Citaten uit deze notitie: ②. Markering: externe notitie · Markering: huidige notitie · Markering: andere notitie in dit pakket.
 
 ## Argumenten doorgeven
 

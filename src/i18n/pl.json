@@ -197,5 +197,8 @@
   "blockContentGapHelp": "Odstęp między paskiem a pierwszym wierszem kodu (0–120 px).",
   "noteToolbarTopHelp": "Dodatkowy odstęp pod nagłówkiem notatki (0–120 px).",
   "highlight": "Podświetl",
-  "highlightCounts": "Bloki z importem (niebieskie): {imports}. Bloki używane w innych notatkach (bursztynowe): {exports}."
+  "highlightCounts": "Odnośniki w tej notatce: {imports}. Cytowania notatki lub jej fragmentów: {exports}.",
+  "usageExternal": "Marker: notatka spoza pakietu",
+  "usageLocal": "Marker: ta sama notatka",
+  "usagePackage": "Marker: inna notatka w pakiecie"
 }

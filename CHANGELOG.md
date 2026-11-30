@@ -1,5 +1,10 @@
 # Changelog
 
+## Unreleased
+
+- Count individual references and citations, including local citations. Highlight the cited text with configurable colors for local, same-package and external references.
+- Open the exact broken reference from a warning or the errors panel. Its marker pulses twice and remains visible. Reduced-motion settings suppress the pulse.
+
 ## 0.4.0
 
 - Highlight imported blocks and blocks reused by other notes in both editing and reading views.

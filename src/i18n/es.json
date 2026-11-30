@@ -197,5 +197,8 @@
   "blockContentGapHelp": "Espacio entre la barra y la primera línea de código (0–120 px).",
   "noteToolbarTopHelp": "Espacio adicional bajo la cabecera de la nota (0–120 px).",
   "highlight": "Resaltar",
-  "highlightCounts": "Bloques con importaciones (azul): {imports}. Bloques usados en otras notas (ámbar): {exports}."
+  "highlightCounts": "Referencias en la nota: {imports}. Citas de la nota o sus fragmentos: {exports}.",
+  "usageExternal": "Marcador: nota externa",
+  "usageLocal": "Marcador: nota actual",
+  "usagePackage": "Marcador: otra nota del paquete"
 }
