@@ -17,10 +17,25 @@ export interface UsageBlock {
   local: boolean;
   scope: UsageScope;
 }
+export function fragmentOffsets(text: string, selector: string) {
+  const tag = /^<<?([\w:.-]+)>>?$/.exec(selector);
+  let from, to;
+  if (tag) {
+    const span = tagOffsets(text, tag[1]);
+    from = selector.startsWith("<<") ? span.innerFrom : span.from;
+    to = selector.startsWith("<<") ? span.innerTo : span.to;
+  } else {
+    const span = fragmentLines(text, selector);
+    const lines = [0, ...Array.from(text.matchAll(/\n/g), (m) => m.index + 1)];
+    from = lines[span.start] ?? text.length;
+    to = lines[span.end] !== undefined ? Math.max(from, lines[span.end] - 1) : text.length;
+  }
+  return { from, to };
+}
 export function blockUsage(
   source: string,
   externalSelectors: Iterable<string | Citation>,
-  scopeOf: (name: string) => UsageScope = () => "external",
+  scopeOf: (name: string) => UsageScope | undefined = () => "package",
 ) {
   const offsets = [0];
   for (let i = 0; i < source.length; i++) if (source[i] === "\n") offsets.push(i + 1);
@@ -48,25 +63,14 @@ export function blockUsage(
     });
   }
   function target(selector: string, scope: UsageScope, text = source, base = 0) {
-    const tag = /^<<?([\w:.-]+)>>?$/.exec(selector);
-    let from, to;
-    if (tag) {
-      const span = tagOffsets(text, tag[1]);
-      from = span.from;
-      to = span.to;
-    } else {
-      const span = fragmentLines(text, selector);
-      const lines =
-        text === source ? offsets : [0, ...Array.from(text.matchAll(/\n/g), (m) => m.index + 1)];
-      from = lines[span.start] ?? text.length;
-      to = lines[span.end] !== undefined ? Math.max(from, lines[span.end] - 1) : text.length;
-    }
+    const { from, to } = fragmentOffsets(text, selector);
     add(base + from, base + to, false, scope);
   }
   for (const match of noteReferences(source)) {
     if (systemKey(match.ref)) continue;
     const p = parseRef(match.ref),
       scope = p.name === "." ? "local" : scopeOf(p.name);
+    if (!scope) continue;
     add(match.from, match.to, true, scope);
     if (scope !== "local") continue;
     try {

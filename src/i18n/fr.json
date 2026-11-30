@@ -198,7 +198,7 @@
   "noteToolbarTopHelp": "Espace supplémentaire sous l’en-tête de la note (0–120 px).",
   "highlight": "Surligner",
   "highlightCounts": "Références dans la note : {imports}. Citations de la note ou de ses fragments : {exports}.",
-  "usageExternal": "Marqueur : note externe",
+  "usageExternal": "Définition citée par une autre note du paquet",
   "usageLocal": "Marqueur : note active",
-  "usagePackage": "Marqueur : autre note du paquet"
+  "usagePackage": "Import depuis une autre note du paquet"
 }

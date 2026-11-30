@@ -53,7 +53,7 @@ I due punti introducono solo un intervallo di righe. `![:3-8]` seleziona le righ
 - `![#Stile]` · `![##Stile]` — Sezione locale
 - `![<stile>]` · `![<<stile>>]` — Tag locale
 
-🖍️ **Evidenzia** — Riferimenti nella nota: ①. Citazioni della nota o dei suoi frammenti: ②. Evidenziatore: nota esterna · Evidenziatore: nota corrente · Evidenziatore: altra nota del pacchetto.
+🖍️ **Evidenzia** — Riferimenti nella nota: ①. Citazioni della nota o dei suoi frammenti: ②. Definizione citata da un’altra nota del pacchetto · Evidenziatore: nota corrente · Importazione da un’altra nota del pacchetto.
 
 ## Passare gli argomenti
 

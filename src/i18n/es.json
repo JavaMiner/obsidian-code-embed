@@ -198,7 +198,7 @@
   "noteToolbarTopHelp": "Espacio adicional bajo la cabecera de la nota (0–120 px).",
   "highlight": "Resaltar",
   "highlightCounts": "Referencias en la nota: {imports}. Citas de la nota o sus fragmentos: {exports}.",
-  "usageExternal": "Marcador: nota externa",
+  "usageExternal": "Definición citada por otra nota del paquete",
   "usageLocal": "Marcador: nota actual",
-  "usagePackage": "Marcador: otra nota del paquete"
+  "usagePackage": "Importación desde otra nota del paquete"
 }

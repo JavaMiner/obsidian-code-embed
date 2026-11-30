@@ -28,14 +28,12 @@ export class UsageDisplay {
   private sources = new WeakMap<RawReference[], Map<string, Citation[]>>();
   private packageIndex?: ReturnType<CodeEmbedPlugin["packages"]>;
 
-  private between(source: string, target?: string): UsageScope {
-    if (source === target) return "local";
-    const packages = this.plugin.packages(),
-      root = packages.root(source);
-    return target && root !== null && root === packages.root(target) ? "package" : "external";
-  }
-  scopeOf(name: string, path: string): UsageScope {
-    return name === "." ? "local" : this.between(path, this.plugin.findFile(name, path)?.path);
+  scopeOf(name: string, path: string): UsageScope | undefined {
+    if (name === ".") return "local";
+    const target = this.plugin.findFile(name, path)?.path;
+    if (target === path) return "local";
+    const packages = this.plugin.packages();
+    return target && packages.root(path) === packages.root(target) ? "package" : undefined;
   }
   private async index() {
     const packages = this.plugin.packages();
@@ -52,10 +50,11 @@ export class UsageDisplay {
         for (const ref of refs) {
           if (ref.p.name === "." || systemKey(ref.ref)) continue;
           const path = this.plugin.findFile(ref.p.name, file.path)?.path;
-          if (!path || path === file.path) continue;
+          if (!path || path === file.path || packages.root(path) !== packages.root(file.path))
+            continue;
           const selectors = targets.get(path) ?? [];
           targets.set(path, selectors);
-          selectors.push({ selector: ref.p.range, scope: this.between(file.path, path) });
+          selectors.push({ selector: ref.p.range, scope: "external" });
         }
         this.sources.set(refs, targets);
       }
@@ -161,6 +160,7 @@ export class UsageDisplay {
     const walker = code.ownerDocument.createTreeWalker(code, NodeFilter.SHOW_TEXT);
     const nodes: Text[] = [];
     for (let node; (node = walker.nextNode());) nodes.push(node as Text);
+    const groups = new Map<number, HTMLElement[]>();
     let index = 0,
       used = 0;
     for (const node of nodes) {
@@ -174,7 +174,12 @@ export class UsageDisplay {
           if (line !== undefined) span.dataset.ceCodeLine = String(line + 1);
           span.dataset.ceOffset = String(piece.ref ? piece.from : piece.from + used);
           span.dataset.ceEnd = String(piece.ref ? piece.to : piece.from + used + length);
-          if (piece.ref && !systemKey(piece.ref)) span.dataset.ceRef = piece.ref;
+          if (piece.ref && !systemKey(piece.ref)) {
+            span.dataset.ceRef = piece.ref;
+            const group = groups.get(index) ?? [];
+            group.push(span);
+            groups.set(index, group);
+          }
           at += length;
           used += length;
         }
@@ -185,6 +190,14 @@ export class UsageDisplay {
       }
       if (at < node.length) frag.append(node.data.slice(at));
       node.replaceWith(frag);
+    }
+    for (const group of groups.values()) {
+      const range = code.ownerDocument.createRange();
+      range.setStartBefore(group[0]);
+      range.setEndAfter(group[group.length - 1]);
+      const wrapper = createSpan({ cls: "ce-fragment-boundary" });
+      wrapper.append(range.extractContents());
+      range.insertNode(wrapper);
     }
   }
 

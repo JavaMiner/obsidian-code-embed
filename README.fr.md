@@ -53,7 +53,7 @@ Les deux-points introduisent uniquement une plage de lignes. `![:3-8]` désigne 
 - `![#Style]` · `![##Style]` — Section locale
 - `![<style>]` · `![<<style>>]` — Balise locale
 
-🖍️ **Surligner** — Références dans la note : ①. Citations de la note ou de ses fragments : ②. Marqueur : note externe · Marqueur : note active · Marqueur : autre note du paquet.
+🖍️ **Surligner** — Références dans la note : ①. Citations de la note ou de ses fragments : ②. Définition citée par une autre note du paquet · Marqueur : note active · Import depuis une autre note du paquet.
 
 ## Passer des arguments
 

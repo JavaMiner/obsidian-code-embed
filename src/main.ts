@@ -1,3 +1,4 @@
+import { fragmentOffsets } from "./block-usage";
 import {
   Plugin,
   requireApiVersion,
@@ -576,6 +577,7 @@ class CodeEmbedPlugin extends Plugin {
       const message = createFragment();
       for (const entry of fresh.slice(0, 3)) {
         const row = message.createDiv();
+        this.renderPackageLink(row, entry.file);
         this.brokenLink(row, entry, () => notice.hide());
       }
       const details = message.createEl("button", { text: t("broken") + " (" + fresh.length + ")" });
@@ -1353,7 +1355,7 @@ class CodeEmbedPlugin extends Plugin {
       void this.goTo(entry.file, entry.line, entry.ch, entry.ref).catch(console.error);
     };
   }
-  async goTo(file: TFile, line: number, ch: number, brokenRef?: string) {
+  async goTo(file: TFile, line: number, ch: number, brokenRef?: string, selector?: string) {
     const ws = this.app.workspace;
     let leaf: WorkspaceLeaf | null = null;
     ws.iterateAllLeaves((l) => {
@@ -1372,21 +1374,38 @@ class CodeEmbedPlugin extends Plugin {
       if (!ed || view.file?.path !== file.path) return;
       const last = Math.max(0, ed.lineCount() - 1);
       const pos = { line: Math.min(line, last), ch: ch || 0 };
-      if (brokenRef !== undefined) {
-        const cm = (ed as Editor & { cm?: EditorView }).cm;
-        const offset = ed.posToOffset(pos);
-        const nearest = Array.from(noteReferences(ed.getValue()))
-          .filter((m) => m.ref === brokenRef)
-          .sort((a, b) => Math.abs(a.from - offset) - Math.abs(b.from - offset))[0];
-        if (cm && nearest) {
-          cm.focus();
-          cm.dispatch({
-            selection: { anchor: nearest.from, head: nearest.to },
-            effects: focusReference.of({ from: nearest.from, to: nearest.to }),
-            scrollIntoView: true,
-          });
-          return;
+      const text = ed.getValue(),
+        offset = ed.posToOffset(pos);
+      let span: { from: number; to: number } | undefined;
+      if (selector !== undefined) {
+        try {
+          span = fragmentOffsets(text, selector);
+        } catch {
+          /* Fall back to the source location. */
         }
+      } else {
+        const refs = Array.from(noteReferences(text));
+        span =
+          brokenRef === undefined
+            ? refs.find((r) => r.from <= offset && offset < r.to)
+            : refs
+                .filter((r) => r.ref === brokenRef)
+                .sort((a, b) => Math.abs(a.from - offset) - Math.abs(b.from - offset))[0];
+      }
+      const cm = (ed as Editor & { cm?: EditorView }).cm;
+      if (cm && span && span.to > span.from) {
+        cm.focus();
+        cm.dispatch({
+          selection: { anchor: span.from, head: brokenRef === undefined ? span.from : span.to },
+          effects: focusReference.of(span),
+          scrollIntoView: true,
+        });
+        for (const mark of cm.dom.querySelectorAll(".ce-focused-reference"))
+          for (const animation of mark.getAnimations()) {
+            animation.currentTime = 0;
+            void animation.play();
+          }
+        return;
       }
       ed.setCursor(pos);
       ed.scrollIntoView({ from: pos, to: pos }, true);
@@ -1456,7 +1475,7 @@ class CodeEmbedPlugin extends Plugin {
   async goToRange(file: TFile, range: string) {
     const text = await this.app.vault.cachedRead(file);
     const loc = this.locateRange(text, range);
-    await this.goTo(file, loc.line, loc.ch);
+    await this.goTo(file, loc.line, loc.ch, undefined, range);
   }
 
   fillSection(
@@ -1897,12 +1916,17 @@ class CodeEmbedPlugin extends Plugin {
           )
         : raw;
 
-      if (!autoView && expanded !== raw) {
+      if (!autoView && (expanded !== raw || kind === "markdown")) {
         const holder = createDiv();
         holder.dataset.ceRendered = "1";
         const owner = new MarkdownRenderChild(pre);
         ctx.addChild(owner);
-        await this.renderMd(this.codeFence(expanded, lang), holder, path, owner);
+        await this.renderMd(
+          this.codeFence(expanded, kind === "markdown" ? "markdown" : lang),
+          holder,
+          path,
+          owner,
+        );
         const rendered = holder.querySelector("pre code");
         if (rendered) code.replaceChildren(...rendered.childNodes);
         else code.textContent = expanded;
@@ -2133,6 +2157,19 @@ class CodeEmbedPlugin extends Plugin {
   onClick(e: MouseEvent) {
     const target = e.targetNode;
     if (!target?.instanceOf(Element)) return;
+    const ref = target.closest<HTMLElement>(".ce-fragment-boundary,[data-ce-ref]");
+    if (ref && !target.closest("a,button")) {
+      const pane = ref.closest(".view-content");
+      pane?.querySelector(".ce-clicked-fragment")?.classList.remove("ce-clicked-fragment");
+      ref.addClass("ce-clicked-fragment");
+      const win = ref.ownerDocument.defaultView;
+      if (!win?.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+        ref.animate([{ opacity: 1 }, { opacity: 0.45 }, { opacity: 1 }], {
+          duration: 450,
+          iterations: 2,
+        });
+      }
+    }
     const el = target.closest<HTMLElement>(".ce-embed");
     if (!el) return;
     if (target.closest("a")) return;

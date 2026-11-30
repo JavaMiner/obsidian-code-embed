@@ -198,7 +198,7 @@
   "noteToolbarTopHelp": "Additional space below the note header (0–120 px).",
   "highlight": "Highlight",
   "highlightCounts": "References in this note: {imports}. Citations of this note or its fragments: {exports}.",
-  "usageExternal": "Marker: external note",
+  "usageExternal": "Definition cited by another note in the package",
   "usageLocal": "Marker: current note",
-  "usagePackage": "Marker: another note in this package"
+  "usagePackage": "Import from another note in the package"
 }

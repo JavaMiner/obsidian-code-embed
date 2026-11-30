@@ -170,3 +170,16 @@ pre.ce-pre code.ce-hidden,
 @keyframes ce-marker-blink {
   50% { background-color: color-mix(in srgb, var(--ce-marker-ink) 90%, transparent); }
 }
+
+.ce-show-usage .ce-fragment-boundary,
+.ce-show-usage :is(.ce-widget,.ce-inline-render)[data-ce-ref],
+.ce-focused-reference {
+  outline: 1px solid var(--ce-marker-ink, var(--text-accent));
+  outline-offset: 1px;
+  border-radius: 2px;
+}
+
+.ce-clicked-fragment {
+  outline: 1px solid var(--ce-marker-ink,var(--text-accent));
+  background-color: color-mix(in srgb, var(--ce-marker-ink,var(--text-accent)) 45%, transparent);
+}

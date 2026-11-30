@@ -26,17 +26,24 @@ test("count repeated citations separately and skip system variables", () => {
   assert.equal(spans.filter((b) => b.exports).length, 2);
 });
 
-test("the same fragment retains each citing note's scope", () => {
-  const refs = blockUsage(
-    "<tone>text</tone>\n![Local#H] ![Outside#H]",
-    [
-      { selector: "<tone>", scope: "package" },
-      { selector: "<tone>", scope: "external" },
-    ],
-    (name) => (name === "Local" ? "package" : "external"),
-  );
+test("export, local use and import are distinct roles; unresolved targets are excluded", () => {
+  const text = "<v>value</v>\n![<<v>>] ![Library#H] ![Unknown]";
+  const marks = blockUsage(text, ["<v>"], (name) => (name === "Library" ? "package" : undefined));
   assert.deepEqual(
-    Array.from(refs, (b) => b.scope),
-    ["package", "external", "package", "external"],
+    Array.from(marks, (b) => [text.slice(b.from, b.to), b.scope]),
+    [
+      ["![<<v>>]", "local"],
+      ["value", "local"],
+      ["![Library#H]", "package"],
+      ["<v>value</v>", "external"],
+    ],
+  );
+});
+test("section markers include the heading only for single hash", () => {
+  const text = "# Heading\nfirst\nsecond\n# Next\nthird";
+  const marks = blockUsage(text, ["#Heading", "##Heading"]);
+  assert.deepEqual(
+    Array.from(marks, (b) => text.slice(b.from, b.to)),
+    ["# Heading\nfirst\nsecond", "first\nsecond"],
   );
 });

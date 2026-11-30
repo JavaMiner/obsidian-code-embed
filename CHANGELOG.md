@@ -1,8 +1,8 @@
 # Changelog
 
-## Unreleased
+## 0.4.1
 
-- Count individual references and citations, including local citations. Highlight the cited text with configurable colors for local, same-package and external references.
+- Count individual references and citations, including local citations. Highlight the cited text with configurable colors for exports, local references and imports within a package.
 - Open the exact broken reference from a warning or the errors panel. Its marker pulses twice and remains visible. Reduced-motion settings suppress the pulse.
 
 ## 0.4.0
