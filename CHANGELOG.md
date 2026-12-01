@@ -1,8 +1,11 @@
 # Changelog
 
-## Unreleased
+## 0.5.0
 
-- Code Embed is becoming Prompt Assembly. Existing installations keep the plugin ID `code-embed` and their settings.
+- Code Embed is now Prompt Assembly. Existing installations keep the plugin ID `code-embed` and their settings.
+- Resolve note paths from the current folder, its parent, or the package root.
+- Embed fenced blocks by name or number, with or without their fences.
+- Set named arguments with defaults and pass them explicitly to nested prompts.
 
 ## 0.4.1
 
