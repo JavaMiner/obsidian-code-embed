@@ -1,6 +1,6 @@
-# Prompt Blueprint · Przewodnik po wersji rozwojowej
+# Prompt Assembly · Przewodnik po wersji rozwojowej
 
-[![CI](https://github.com/JavaMiner/prompt-blueprint/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/JavaMiner/prompt-blueprint/actions/workflows/ci.yml) [![Release](https://img.shields.io/github/v/release/JavaMiner/prompt-blueprint)](../../releases) [![License](https://img.shields.io/badge/license-Apache_2.0-blue)](LICENSE)
+[![CI](https://github.com/JavaMiner/prompt-assembly/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/JavaMiner/prompt-assembly/actions/workflows/ci.yml) [![Release](https://img.shields.io/github/v/release/JavaMiner/prompt-assembly)](../../releases) [![License](https://img.shields.io/badge/license-Apache_2.0-blue)](LICENSE)
 
 [PL](README.pl.md) · [EN](README.md) · [DE](README.de.md) · [FR](README.fr.md) · [ES](README.es.md) · [NL](README.nl.md) · [IT](README.it.md)
 
@@ -110,7 +110,7 @@ Otwórz menu folderu prawym kliknięciem lub długim przytrzymaniem albo wybierz
 
 **Pokaż akcje przy wszystkich folderach** — Wyświetla „+ Korzeń” przy nieoznaczonych folderach i „📝 Edytuj” przy wszystkich korzeniach.
 
-Wtyczka używa języka interfejsu Obsidiana. W ustawieniach Prompt Blueprint znajdziesz numer wersji, odnośnik do polskiego przewodnika i przycisk **Wybierz katalog pakietu**. Aby ręcznie oznaczyć katalog, utwórz w nim notatkę `.code-embed-root` (pełna nazwa pliku to `.code-embed-root.md`).
+Wtyczka używa języka interfejsu Obsidiana. W ustawieniach Prompt Assembly znajdziesz numer wersji, odnośnik do polskiego przewodnika i przycisk **Wybierz katalog pakietu**. Aby ręcznie oznaczyć katalog, utwórz w nim notatkę `.code-embed-root` (pełna nazwa pliku to `.code-embed-root.md`).
 
 ```text
 Prompts/
@@ -126,12 +126,12 @@ Najbliższy znacznik wyznacza granicę całego rozwinięcia. Krótka nazwa musi 
 
 ## Instalacja
 
-Pobierz `main.js`, `manifest.json` i `styles.css` z [najnowszego wydania](../../releases/latest) i skopiuj je do `.obsidian/plugins/code-embed/` w swoim vaulcie. Następnie włącz **Prompt Blueprint** w Ustawienia → Wtyczki społeczności. Te same trzy pliki działają w systemach Windows, macOS, Linux, iOS i Android; wtyczka nie jest ograniczona do komputerów. Na telefonie skopiuj folder przez usługę synchronizacji lub aplikację Pliki.
+Pobierz `main.js`, `manifest.json` i `styles.css` z [najnowszego wydania](../../releases/latest) i skopiuj je do `.obsidian/plugins/code-embed/` w swoim vaulcie. Następnie włącz **Prompt Assembly** w Ustawienia → Wtyczki społeczności. Te same trzy pliki działają w systemach Windows, macOS, Linux, iOS i Android; wtyczka nie jest ograniczona do komputerów. Na telefonie skopiuj folder przez usługę synchronizacji lub aplikację Pliki.
 
 Pliki wydań od wersji 0.3.5 mają atesty kompilacji GitHub. Aby je zweryfikować, uruchom:
 
 ```sh
-gh attestation verify main.js -R JavaMiner/prompt-blueprint
+gh attestation verify main.js -R JavaMiner/prompt-assembly
 ```
 
 Budowanie ze źródeł:
@@ -146,10 +146,10 @@ Następnie skopiuj `dist/{main.js,manifest.json,styles.css}` do tego samego fold
 
 ## Prywatność
 
-Prompt Blueprint działa lokalnie. Odczytuje ścieżki plików w vaulcie, żeby znaleźć znaczniki pakietów, a notatki czyta tylko po to, by rozwinąć odwołania. Do schowka zapisuje wyłącznie po uruchomieniu Copy+ i nigdy go nie odczytuje. Szczegóły: [PRIVACY.md](PRIVACY.md).
+Prompt Assembly działa lokalnie. Odczytuje ścieżki plików w vaulcie, żeby znaleźć znaczniki pakietów, a notatki czyta tylko po to, by rozwinąć odwołania. Do schowka zapisuje wyłącznie po uruchomieniu Copy+ i nigdy go nie odczytuje. Szczegóły: [PRIVACY.md](PRIVACY.md).
 
 
-> ⚠️ **Wczesny etap rozwoju.** Prompt Blueprint jest w trakcie budowy, a jego interfejs może się jeszcze zmieniać. Składnia powinna pozostać w większości bez zmian, ale możliwe są jeszcze drobne poprawki. Każda taka zmiana zostanie wyraźnie opisana w dokumentacji.
+> ⚠️ **Wczesny etap rozwoju.** Prompt Assembly jest w trakcie budowy, a jego interfejs może się jeszcze zmieniać. Składnia powinna pozostać w większości bez zmian, ale możliwe są jeszcze drobne poprawki. Każda taka zmiana zostanie wyraźnie opisana w dokumentacji.
 
-[Support](https://github.com/JavaMiner/prompt-blueprint/issues/new) · [Releases](../../releases) · [Apache 2.0](LICENSE) · Jakub Wajda · [Buy me a coffee](https://buymeacoffee.com/javaminer) · [PayPal](https://www.paypal.me/JakubWajda363) · [Wise](https://wise.com/pay/me/jakubw238) · [Revolut](https://revolut.me/jakubwt6) · [Ko-fi](https://ko-fi.com/x480447)
+[Support](https://github.com/JavaMiner/prompt-assembly/issues/new) · [Releases](../../releases) · [Apache 2.0](LICENSE) · Jakub Wajda · [Buy me a coffee](https://buymeacoffee.com/javaminer) · [PayPal](https://www.paypal.me/JakubWajda363) · [Wise](https://wise.com/pay/me/jakubw238) · [Revolut](https://revolut.me/jakubwt6) · [Ko-fi](https://ko-fi.com/x480447)
 

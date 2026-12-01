@@ -1,6 +1,6 @@
-# Prompt Blueprint · Development version guide
+# Prompt Assembly · Development version guide
 
-[![CI](https://github.com/JavaMiner/prompt-blueprint/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/JavaMiner/prompt-blueprint/actions/workflows/ci.yml) [![Release](https://img.shields.io/github/v/release/JavaMiner/prompt-blueprint)](../../releases) [![License](https://img.shields.io/badge/license-Apache_2.0-blue)](LICENSE)
+[![CI](https://github.com/JavaMiner/prompt-assembly/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/JavaMiner/prompt-assembly/actions/workflows/ci.yml) [![Release](https://img.shields.io/github/v/release/JavaMiner/prompt-assembly)](../../releases) [![License](https://img.shields.io/badge/license-Apache_2.0-blue)](LICENSE)
 
 [PL](README.pl.md) · [EN](README.md) · [DE](README.de.md) · [FR](README.fr.md) · [ES](README.es.md) · [NL](README.nl.md) · [IT](README.it.md)
 
@@ -108,7 +108,7 @@ Use ⚙️ to remove a format or add one at the bottom of the list. The block to
 
 Open the folder context menu with a right-click or long press, or choose a folder from the command palette. Confirm the marker path when removing a root. A marked folder always shows its color and **📝 Edit**. Enable **Show actions on all folders** to show **+ Root** on unmarked folders as well. The setting is off by default.
 
-Prompt Blueprint uses the Obsidian interface language. Its settings show the installed version, a link to the English guide, and **Choose package folder**. To mark a folder manually, create a note named `.code-embed-root` inside it (filename `.code-embed-root.md`).
+Prompt Assembly uses the Obsidian interface language. Its settings show the installed version, a link to the English guide, and **Choose package folder**. To mark a folder manually, create a note named `.code-embed-root` inside it (filename `.code-embed-root.md`).
 
 ```text
 Prompts/
@@ -124,12 +124,12 @@ The nearest marker bounds the entire expansion. Short names must be unique. If a
 
 ## Install
 
-Download `main.js`, `manifest.json` and `styles.css` from the [latest release](../../releases/latest) and copy them to `.obsidian/plugins/code-embed/` inside your vault. Then enable **Prompt Blueprint** under Settings → Community plugins. The same three files work on Windows, macOS, Linux, iOS and Android; the plugin is not limited to the desktop. On mobile, copy the folder with your sync service or the Files app.
+Download `main.js`, `manifest.json` and `styles.css` from the [latest release](../../releases/latest) and copy them to `.obsidian/plugins/code-embed/` inside your vault. Then enable **Prompt Assembly** under Settings → Community plugins. The same three files work on Windows, macOS, Linux, iOS and Android; the plugin is not limited to the desktop. On mobile, copy the folder with your sync service or the Files app.
 
 Release files from version 0.3.5 onward carry GitHub build attestations. To verify them, run:
 
 ```sh
-gh attestation verify main.js -R JavaMiner/prompt-blueprint
+gh attestation verify main.js -R JavaMiner/prompt-assembly
 ```
 
 To build from source:
@@ -144,8 +144,8 @@ Then copy `dist/{main.js,manifest.json,styles.css}` to the same folder.
 
 ## Privacy
 
-Prompt Blueprint works locally. It reads vault file paths to find package markers and reads notes only to resolve references. It writes to the clipboard only when you run Copy+ and never reads it. Details: [PRIVACY.md](PRIVACY.md).
+Prompt Assembly works locally. It reads vault file paths to find package markers and reads notes only to resolve references. It writes to the clipboard only when you run Copy+ and never reads it. Details: [PRIVACY.md](PRIVACY.md).
 
-> ⚠️ **Early stage of development.** Prompt Blueprint is still under construction, and its interface may change. The syntax should stay largely the same, but minor adjustments are still possible. Any such change will be clearly noted in the documentation.
+> ⚠️ **Early stage of development.** Prompt Assembly is still under construction, and its interface may change. The syntax should stay largely the same, but minor adjustments are still possible. Any such change will be clearly noted in the documentation.
 
-[Support](https://github.com/JavaMiner/prompt-blueprint/issues/new) · [Releases](../../releases) · [Apache 2.0](LICENSE) · Jakub Wajda · [Buy me a coffee](https://buymeacoffee.com/javaminer) · [PayPal](https://www.paypal.me/JakubWajda363) · [Wise](https://wise.com/pay/me/jakubw238) · [Revolut](https://revolut.me/jakubwt6) · [Ko-fi](https://ko-fi.com/x480447)
+[Support](https://github.com/JavaMiner/prompt-assembly/issues/new) · [Releases](../../releases) · [Apache 2.0](LICENSE) · Jakub Wajda · [Buy me a coffee](https://buymeacoffee.com/javaminer) · [PayPal](https://www.paypal.me/JakubWajda363) · [Wise](https://wise.com/pay/me/jakubw238) · [Revolut](https://revolut.me/jakubwt6) · [Ko-fi](https://ko-fi.com/x480447)

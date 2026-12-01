@@ -1,6 +1,6 @@
-# Prompt Blueprint · Guide de la version de développement
+# Prompt Assembly · Guide de la version de développement
 
-[![CI](https://github.com/JavaMiner/prompt-blueprint/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/JavaMiner/prompt-blueprint/actions/workflows/ci.yml) [![Version](https://img.shields.io/github/v/release/JavaMiner/prompt-blueprint)](../../releases) [![Licence](https://img.shields.io/badge/license-Apache_2.0-blue)](LICENSE)
+[![CI](https://github.com/JavaMiner/prompt-assembly/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/JavaMiner/prompt-assembly/actions/workflows/ci.yml) [![Version](https://img.shields.io/github/v/release/JavaMiner/prompt-assembly)](../../releases) [![Licence](https://img.shields.io/badge/license-Apache_2.0-blue)](LICENSE)
 
 [PL](README.pl.md) · [EN](README.md) · [DE](README.de.md) · [FR](README.fr.md) · [ES](README.es.md) · [NL](README.nl.md) · [IT](README.it.md)
 
@@ -108,7 +108,7 @@ Dans ⚙️, supprimez un format ou ajoutez-en un en fin de liste. La barre du b
 
 Ouvrez le menu du dossier par clic droit ou appui long, ou choisissez un dossier dans la palette de commandes. Confirmez le chemin du marqueur avant de le retirer. Chaque dossier marqué affiche sa couleur et **📝 Modifier**. Activez **Afficher les actions sur tous les dossiers** pour afficher aussi **+ Racine** sur les dossiers sans marqueur. Cette option est désactivée par défaut.
 
-Prompt Blueprint utilise la langue de l’interface d’Obsidian. Ses réglages affichent la version installée, un lien vers le guide français et **Choisir le dossier du paquet**. Pour marquer un dossier manuellement, créez-y une note `.code-embed-root` (fichier `.code-embed-root.md`).
+Prompt Assembly utilise la langue de l’interface d’Obsidian. Ses réglages affichent la version installée, un lien vers le guide français et **Choisir le dossier du paquet**. Pour marquer un dossier manuellement, créez-y une note `.code-embed-root` (fichier `.code-embed-root.md`).
 
 ```text
 Prompts/
@@ -124,12 +124,12 @@ Le marqueur le plus proche délimite toute la résolution. Un nom court doit êt
 
 ## Installation
 
-Téléchargez `main.js`, `manifest.json` et `styles.css` depuis la [dernière version](../../releases/latest), puis copiez-les dans `.obsidian/plugins/code-embed/` de votre coffre. Activez ensuite **Prompt Blueprint** dans Paramètres → Modules communautaires. Les mêmes trois fichiers fonctionnent sous Windows, macOS, Linux, iOS et Android ; le module n’est pas limité au bureau. Sur mobile, copiez le dossier avec votre service de synchronisation ou l’application Fichiers.
+Téléchargez `main.js`, `manifest.json` et `styles.css` depuis la [dernière version](../../releases/latest), puis copiez-les dans `.obsidian/plugins/code-embed/` de votre coffre. Activez ensuite **Prompt Assembly** dans Paramètres → Modules communautaires. Les mêmes trois fichiers fonctionnent sous Windows, macOS, Linux, iOS et Android ; le module n’est pas limité au bureau. Sur mobile, copiez le dossier avec votre service de synchronisation ou l’application Fichiers.
 
 Les fichiers des versions à partir de 0.3.5 portent des attestations de build GitHub. Pour les vérifier :
 
 ```sh
-gh attestation verify main.js -R JavaMiner/prompt-blueprint
+gh attestation verify main.js -R JavaMiner/prompt-assembly
 ```
 
 Pour compiler depuis les sources :
@@ -144,10 +144,10 @@ Copiez ensuite `dist/{main.js,manifest.json,styles.css}` dans le même dossier.
 
 ## Confidentialité
 
-Prompt Blueprint fonctionne en local. Il lit les chemins de fichiers du coffre pour trouver les marqueurs de paquet et lit les notes uniquement pour résoudre les références. Il n’écrit dans le presse-papiers que lorsque vous lancez Copy+ et ne le lit jamais. Détails : [PRIVACY.md](PRIVACY.md).
+Prompt Assembly fonctionne en local. Il lit les chemins de fichiers du coffre pour trouver les marqueurs de paquet et lit les notes uniquement pour résoudre les références. Il n’écrit dans le presse-papiers que lorsque vous lancez Copy+ et ne le lit jamais. Détails : [PRIVACY.md](PRIVACY.md).
 
 L’utilisation commerciale est autorisée. Si vous distribuez une version modifiée, joignez la licence, conservez la mention de Jakub Wajda (JavaMiner) figurant dans NOTICE pour le code repris et signalez les fichiers modifiés.
 
-> ⚠️ **Phase de développement précoce.** Prompt Blueprint est encore en construction et son interface peut encore évoluer. La syntaxe devrait rester globalement la même, mais de petits ajustements restent possibles. Toute modification de ce type sera clairement signalée dans la documentation.
+> ⚠️ **Phase de développement précoce.** Prompt Assembly est encore en construction et son interface peut encore évoluer. La syntaxe devrait rester globalement la même, mais de petits ajustements restent possibles. Toute modification de ce type sera clairement signalée dans la documentation.
 
 [Versions](../../releases) · [Apache 2.0](LICENSE) · Jakub Wajda · [Buy me a coffee](https://buymeacoffee.com/javaminer) · [PayPal](https://www.paypal.me/JakubWajda363) · [Wise](https://wise.com/pay/me/jakubw238) · [Revolut](https://revolut.me/jakubwt6) · [Ko-fi](https://ko-fi.com/x480447)

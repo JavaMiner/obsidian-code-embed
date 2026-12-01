@@ -35,7 +35,7 @@ export class ReferencePanel extends ItemView {
     return VIEW_TYPE;
   }
   getDisplayText() {
-    return "Prompt Blueprint";
+    return "Prompt Assembly";
   }
   getIcon() {
     return "link";
@@ -207,7 +207,7 @@ export class CodeEmbedSettings extends PluginSettingTab {
       const kinds = selectedKinds(this.plugin.settings.blockActionKinds);
       const current = kind && kinds.has(kind) ? kind : undefined;
       modal.titleEl.setText(
-        "Prompt Blueprint · " + (current ? this.kindRow(current).name : t("noteActions")),
+        "Prompt Assembly · " + (current ? this.kindRow(current).name : t("noteActions")),
       );
       const ordered = current ? [current, ...[...kinds].filter((k) => k !== current)] : [...kinds];
       const save = async () => {
@@ -267,7 +267,7 @@ export class CodeEmbedSettings extends PluginSettingTab {
     return [
       {
         type: "group",
-        heading: "Prompt Blueprint · " + this.plugin.manifest.version,
+        heading: "Prompt Assembly · " + this.plugin.manifest.version,
         items: [
           {
             name: t("helpGuide"),
@@ -528,7 +528,7 @@ export class BrokenModal extends Modal {
   onOpen() {
     const { contentEl } = this;
     contentEl.empty();
-    this.titleEl.setText("⚠ Prompt Blueprint: " + t("broken") + " (" + this.list.length + ")");
+    this.titleEl.setText("⚠ Prompt Assembly: " + t("broken") + " (" + this.list.length + ")");
     const box = contentEl.createDiv({ cls: "ce-broken-box" });
     for (const b of this.list) {
       const row = box.createDiv({ cls: "ce-broken-row" });

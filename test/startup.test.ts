@@ -438,14 +438,14 @@ test("single-folder context menus support both explorer events and add one worki
   assert.equal(titles.length, 0);
   events.get("files-menu")(menu, [folder]);
   events.get("file-menu")(menu, folder);
-  assert.deepEqual(titles, ["Ustaw katalog jako korzeń Prompt Blueprint"]);
+  assert.deepEqual(titles, ["Ustaw katalog jako korzeń Prompt Assembly"]);
   await menu.click();
   const description = paths.get("Prompts/.code-embed-root.md").content;
   assert.ok(description.startsWith("# Pakiet `![<<sys:package>>]`\n\n```md\n"));
   assert.ok(description.includes("pakietu `![<<sys:package>>]`"));
   const markedMenu = { ...menu };
   events.get("file-menu")(markedMenu, folder);
-  assert.equal(titles[1], "Usuń oznaczenie korzenia Prompt Blueprint");
+  assert.equal(titles[1], "Usuń oznaczenie korzenia Prompt Assembly");
   await markedMenu.click();
   assert.equal(paths.has("Prompts/.code-embed-root.md"), false);
 });

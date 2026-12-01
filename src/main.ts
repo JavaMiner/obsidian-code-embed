@@ -1737,7 +1737,7 @@ class CodeEmbedPlugin extends Plugin {
     this.fillSection(
       sec,
       isBacklink ? "n-in" : "n-out",
-      "Prompt Blueprint – " + t(isBacklink ? "backlinks" : "outgoing"),
+      "Prompt Assembly – " + t(isBacklink ? "backlinks" : "outgoing"),
       count,
       render,
     );
@@ -2507,7 +2507,7 @@ class CodeEmbedPlugin extends Plugin {
 
   notifyRename(what: string, res: { files: number; refs: number }) {
     if (this.settings.renameNotice && res.refs) {
-      new Notice("Prompt Blueprint: " + what + " — " + t("updated", res));
+      new Notice("Prompt Assembly: " + what + " — " + t("updated", res));
     }
   }
 

@@ -1,6 +1,6 @@
-# Prompt Blueprint · Guía de la versión de desarrollo
+# Prompt Assembly · Guía de la versión de desarrollo
 
-[![CI](https://github.com/JavaMiner/prompt-blueprint/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/JavaMiner/prompt-blueprint/actions/workflows/ci.yml) [![Versión](https://img.shields.io/github/v/release/JavaMiner/prompt-blueprint)](../../releases) [![Licencia](https://img.shields.io/badge/license-Apache_2.0-blue)](LICENSE)
+[![CI](https://github.com/JavaMiner/prompt-assembly/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/JavaMiner/prompt-assembly/actions/workflows/ci.yml) [![Versión](https://img.shields.io/github/v/release/JavaMiner/prompt-assembly)](../../releases) [![Licencia](https://img.shields.io/badge/license-Apache_2.0-blue)](LICENSE)
 
 [PL](README.pl.md) · [EN](README.md) · [DE](README.de.md) · [FR](README.fr.md) · [ES](README.es.md) · [NL](README.nl.md) · [IT](README.it.md)
 
@@ -110,7 +110,7 @@ Abre el menú de la carpeta con un clic derecho o una pulsación larga, o elige 
 
 **Mostrar acciones en todas las carpetas** — Muestra «+ Raíz» en las carpetas sin marcador y «📝 Editar» en todas las raíces de paquete.
 
-Prompt Blueprint utiliza el idioma de la interfaz de Obsidian. Sus ajustes muestran la versión instalada, un enlace a la guía en español y **Elegir carpeta del paquete**. Para marcar una carpeta manualmente, crea dentro una nota `.code-embed-root` (archivo `.code-embed-root.md`).
+Prompt Assembly utiliza el idioma de la interfaz de Obsidian. Sus ajustes muestran la versión instalada, un enlace a la guía en español y **Elegir carpeta del paquete**. Para marcar una carpeta manualmente, crea dentro una nota `.code-embed-root` (archivo `.code-embed-root.md`).
 
 ```text
 Prompts/
@@ -126,12 +126,12 @@ El marcador más cercano delimita toda la expansión. Los nombres cortos deben s
 
 ## Instalación
 
-Descarga `main.js`, `manifest.json` y `styles.css` de la [última versión](../../releases/latest) y cópialos en `.obsidian/plugins/code-embed/` dentro de tu bóveda. Después activa **Prompt Blueprint** en Ajustes → Complementos de la comunidad. Los mismos tres archivos funcionan en Windows, macOS, Linux, iOS y Android; el complemento no está limitado al escritorio. En el móvil, copia la carpeta con tu servicio de sincronización o con la aplicación Archivos.
+Descarga `main.js`, `manifest.json` y `styles.css` de la [última versión](../../releases/latest) y cópialos en `.obsidian/plugins/code-embed/` dentro de tu bóveda. Después activa **Prompt Assembly** en Ajustes → Complementos de la comunidad. Los mismos tres archivos funcionan en Windows, macOS, Linux, iOS y Android; el complemento no está limitado al escritorio. En el móvil, copia la carpeta con tu servicio de sincronización o con la aplicación Archivos.
 
 Los archivos de las versiones desde la 0.3.5 incluyen atestaciones de compilación de GitHub. Para verificarlas:
 
 ```sh
-gh attestation verify main.js -R JavaMiner/prompt-blueprint
+gh attestation verify main.js -R JavaMiner/prompt-assembly
 ```
 
 Para compilar desde el código fuente:
@@ -146,10 +146,10 @@ Después copia `dist/{main.js,manifest.json,styles.css}` en la misma carpeta.
 
 ## Privacidad
 
-Prompt Blueprint funciona de forma local. Lee las rutas de archivo de la bóveda para encontrar marcadores de paquete y lee notas solo para resolver referencias. Escribe en el portapapeles únicamente cuando ejecutas Copy+ y nunca lo lee. Detalles: [PRIVACY.md](PRIVACY.md).
+Prompt Assembly funciona de forma local. Lee las rutas de archivo de la bóveda para encontrar marcadores de paquete y lee notas solo para resolver referencias. Escribe en el portapapeles únicamente cuando ejecutas Copy+ y nunca lo lee. Detalles: [PRIVACY.md](PRIVACY.md).
 
 Se permite el uso comercial. Al distribuir una versión modificada, incluye la licencia, conserva la atribución a Jakub Wajda (JavaMiner) de NOTICE para el código reutilizado e identifica los archivos modificados.
 
-> ⚠️ **Fase inicial de desarrollo.** Prompt Blueprint aún está en construcción y su interfaz puede seguir cambiando. La sintaxis debería mantenerse en gran medida, pero aún son posibles pequeños ajustes. Cualquier cambio de este tipo se indicará claramente en la documentación.
+> ⚠️ **Fase inicial de desarrollo.** Prompt Assembly aún está en construcción y su interfaz puede seguir cambiando. La sintaxis debería mantenerse en gran medida, pero aún son posibles pequeños ajustes. Cualquier cambio de este tipo se indicará claramente en la documentación.
 
 [Versiones](../../releases) · [Apache 2.0](LICENSE) · Jakub Wajda · [Buy me a coffee](https://buymeacoffee.com/javaminer) · [PayPal](https://www.paypal.me/JakubWajda363) · [Wise](https://wise.com/pay/me/jakubw238) · [Revolut](https://revolut.me/jakubwt6) · [Ko-fi](https://ko-fi.com/x480447)

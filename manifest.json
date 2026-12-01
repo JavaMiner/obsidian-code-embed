@@ -1,6 +1,6 @@
 {
   "id": "code-embed",
-  "name": "Prompt Blueprint",
+  "name": "Prompt Assembly",
   "version": "0.4.1",
   "minAppVersion": "1.5.0",
   "description": "Expand reusable note fragments and preview structured prompts.",
