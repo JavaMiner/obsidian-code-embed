@@ -4,6 +4,8 @@
 
 [PL](README.pl.md) · [EN](README.md) · [DE](README.de.md) · [FR](README.fr.md) · [ES](README.es.md) · [NL](README.nl.md) · [IT](README.it.md)
 
+**Code Embed cambia nome in Prompt Assembly.** Se hai installato il plugin dal catalogo della community, cerca gli aggiornamenti come al solito. Il nuovo nome apparirà quando installerai la versione che include la modifica. L’identificatore `code-embed` resta lo stesso e conservi le impostazioni e i marcatori dei pacchetti. Per aggiornare manualmente, copia i tre [file della versione](../../releases/latest) nella cartella esistente `.obsidian/plugins/code-embed/`.
+
 ## Percorsi del pacchetto, blocchi e argomenti con nome
 
 I percorsi partono dalla cartella della nota (./), dalla cartella superiore (../) o dalla radice del pacchetto (/). Un accento grave include i delimitatori, due restituiscono solo il contenuto. La numerazione parte da 1.

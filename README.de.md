@@ -4,6 +4,8 @@
 
 [PL](README.pl.md) · [EN](README.md) · [DE](README.de.md) · [FR](README.fr.md) · [ES](README.es.md) · [NL](README.nl.md) · [IT](README.it.md)
 
+**Code Embed heißt jetzt Prompt Assembly.** Bei einer Installation über die Community-Erweiterungen kannst du dort wie gewohnt nach Updates suchen. Der neue Name erscheint mit dem Update, das die Umbenennung enthält. Die ID `code-embed`, deine Einstellungen und Paketmarkierungen bleiben erhalten. Kopiere bei manuellen Updates die drei [Release-Dateien](../../releases/latest) in den vorhandenen Ordner `.obsidian/plugins/code-embed/`.
+
 ## Paketpfade, Codeblöcke und benannte Argumente
 
 Pfade beginnen beim Ordner der aktuellen Notiz (./), beim übergeordneten Ordner (../) oder an der Paketwurzel (/). Ein Backtick schließt die Begrenzungen ein, zwei liefern nur den Inhalt. Die Zählung beginnt bei 1.

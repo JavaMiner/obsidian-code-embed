@@ -4,6 +4,8 @@
 
 [PL](README.pl.md) · [EN](README.md) · [DE](README.de.md) · [FR](README.fr.md) · [ES](README.es.md) · [NL](README.nl.md) · [IT](README.it.md)
 
+**Code Embed zmienia nazwę na Prompt Assembly.** Jeśli wtyczka pochodzi z katalogu wtyczek społeczności, sprawdzaj aktualizacje w Obsidianie jak dotąd. Nowa nazwa pojawi się po zainstalowaniu wydania zawierającego tę zmianę. Identyfikator `code-embed` zostaje, więc zachowasz ustawienia i oznaczenia pakietów. Przy aktualizacji ręcznej skopiuj trzy [pliki wydania](../../releases/latest) do dotychczasowego folderu `.obsidian/plugins/code-embed/`.
+
 ## Ścieżki pakietu, bloki i argumenty nazwane
 
 Ścieżki zaczynają się w folderze bieżącej notatki (./), folderze nadrzędnym (../) lub korzeniu pakietu (/). Jeden backtick zachowuje ogrodzenie bloku, dwa zwracają samą treść. Numeracja zaczyna się od 1.

@@ -4,6 +4,8 @@
 
 [PL](README.pl.md) · [EN](README.md) · [DE](README.de.md) · [FR](README.fr.md) · [ES](README.es.md) · [NL](README.nl.md) · [IT](README.it.md)
 
+**Code Embed heet voortaan Prompt Assembly.** Heb je de plug-in via de communitycatalogus geïnstalleerd, zoek daar dan zoals gewoonlijk naar updates. De nieuwe naam verschijnt zodra je de versie met de naamswijziging installeert. De ID `code-embed` blijft behouden, samen met je instellingen en pakketmarkeringen. Kopieer bij een handmatige update de drie [releasebestanden](../../releases/latest) naar de bestaande map `.obsidian/plugins/code-embed/`.
+
 ## Pakketpaden, codeblokken en benoemde argumenten
 
 Paden beginnen in de map van de notitie (./), de bovenliggende map (../) of de hoofdmap van het pakket (/). Eén backtick neemt de begrenzing mee, twee geven alleen de inhoud. De nummering begint bij 1.

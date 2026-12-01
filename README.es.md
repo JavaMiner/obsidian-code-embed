@@ -4,6 +4,8 @@
 
 [PL](README.pl.md) · [EN](README.md) · [DE](README.de.md) · [FR](README.fr.md) · [ES](README.es.md) · [NL](README.nl.md) · [IT](README.it.md)
 
+**Code Embed pasa a llamarse Prompt Assembly.** Si lo instalaste desde el catálogo de complementos de la comunidad, busca las actualizaciones allí como siempre. El nuevo nombre aparecerá al instalar la versión que incluya el cambio. Se conserva el identificador `code-embed`, junto con tus ajustes y los marcadores de paquete. Para actualizar manualmente, copia los tres [archivos de la versión](../../releases/latest) en la carpeta existente `.obsidian/plugins/code-embed/`.
+
 ## Rutas de paquete, bloques y argumentos con nombre
 
 Las rutas parten de la carpeta de la nota (./), de la carpeta superior (../) o de la raíz del paquete (/). Un acento grave incluye los delimitadores y dos devuelven solo el contenido. La numeración empieza en 1.

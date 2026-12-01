@@ -4,6 +4,8 @@
 
 [PL](README.pl.md) · [EN](README.md) · [DE](README.de.md) · [FR](README.fr.md) · [ES](README.es.md) · [NL](README.nl.md) · [IT](README.it.md)
 
+**Code Embed is now Prompt Assembly.** If you installed Code Embed from Community plugins, check for updates there as usual. The new name appears when you install a release that includes the rename. The plugin keeps the ID `code-embed`, so your settings and package markers carry over. For manual updates, copy the three [release files](../../releases/latest) into your existing `.obsidian/plugins/code-embed/` folder.
+
 ## Package paths, fenced blocks and named arguments
 
 Paths start at the current note (./), its parent folder (../), or the package root (/). One backtick includes the fences. Two return only the content. Blocks are numbered from 1.

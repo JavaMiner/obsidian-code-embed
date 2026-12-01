@@ -4,6 +4,8 @@
 
 [PL](README.pl.md) · [EN](README.md) · [DE](README.de.md) · [FR](README.fr.md) · [ES](README.es.md) · [NL](README.nl.md) · [IT](README.it.md)
 
+**Code Embed devient Prompt Assembly.** Si vous avez installé le module depuis le catalogue communautaire, recherchez les mises à jour comme auparavant. Le nouveau nom apparaîtra après installation de la version qui le contient. L’identifiant `code-embed` est conservé, ainsi que vos réglages et marqueurs de paquet. Pour une mise à jour manuelle, copiez les trois [fichiers de la version](../../releases/latest) dans le dossier existant `.obsidian/plugins/code-embed/`.
+
 ## Chemins de paquet, blocs et arguments nommés
 
 Les chemins partent du dossier de la note (./), du dossier parent (../) ou de la racine du paquet (/). Un accent grave inclut les délimiteurs, deux renvoient le contenu seul. Les blocs sont numérotés à partir de 1.
