@@ -652,7 +652,7 @@ class CodeEmbedPlugin extends Plugin {
       if (oldRoot !== null && oldRoot !== root) {
         for (const { p } of this.rawRefs(await this.app.vault.cachedRead(file))) {
           if (p.name === ".") continue;
-          const prior = previous.lookup(p.name, oldRoot).file;
+          const prior = previous.lookup(p.name, oldRoot, before).file;
           const next = this.lookupWithin(p.name, file.path, root).file;
           if (prior && (prior.actual ?? prior) !== next)
             names.set(p.name, prior.actual?.path ?? prior.path);
@@ -984,7 +984,8 @@ class CodeEmbedPlugin extends Plugin {
   }
 
   lookupWithin(name: string, sourcePath: string, root: string | null): Lookup<TFile> {
-    if (name !== "." && name && root !== null) return this.packages().lookup(name, root);
+    if (name !== "." && name && root !== null)
+      return this.packages().lookup(name, root, sourcePath);
     const file = this.unscopedFile(name, sourcePath);
     if (!file || isMarker(file.name) || (root !== null && this.packages().root(file.path) !== root))
       return {
@@ -1088,7 +1089,7 @@ class CodeEmbedPlugin extends Plugin {
     const scope = root === null ? "" : " (" + t("package") + ": " + (root || "/") + ")";
     let localText: string | undefined;
     const isSelf = p.name === "." || p.name === "" || file?.path === sourcePath;
-    const searchBlock = isSelf && local !== null && !/^\d+-/.test(range);
+    const searchBlock = isSelf && local !== null && !range.startsWith("`") && !/^\d+-/.test(range);
     if (searchBlock) {
       try {
         localText = slice(local, range);
@@ -1736,7 +1737,7 @@ class CodeEmbedPlugin extends Plugin {
     this.fillSection(
       sec,
       isBacklink ? "n-in" : "n-out",
-      "Code Embed – " + t(isBacklink ? "backlinks" : "outgoing"),
+      "Prompt Blueprint – " + t(isBacklink ? "backlinks" : "outgoing"),
       count,
       render,
     );
@@ -2100,8 +2101,43 @@ class CodeEmbedPlugin extends Plugin {
     }
   }
 
+  private restoreFenceSelectors(root: HTMLElement, ctx: MarkdownPostProcessorContext) {
+    // Markdown can pair the selector delimiters of two successive imports as inline code.
+    for (const code of root.querySelectorAll("code")) {
+      if (code.closest("pre, a, [data-ce-rendered]")) continue;
+      const before = code.previousSibling,
+        after = code.nextSibling;
+      if (!before?.instanceOf(Text) || !after?.instanceOf(Text)) continue;
+      const start = before.data.lastIndexOf("![");
+      if (start < 0 || !code.textContent.includes("![")) continue;
+      for (const delimiter of ["`", "``"]) {
+        const left = before.data.slice(start);
+        const middle = delimiter + code.textContent + delimiter;
+        const candidate = left + middle + after.data;
+        const refs = [...referencesIn(candidate)];
+        const last = refs.find(
+          (ref) => ref.from < left.length + middle.length && ref.to > left.length + middle.length,
+        );
+        if (
+          !last ||
+          !refs[0] ||
+          refs[0].from !== 0 ||
+          !parseRef(refs[0].ref).range.startsWith(delimiter) ||
+          !parseRef(last.ref).range.startsWith(delimiter)
+        )
+          continue;
+        if (!ctx.getSectionInfo?.(root)?.text.includes(candidate.slice(0, last.to))) continue;
+        const parent = code.parentElement;
+        code.replaceWith(middle);
+        parent?.normalize();
+        break;
+      }
+    }
+  }
+
   async processEmbeds(root: HTMLElement, path: string, ctx: MarkdownPostProcessorContext) {
     if (root.closest("[data-ce-rendered]")) return;
+    this.restoreFenceSelectors(root, ctx);
     await this.restoreTagEmbeds(root, path, ctx);
 
     // Custom references can survive Markdown rendering as plain text nodes.
@@ -2471,7 +2507,7 @@ class CodeEmbedPlugin extends Plugin {
 
   notifyRename(what: string, res: { files: number; refs: number }) {
     if (this.settings.renameNotice && res.refs) {
-      new Notice("Code Embed: " + what + " — " + t("updated", res));
+      new Notice("Prompt Blueprint: " + what + " — " + t("updated", res));
     }
   }
 
@@ -2502,7 +2538,8 @@ class CodeEmbedPlugin extends Plugin {
         if (p.name === "." || !p.name || index.root(src.path) !== oldRoot) return null;
         let next;
         if (oldRoot !== null) {
-          if (previous.lookup(p.name, oldRoot).file !== oldFile) return null;
+          if (previous.lookup(p.name, oldRoot, src === file ? oldPath : src.path).file !== oldFile)
+            return null;
           next = p.name.includes("/") ? relativeTo(oldRoot, file.path) : file.basename;
           if (index.lookup(next, oldRoot).file !== file) next = relativeTo(oldRoot, file.path);
         } else {

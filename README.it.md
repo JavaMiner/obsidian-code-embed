@@ -1,8 +1,32 @@
-# Code Embed · Guida alla versione di sviluppo
+# Prompt Blueprint · Guida alla versione di sviluppo
 
-[![CI](https://github.com/JavaMiner/obsidian-code-embed/actions/workflows/ci.yml/badge.svg?branch=feature%2Fcanonical-embeds-packages)](https://github.com/JavaMiner/obsidian-code-embed/actions/workflows/ci.yml) [![Versione](https://img.shields.io/github/v/release/JavaMiner/obsidian-code-embed)](../../releases) [![Licenza](https://img.shields.io/badge/license-Apache_2.0-blue)](LICENSE)
+[![CI](https://github.com/JavaMiner/prompt-blueprint/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/JavaMiner/prompt-blueprint/actions/workflows/ci.yml) [![Versione](https://img.shields.io/github/v/release/JavaMiner/prompt-blueprint)](../../releases) [![Licenza](https://img.shields.io/badge/license-Apache_2.0-blue)](LICENSE)
 
 [PL](README.pl.md) · [EN](README.md) · [DE](README.de.md) · [FR](README.fr.md) · [ES](README.es.md) · [NL](README.nl.md) · [IT](README.it.md)
+
+## Percorsi del pacchetto, blocchi e argomenti con nome
+
+I percorsi partono dalla cartella della nota (./), dalla cartella superiore (../) o dalla radice del pacchetto (/). Un accento grave include i delimitatori, due restituiscono solo il contenuto. La numerazione parte da 1.
+
+~~~~text
+![./Variants`]
+![../Variants``]
+![/Variants`[2]]
+![/Variants``pl]
+~~~~
+
+**Parent → Child**
+
+~~~~text
+Start.md    → ![Parent(tone=formal)]
+Parent.md   → ![/Child``pl(tone=${tone:direct})]
+Child.md
+```md pl
+${tone:direct}
+```
+→ formal
+~~~~
+
 
 ## Definire un frammento
 
@@ -86,7 +110,7 @@ Apri il menu della cartella con un clic destro o una pressione prolungata, oppur
 
 **Mostra le azioni su tutte le cartelle** — Mostra «+ Radice» sulle cartelle senza marcatore e «📝 Modifica» su tutte le radici dei pacchetti.
 
-Code Embed usa la lingua dell’interfaccia di Obsidian. Le impostazioni mostrano la versione installata, il collegamento alla guida italiana e **Scegli la cartella del pacchetto**. Per contrassegnare una cartella manualmente, crea al suo interno una nota `.code-embed-root` (file `.code-embed-root.md`).
+Prompt Blueprint usa la lingua dell’interfaccia di Obsidian. Le impostazioni mostrano la versione installata, il collegamento alla guida italiana e **Scegli la cartella del pacchetto**. Per contrassegnare una cartella manualmente, crea al suo interno una nota `.code-embed-root` (file `.code-embed-root.md`).
 
 ```text
 Prompt/
@@ -102,12 +126,12 @@ Il marcatore più vicino delimita l’intera espansione. I nomi brevi devono ess
 
 ## Installazione
 
-Scarica `main.js`, `manifest.json` e `styles.css` dalla [versione più recente](../../releases/latest) e copiali in `.obsidian/plugins/code-embed/` nel tuo vault. Poi attiva **Code Embed** in Impostazioni → Plugin della community. Gli stessi tre file funzionano su Windows, macOS, Linux, iOS e Android; il plugin non è limitato al desktop. Su mobile, copia la cartella con il servizio di sincronizzazione o con l’app File.
+Scarica `main.js`, `manifest.json` e `styles.css` dalla [versione più recente](../../releases/latest) e copiali in `.obsidian/plugins/code-embed/` nel tuo vault. Poi attiva **Prompt Blueprint** in Impostazioni → Plugin della community. Gli stessi tre file funzionano su Windows, macOS, Linux, iOS e Android; il plugin non è limitato al desktop. Su mobile, copia la cartella con il servizio di sincronizzazione o con l’app File.
 
 I file delle versioni dalla 0.3.5 in poi hanno attestazioni di build GitHub. Per verificarle:
 
 ```sh
-gh attestation verify main.js -R JavaMiner/obsidian-code-embed
+gh attestation verify main.js -R JavaMiner/prompt-blueprint
 ```
 
 Per compilare dai sorgenti:
@@ -122,10 +146,10 @@ Poi copia `dist/{main.js,manifest.json,styles.css}` nella stessa cartella.
 
 ## Privacy
 
-Code Embed funziona in locale. Legge i percorsi dei file del vault per trovare i marcatori di pacchetto e legge le note solo per risolvere i riferimenti. Scrive negli appunti solo quando esegui Copy+ e non li legge mai. Dettagli: [PRIVACY.md](PRIVACY.md).
+Prompt Blueprint funziona in locale. Legge i percorsi dei file del vault per trovare i marcatori di pacchetto e legge le note solo per risolvere i riferimenti. Scrive negli appunti solo quando esegui Copy+ e non li legge mai. Dettagli: [PRIVACY.md](PRIVACY.md).
 
 L’uso commerciale è consentito. Se distribuisci una versione modificata, includi la licenza, conserva l’attribuzione a Jakub Wajda (JavaMiner) riportata in NOTICE per il codice riutilizzato e indica i file modificati.
 
-> ⚠️ **Fase iniziale di sviluppo.** Code Embed è ancora in costruzione e l’interfaccia può ancora cambiare. La sintassi dovrebbe restare in gran parte invariata, ma sono ancora possibili piccoli aggiustamenti. Ogni modifica di questo tipo sarà indicata chiaramente nella documentazione.
+> ⚠️ **Fase iniziale di sviluppo.** Prompt Blueprint è ancora in costruzione e l’interfaccia può ancora cambiare. La sintassi dovrebbe restare in gran parte invariata, ma sono ancora possibili piccoli aggiustamenti. Ogni modifica di questo tipo sarà indicata chiaramente nella documentazione.
 
 [Versioni](../../releases) · [Apache 2.0](LICENSE) · Jakub Wajda · [Buy me a coffee](https://buymeacoffee.com/javaminer) · [PayPal](https://www.paypal.me/JakubWajda363) · [Wise](https://wise.com/pay/me/jakubw238) · [Revolut](https://revolut.me/jakubwt6) · [Ko-fi](https://ko-fi.com/x480447)

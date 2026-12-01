@@ -1,4 +1,4 @@
-import { canonicalReferences } from "./action-markdown";
+import { canonicalReferences, findFences } from "./action-markdown";
 import { CE_LOCALES, t } from "./locale";
 
 export const REF_RE = canonicalReferences;
@@ -41,15 +41,20 @@ export function splitArgs(s: string) {
   return out;
 }
 
-export const argumentTokens = () => /\\\$|\$\{([1-9]):([^}]*)\}|\$([1-9*])/g;
+export const argumentTokens = () => /\\\$|\$\{([1-9]|[A-Za-z_][\w-]*):([^}]*)\}|\$([1-9*])/g;
 
 export function applyArgs(text: string, args: string[], hasParens: boolean) {
+  const named = new Map<string, string>();
+  for (const arg of args) {
+    const pair = /^([A-Za-z_][\w-]*)=([\s\S]*)$/.exec(arg);
+    if (pair) named.set(pair[1], pair[2]);
+  }
   return text.replace(
     argumentTokens(),
     (m: string, d: string | undefined, def: string = "", n: string | undefined) => {
       if (m === "\\$") return hasParens ? "$" : m;
       if (d) {
-        const v = args[Number(d) - 1];
+        const v = named.get(d) ?? args[Number(d) - 1];
         return v !== undefined && v !== "" ? v : def;
       }
       if (!hasParens) return m;
@@ -79,15 +84,20 @@ export function fenceAware(lines: string[]) {
 }
 
 export function parseRef(ref: string) {
-  const source = ref.trim();
-  const marker = source.search(/[:<#|]/);
+  let source = ref.trim();
+  let args: string[] | null = null;
+  const call = /^([^:#<`()]+)\(([^()]*=[^()]*)\)$/.exec(source);
+  if (call) {
+    source = call[1].trim();
+    args = splitArgs(call[2]);
+  }
+  const marker = source.search(/[:<#|`]/);
   const name = (marker < 0 ? source : source.slice(0, marker)).trim() || ".";
   const delimiter = source[marker];
   const heading = delimiter === "#";
   let range =
     marker < 0 || delimiter === "|" ? "" : source.slice(marker + Number(delimiter === ":")).trim();
-  let args = null;
-  const am = /^(<[\w:.-]+>>?|<<[\w:.-]+>>|#[^(]*?)\(([\s\S]*)\)$/.exec(range);
+  const am = /^(<[\w:.-]+>>?|<<[\w:.-]+>>|#[^(]*?|`{1,2}[^(]*)\(([\s\S]*)\)$/.exec(range);
   if (am) {
     range = am[1].trim();
     args = am[2].trim() === "" ? [] : splitArgs(am[2]);
@@ -252,7 +262,7 @@ export function slice(text: string, range: string) {
   let m;
   if ((m = /^(<<?)([\w:.-]+)>>?$/.exec(range))) return sliceTag(text, m[2], m[1] === "<<");
   const lines = fragmentLines(text, range);
-  return text.split("\n").slice(lines.start, lines.end).join("\n");
+  return text.split("\n").slice(lines.start, lines.end).join("\n").replace(/\r$/, "");
 }
 
 // Zero-based, end-exclusive source lines. A tagged fragment includes its boundary lines.
@@ -262,6 +272,23 @@ export function fragmentLines(text: string, range: string) {
       start: countNewlines(text.slice(0, text.length - stripFrontmatter(text).length)),
       end: text.split("\n").length,
     };
+  if (range.startsWith("`")) {
+    const selector = /^(`{1,2})(?:\[([1-9]\d*)\]|([^`[\]]*))$/.exec(range);
+    const fences = findFences(text);
+    const fence =
+      selector &&
+      (selector[3]
+        ? fences.find((candidate) => candidate.name === selector[3])
+        : fences[Number(selector[2] ?? 1) - 1]);
+    if (!fence) throw new Error(t("unknownSelector") + ": " + range);
+    const inner = selector[1].length === 2;
+    const end = inner ? fence.bodyEnd : fence.end;
+    const lines = countNewlines(text.slice(0, end));
+    return {
+      start: fence.line + Number(inner),
+      end: lines + Number(end > 0 && text[end - 1] !== "\n"),
+    };
+  }
   const tag = /^<<?([\w:.-]+)>>?$/.exec(range);
   if (tag) {
     const span = tagOffsets(text, tag[1]);

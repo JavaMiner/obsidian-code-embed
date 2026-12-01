@@ -74,7 +74,7 @@ export function blockUsage(
     add(match.from, match.to, true, scope);
     if (scope !== "local") continue;
     try {
-      if (match.local !== null && !/^\d+-/.test(p.range)) {
+      if (match.local !== null && !p.range.startsWith("`") && !/^\d+-/.test(p.range)) {
         const base = match.sectionStart;
         try {
           target(p.range, "local", match.local, base);

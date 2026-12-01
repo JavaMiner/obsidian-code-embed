@@ -17,6 +17,6 @@ jobs:
       - run: node --check dist/main.js
       - uses: actions/upload-artifact@v4
         with:
-          name: code-embed-development
+          name: prompt-blueprint-development
           path: dist/
           if-no-files-found: error

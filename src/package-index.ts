@@ -45,14 +45,34 @@ export class PackageIndex<F extends IndexedFile = TFile> {
     return folder;
   }
 
-  lookup(name: string, root: string): Lookup<F> {
+  lookup(name: string, root: string, sourcePath = markerPath(root)): Lookup<F> {
     const available = this.groups.get(root) || [];
     const safe = !name.includes("\\") && name.split("/").every((s) => s && s !== "." && s !== "..");
     const linkKey = (path: string) => path.normalize("NFC").toLowerCase();
-    const key = linkKey(name);
+    const explicit = /^(?:\/|\.{1,2}\/)/.test(name);
+    let target = name;
+    if (explicit) {
+      const parts = name.startsWith("/")
+        ? []
+        : folderOf(relativeTo(root, sourcePath)).split("/").filter(Boolean);
+      for (const segment of name.split("/")) {
+        if (!segment || segment === ".") continue;
+        if (segment === "..") {
+          if (!parts.length)
+            return {
+              error:
+                t("notInPackage") + ": " + name + " (" + t("package") + ": " + (root || "/") + ")",
+            };
+          parts.pop();
+        } else parts.push(segment);
+      }
+      target = parts.join("/");
+    }
+    const key = linkKey(target);
     const matches = (path: string) => linkKey(path) === key || linkKey(path) === key + ".md";
     let hits: F[] = [];
-    if (safe && name.includes("/")) {
+    if (explicit) hits = available.filter((file) => matches(relativeTo(root, file.path)));
+    else if (safe && name.includes("/")) {
       hits = available.filter((file) => matches(relativeTo(root, file.path)));
       if (!hits.length) hits = available.filter((file) => matches(file.path));
       if (!hits.length) {

@@ -1,6 +1,6 @@
 # CSS variables
 
-Code Embed styles itself in `styles.css`. The variables below can be overridden in a CSS snippet (`body { --ce-indent: 2em; }`) or, for the values marked "settings", in **Settings → Code Embed → Advanced appearance**. Custom values in settings take precedence over snippets. Reset restores the stylesheet defaults.
+Prompt Blueprint styles itself in `styles.css`. The variables below can be overridden in a CSS snippet (`body { --ce-indent: 2em; }`) or, for the values marked "settings", in **Settings → Prompt Blueprint → Advanced appearance**. Custom values in settings take precedence over snippets. Reset restores the stylesheet defaults.
 
 ## Set from the settings
 
@@ -34,7 +34,7 @@ Enable advanced appearance to adjust these values. The three toolbar spacing fie
 
 # Zmienne CSS (po polsku)
 
-Code Embed stylizuje się w `styles.css`. Poniższe zmienne można nadpisać w snippecie CSS (`body { --ce-indent: 2em; }`) albo, dla wartości oznaczonych jako ustawienia, w **Ustawienia → Code Embed → Zaawansowany wygląd**. Wartość z ustawień ma pierwszeństwo przed snippetem. Przycisk Przywróć przywraca wartości domyślne arkusza.
+Prompt Blueprint stylizuje się w `styles.css`. Poniższe zmienne można nadpisać w snippecie CSS (`body { --ce-indent: 2em; }`) albo, dla wartości oznaczonych jako ustawienia, w **Ustawienia → Prompt Blueprint → Zaawansowany wygląd**. Wartość z ustawień ma pierwszeństwo przed snippetem. Przycisk Przywróć przywraca wartości domyślne arkusza.
 
 ## Ustawiane z ustawień
 

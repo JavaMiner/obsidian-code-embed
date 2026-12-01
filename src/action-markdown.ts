@@ -8,12 +8,28 @@ export interface Fence {
   marker: string;
   closingWidth: number;
   language: string;
+  name: string;
 }
 
 // Match single-bracket embeds. Existing named selectors with :# or :< remain readable.
-export function canonicalReferences() {
-  return /(?<esc>\\)?(?<all>!\[(?!\s*\.\s*[:#<\]])(?<ref>(?:[^[\]:#<\r\n]*(?:[#<][^[\]\r\n]+|:\d+-(?:-\d+|\d*))|[^[\]:#<\r\n]+(?::[#<][^[\]\r\n]+)?))\](?![[(\]]))/g;
+function referencePattern() {
+  const block = /[^`[\]:#<()\r\n]*`{1,2}(?:\[\d+\]|[^`[\]()\r\n]*)(?:\([^\r\n[\]]*\))?/;
+  const noteCall = /[^()[\]:#<\r\n]+\([^()[\]\r\n]*=[^()[\]\r\n]*\)/;
+  const existing =
+    /[^[\]:#<\r\n]*(?:[#<][^[\]\r\n]+|:\d+-(?:-\d+|\d*))|[^[\]:#<\r\n]+(?::[#<][^[\]\r\n]+)?/;
+  const reference = [block.source, noteCall.source, existing.source].join("|");
+  return new RegExp(
+    String.raw`(?<esc>\\)?(?<all>!\[(?!\s*\.\s*[:#<\]])` +
+      "(?<ref>" +
+      reference +
+      ")" +
+      String.raw`\](?![[(\]]))`,
+    "g",
+  );
 }
+
+const pattern = referencePattern();
+export const canonicalReferences = () => new RegExp(pattern);
 
 export function blockKind(language: string) {
   const name = language.toLowerCase();
@@ -65,6 +81,7 @@ export function findFences(source: string): Fence[] {
           bodyEnd: source.length,
           end: source.length,
           closingWidth: 0,
+          name: info.trim().replace(/^\S+\s*/, ""),
           language: info.trim().split(/\s+/, 1)[0].toLowerCase(),
         };
         fences.push(open);
@@ -81,7 +98,8 @@ function inlineCodeSpans(text: string) {
   const spans: { start: number; end: number }[] = [];
   let offset = 0;
   for (const paragraph of text.split(/(\r?\n[ \t]*\r?\n)/)) {
-    const runs = [...paragraph.matchAll(/`+/g)];
+    const markup = paragraph.replace(canonicalReferences(), (match) => " ".repeat(match.length));
+    const runs = [...markup.matchAll(/`+/g)];
     const next = new Map<number, number>();
     const pairs = new Map<number, number>();
     for (let i = runs.length - 1; i >= 0; i--) {
