@@ -53,7 +53,7 @@
 .nav-folder-title.ce-package-folder {
   border-inline-start: 3px solid var(--ce-package-color, #498b78);
 }
-.nav-folder-title .ce-folder-action {
+.nav-folder-title :is(.ce-folder-action,.ce-package-export) {
   margin-inline-start: auto;
   flex: 0 0 auto;
   min-height: 24px;
@@ -63,7 +63,7 @@
   box-shadow: none;
 }
 .ce-package-folder .ce-folder-action { color: var(--ce-package-color, #498b78); }
-.is-mobile .nav-folder-title .ce-folder-action { min-height: var(--ce-touch, 44px); min-width: var(--ce-touch, 44px); }
+.is-mobile .nav-folder-title :is(.ce-folder-action,.ce-package-export) { min-height: var(--ce-touch, 44px); min-width: var(--ce-touch, 44px); }
 
 /* Keep the action visible even when a long folder name fills the sidebar. */
 .nav-folder-title.ce-folder-with-action .nav-folder-title-content {

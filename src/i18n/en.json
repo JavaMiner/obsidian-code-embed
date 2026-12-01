@@ -196,6 +196,7 @@
   "blockToolbarTopHelp": "Distance from the top of the code block in editing and reading views (0–120 px).",
   "blockContentGapHelp": "Distance between the toolbar and the first line of code (0–120 px).",
   "noteToolbarTopHelp": "Additional space below the note header (0–120 px).",
+  "exportPackage": "Export",
   "highlight": "Highlight",
   "highlightCounts": "References in this note: {imports}. Citations of this note or its fragments: {exports}.",
   "usageExternal": "Definition cited by another note in the package",

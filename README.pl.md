@@ -6,6 +6,19 @@
 
 **Code Embed zmienia nazwę na Prompt Assembly.** Jeśli wtyczka pochodzi z katalogu wtyczek społeczności, sprawdzaj aktualizacje w Obsidianie jak dotąd. Nowa nazwa pojawi się po zainstalowaniu wydania zawierającego tę zmianę. Identyfikator `code-embed` zostaje, więc zachowasz ustawienia i oznaczenia pakietów. Przy aktualizacji ręcznej skopiuj trzy [pliki wydania](../../releases/latest) do dotychczasowego folderu `.obsidian/plugins/code-embed/`.
 
+## Eksport pakietu i dane strukturalne
+
+Wybierz **📦 Eksport** obok **📝 Edytuj**. ZIP zachowuje znacznik pakietu, oryginalne pliki, załączniki i ścieżki względne. JSON My Prompt zapisuje każdą notatkę Markdown jako osobny prompt z rozwiniętymi odnośnikami. Oba formaty pomijają pakiety zagnieżdżone. Zerwany odnośnik przerywa eksport JSON i wskazuje notatkę. Plik `.mp.prompt.json` wczytasz przez **Import → Local file** w [My Prompt](https://greasyfork.org/en/scripts/549921-my-prompt).
+
+| Odnośnik | Wynik dla portu 443 |
+| --- | --- |
+| <code>![{host/port}]</code> | Obiekt JSON `{"port":443}` |
+| <code>![{{host/port}}]</code> | Wartość `443` |
+| <code>![.host/port]</code> | Wpis YAML `port: 443` |
+| <code>![..host/port]</code> | Wartość `443` |
+
+W bieżącej notatce selektor przeszukuje bloki JSON albo YAML w kolejności wystąpienia. Dla YAML zaczyna od właściwości notatki. Inne źródło podasz jako <code>![Config.json{{host/port}}]</code> lub <code>![Config.yaml|..host/port]</code>. Ukośnik po dwóch kropkach nadal oznacza folder nadrzędny, np. <code>![../Note]</code>.
+
 ## Ścieżki pakietu, bloki i argumenty nazwane
 
 Ścieżki zaczynają się w folderze bieżącej notatki (./), folderze nadrzędnym (../) lub korzeniu pakietu (/). Jeden backtick zachowuje ogrodzenie bloku, dwa zwracają samą treść. Numeracja zaczyna się od 1.

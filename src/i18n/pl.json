@@ -196,6 +196,7 @@
   "blockToolbarTopHelp": "Odległość od górnej krawędzi bloku w edycji i odczycie (0–120 px).",
   "blockContentGapHelp": "Odstęp między paskiem a pierwszym wierszem kodu (0–120 px).",
   "noteToolbarTopHelp": "Dodatkowy odstęp pod nagłówkiem notatki (0–120 px).",
+  "exportPackage": "Eksport",
   "highlight": "Podświetl",
   "highlightCounts": "Odnośniki w tej notatce: {imports}. Cytowania notatki lub jej fragmentów: {exports}.",
   "usageExternal": "Definicja używana w innej notatce pakietu",

@@ -125,6 +125,7 @@ function folderButton() {
     get textContent() {
       return parts.join(" ");
     },
+    before() {},
     replaceChildren() {
       parts.length = 0;
     },
@@ -230,7 +231,7 @@ test("an explorer row left over from an upgrade opens Edit with a single click",
     opened = path;
   };
   plugin.decorateFolder(row, folder);
-  assert.deepEqual([...buttons.keys()], [".ce-folder-action"]);
+  assert.deepEqual([...buttons.keys()], [".ce-folder-action", ".ce-package-export"]);
   assert.equal(buttons.get(".ce-folder-action")?.dataset.label, "Edytuj");
   handlers.get("click")!(new Event("click"));
   assert.equal(opened, folder.path);
@@ -263,6 +264,7 @@ test("marked folders stay visible across note switches and only unmarked actions
       querySelector: (selector = ".ce-folder-action") =>
         selector === ".ce-folder-action" ? button : undefined,
       createEl(_tag: string, options: { cls: string }) {
+        if (options.cls === "ce-package-export") return folderButton();
         assert.equal(options.cls, "ce-folder-action");
         button = folderButton();
         button.remove = () => {
@@ -369,6 +371,7 @@ test("app language determines folder labels for every documented locale", () => 
     const button = folderButton();
     const row = {
       classList: { toggle() {} },
+      createEl: () => folderButton(),
       querySelector: (selector: string) => (selector === ".ce-folder-action" ? button : null),
     };
     const folder = { path: "My $& folder" };
