@@ -129,3 +129,8 @@ test("tag references in quoted prose retain their literal presentation", () => {
     ],
   );
 });
+
+test("fence selectors in prose do not create inline code spans", () => {
+  const prose = "![A`] ![B`[2]] actual `![C``en]` ![D``pl]";
+  assert.deepEqual([...noteReferences(prose)].map((match) => match.ref), ["A`", "B`[2]", "D``pl"]);
+});

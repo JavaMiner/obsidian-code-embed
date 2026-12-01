@@ -1,6 +1,6 @@
-# Code Embed system variables
+# Prompt Assembly system variables
 
-Write `![<<sys:note>>]` to insert the name of the note. The `sys:` namespace belongs to Code Embed and uses the same tag reference syntax on desktop and mobile. A single pair of angle brackets, as in `![<sys:note>]`, returns the same scalar value. A backslash before the exclamation mark preserves an example literally.
+Write `![<<sys:note>>]` to insert the name of the note. The `sys:` namespace belongs to Prompt Assembly and uses the same tag reference syntax on desktop and mobile. A single pair of angle brackets, as in `![<sys:note>]`, returns the same scalar value. A backslash before the exclamation mark preserves an example literally.
 
 For a note at `Work/Prompts/Tasks/Plan.md` in the `Research` vault, with its nearest package marker in `Work/Prompts`, the following values apply.
 

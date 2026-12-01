@@ -628,3 +628,21 @@ test("a chain can cross many fragments within a package and still reports a cycl
   plugin.cache.clear();
   assert.match(await plugin.expand("![N0]", "P/Entry.md"), /cycl/i);
 });
+
+test("package paths, named arguments and fenced block selectors compose", async () => {
+  const { plugin } = fixture({
+    "P/.code-embed-root.md": "",
+    "P/a/Start.md": "",
+    "P/a/Parent.md": "![../variants/Child``pl(tone=${tone:direct})]",
+    "P/variants/Child.md": "~~~md en\nEnglish\n~~~\n````md pl\nTone: ${tone:direct}\n````",
+    "P/x/Child.md": "wrong note",
+  });
+  const expand = (s: string) => plugin.expand(s, "P/a/Start.md");
+  assert.equal(await expand("![./Parent(tone=formal)]"), "Tone: formal");
+  assert.equal(await expand("![./Parent]"), "Tone: direct");
+  assert.equal(await expand("![/variants/Child`]"), "~~~md en\nEnglish\n~~~");
+  assert.equal(await expand("![/variants/Child``]"), "English");
+  assert.equal(await expand("![/variants/Child`[2]]"), "````md pl\nTone: direct\n````");
+  assert.match(await expand("![./Child]"), /not found/);
+  assert.match(await expand("![../../variants/Child]"), /not found/);
+});

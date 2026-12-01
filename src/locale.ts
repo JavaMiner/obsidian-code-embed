@@ -26,7 +26,7 @@ function activeLanguage(): Language {
 export function guideUrl() {
   const language = activeLanguage();
   const filename = language === "en" ? "README.md" : "README." + language + ".md";
-  return "https://github.com/JavaMiner/obsidian-code-embed/blob/main/" + filename;
+  return "https://github.com/JavaMiner/prompt-assembly/blob/main/" + filename;
 }
 
 export function t(key: keyof typeof en, values: Record<string, string | number> = {}) {

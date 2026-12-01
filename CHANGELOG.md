@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+- Code Embed is becoming Prompt Assembly. Existing installations keep the plugin ID `code-embed` and their settings.
+
 ## 0.4.1
 
 - Count individual references and citations, including local citations. Highlight the cited text with configurable colors for exports, local references and imports within a package.

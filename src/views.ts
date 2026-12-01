@@ -17,7 +17,7 @@ import {
 import type CodeEmbedPlugin from "./main";
 import type { BrokenReference } from "./model";
 import { systemKeys } from "./system-variables";
-import { selectedKinds } from "./action-markdown";
+import { findFences, selectedKinds } from "./action-markdown";
 import { DEFAULTS, COLOR_FALLBACK, type KeysOfType, type Settings } from "./settings";
 import { formatEmbed, headingsOf, tagsOf } from "./fragments";
 import { t, guideUrl } from "./locale";
@@ -35,7 +35,7 @@ export class ReferencePanel extends ItemView {
     return VIEW_TYPE;
   }
   getDisplayText() {
-    return "Code Embed";
+    return "Prompt Assembly";
   }
   getIcon() {
     return "link";
@@ -207,7 +207,7 @@ export class CodeEmbedSettings extends PluginSettingTab {
       const kinds = selectedKinds(this.plugin.settings.blockActionKinds);
       const current = kind && kinds.has(kind) ? kind : undefined;
       modal.titleEl.setText(
-        "Code Embed · " + (current ? this.kindRow(current).name : t("noteActions")),
+        "Prompt Assembly · " + (current ? this.kindRow(current).name : t("noteActions")),
       );
       const ordered = current ? [current, ...[...kinds].filter((k) => k !== current)] : [...kinds];
       const save = async () => {
@@ -267,7 +267,7 @@ export class CodeEmbedSettings extends PluginSettingTab {
     return [
       {
         type: "group",
-        heading: "Code Embed · " + this.plugin.manifest.version,
+        heading: "Prompt Assembly · " + this.plugin.manifest.version,
         items: [
           {
             name: t("helpGuide"),
@@ -528,7 +528,7 @@ export class BrokenModal extends Modal {
   onOpen() {
     const { contentEl } = this;
     contentEl.empty();
-    this.titleEl.setText("⚠ Code Embed: " + t("broken") + " (" + this.list.length + ")");
+    this.titleEl.setText("⚠ Prompt Assembly: " + t("broken") + " (" + this.list.length + ")");
     const box = contentEl.createDiv({ cls: "ce-broken-box" });
     for (const b of this.list) {
       const row = box.createDiv({ cls: "ce-broken-row" });
@@ -590,7 +590,7 @@ export class EmbedSuggest extends EditorSuggest<string> {
     }
     const index = this.plugin.packages(),
       root = index.root(file.path);
-    const pos = query.search(/[:<#]/);
+    const pos = query.search(/[:<#`]/);
     if (pos < 0) {
       const files =
         root === null ? this.app.vault.getMarkdownFiles() : index.groups.get(root) || [];
@@ -614,6 +614,18 @@ export class EmbedSuggest extends EditorSuggest<string> {
     const target = this.plugin.findFile(name, file.path);
     if (!target) return [];
     const body = await this.plugin.read(target);
+    if (prefix.startsWith("`")) {
+      const marker = prefix.startsWith("``") ? "``" : "`";
+      return findFences(body)
+        .flatMap((f, index) => [
+          ...(index === 0 ? [marker] : []),
+          marker + "[" + (index + 1) + "]",
+          ...(f.name ? [marker + f.name] : []),
+        ])
+        .filter((s) => s.startsWith(prefix))
+        .map((s) => formatEmbed(name + s))
+        .slice(0, 80);
+    }
     const selectors = [
       ...headingsOf(body, true).flatMap((h) => ["#" + h, "##" + h]),
       ...tagsOf(body).flatMap((tag) => ["<" + tag + ">", "<<" + tag + ">>"]),

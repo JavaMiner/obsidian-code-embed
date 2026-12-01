@@ -1,8 +1,34 @@
-# Code Embed · Handleiding voor de ontwikkelversie
+# Prompt Assembly · Handleiding voor de ontwikkelversie
 
-[![CI](https://github.com/JavaMiner/obsidian-code-embed/actions/workflows/ci.yml/badge.svg?branch=feature%2Fcanonical-embeds-packages)](https://github.com/JavaMiner/obsidian-code-embed/actions/workflows/ci.yml) [![Versie](https://img.shields.io/github/v/release/JavaMiner/obsidian-code-embed)](../../releases) [![Licentie](https://img.shields.io/badge/license-Apache_2.0-blue)](LICENSE)
+[![CI](https://github.com/JavaMiner/prompt-assembly/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/JavaMiner/prompt-assembly/actions/workflows/ci.yml) [![Versie](https://img.shields.io/github/v/release/JavaMiner/prompt-assembly)](../../releases) [![Licentie](https://img.shields.io/badge/license-Apache_2.0-blue)](LICENSE)
 
 [PL](README.pl.md) · [EN](README.md) · [DE](README.de.md) · [FR](README.fr.md) · [ES](README.es.md) · [NL](README.nl.md) · [IT](README.it.md)
+
+**Code Embed heet voortaan Prompt Assembly.** Heb je de plug-in via de communitycatalogus geïnstalleerd, zoek daar dan zoals gewoonlijk naar updates. De nieuwe naam verschijnt zodra je de versie met de naamswijziging installeert. De ID `code-embed` blijft behouden, samen met je instellingen en pakketmarkeringen. Kopieer bij een handmatige update de drie [releasebestanden](../../releases/latest) naar de bestaande map `.obsidian/plugins/code-embed/`.
+
+## Pakketpaden, codeblokken en benoemde argumenten
+
+Paden beginnen in de map van de notitie (./), de bovenliggende map (../) of de hoofdmap van het pakket (/). Eén backtick neemt de begrenzing mee, twee geven alleen de inhoud. De nummering begint bij 1.
+
+~~~~text
+![./Variants`]
+![../Variants``]
+![/Variants`[2]]
+![/Variants``pl]
+~~~~
+
+**Parent → Child**
+
+~~~~text
+Start.md    → ![Parent(tone=formal)]
+Parent.md   → ![/Child``pl(tone=${tone:direct})]
+Child.md
+```md pl
+${tone:direct}
+```
+→ formal
+~~~~
+
 
 ## Een fragment definiëren
 
@@ -86,7 +112,7 @@ Open het mapmenu met een rechtermuisklik of door de map ingedrukt te houden. Je 
 
 **Acties bij alle mappen tonen** — Toont ‘+ Hoofdmap’ bij ongemarkeerde mappen en ‘📝 Bewerken’ bij elke hoofdmap van een pakket.
 
-Code Embed volgt de interfacetaal van Obsidian. In de instellingen staan de geïnstalleerde versie, een link naar de Nederlandse handleiding en **Pakketmap kiezen**. Maak voor handmatige markering in de map de notitie `.code-embed-root` (bestandsnaam `.code-embed-root.md`).
+Prompt Assembly volgt de interfacetaal van Obsidian. In de instellingen staan de geïnstalleerde versie, een link naar de Nederlandse handleiding en **Pakketmap kiezen**. Maak voor handmatige markering in de map de notitie `.code-embed-root` (bestandsnaam `.code-embed-root.md`).
 
 ```text
 Prompts/
@@ -102,12 +128,12 @@ De dichtstbijzijnde markering begrenst de volledige uitwerking. Een korte naam m
 
 ## Installatie
 
-Download `main.js`, `manifest.json` en `styles.css` van de [nieuwste release](../../releases/latest) en kopieer ze naar `.obsidian/plugins/code-embed/` in je vault. Schakel daarna **Code Embed** in via Instellingen → Community-plug-ins. Dezelfde drie bestanden werken op Windows, macOS, Linux, iOS en Android; de plug-in is niet beperkt tot desktop. Kopieer de map op een telefoon via je synchronisatiedienst of de Bestanden-app.
+Download `main.js`, `manifest.json` en `styles.css` van de [nieuwste release](../../releases/latest) en kopieer ze naar `.obsidian/plugins/code-embed/` in je vault. Schakel daarna **Prompt Assembly** in via Instellingen → Community-plug-ins. Dezelfde drie bestanden werken op Windows, macOS, Linux, iOS en Android; de plug-in is niet beperkt tot desktop. Kopieer de map op een telefoon via je synchronisatiedienst of de Bestanden-app.
 
 Releasebestanden vanaf versie 0.3.5 hebben GitHub-buildattesten. Controleer ze met:
 
 ```sh
-gh attestation verify main.js -R JavaMiner/obsidian-code-embed
+gh attestation verify main.js -R JavaMiner/prompt-assembly
 ```
 
 Vanuit de broncode bouwen:
@@ -122,10 +148,10 @@ Kopieer daarna `dist/{main.js,manifest.json,styles.css}` naar dezelfde map.
 
 ## Privacy
 
-Code Embed werkt lokaal. De plug-in leest bestandspaden in de vault om pakketmarkeringen te vinden en leest notities alleen om verwijzingen uit te werken. Het schrijft alleen naar het klembord wanneer je Copy+ uitvoert en leest het nooit. Details: [PRIVACY.md](PRIVACY.md).
+Prompt Assembly werkt lokaal. De plug-in leest bestandspaden in de vault om pakketmarkeringen te vinden en leest notities alleen om verwijzingen uit te werken. Het schrijft alleen naar het klembord wanneer je Copy+ uitvoert en leest het nooit. Details: [PRIVACY.md](PRIVACY.md).
 
 Commercieel gebruik is toegestaan. Als je een aangepaste versie verspreidt, voeg dan de licentie toe, behoud de naamsvermelding van Jakub Wajda (JavaMiner) uit NOTICE voor de overgenomen code en markeer gewijzigde bestanden.
 
-> ⚠️ **Vroege ontwikkelfase.** Code Embed is nog in aanbouw en de interface kan nog veranderen. De syntaxis zou grotendeels hetzelfde moeten blijven, maar kleine aanpassingen zijn nog mogelijk. Elke wijziging van dit soort wordt duidelijk vermeld in de documentatie.
+> ⚠️ **Vroege ontwikkelfase.** Prompt Assembly is nog in aanbouw en de interface kan nog veranderen. De syntaxis zou grotendeels hetzelfde moeten blijven, maar kleine aanpassingen zijn nog mogelijk. Elke wijziging van dit soort wordt duidelijk vermeld in de documentatie.
 
 [Versies](../../releases) · [Apache 2.0](LICENSE) · Jakub Wajda · [Buy me a coffee](https://buymeacoffee.com/javaminer) · [PayPal](https://www.paypal.me/JakubWajda363) · [Wise](https://wise.com/pay/me/jakubw238) · [Revolut](https://revolut.me/jakubwt6) · [Ko-fi](https://ko-fi.com/x480447)
