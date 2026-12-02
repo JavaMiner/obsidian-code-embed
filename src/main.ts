@@ -337,7 +337,7 @@ class CodeEmbedPlugin extends Plugin {
                 ) ||
                   n.querySelector<HTMLElement>(".nav-folder-title") ||
                   (n.parentElement?.closest(".nav-folder-title") &&
-                    !n.matches(".ce-folder-action"))),
+                    !n.matches(".ce-folder-action,.ce-package-export"))),
             ),
         )
       )
@@ -360,7 +360,7 @@ class CodeEmbedPlugin extends Plugin {
   private detachDocument(doc: Document) {
     this.documents.get(doc)?.();
     this.documents.delete(doc);
-    doc.querySelectorAll(".ce-folder-action").forEach((el) => el.remove());
+    doc.querySelectorAll(".ce-folder-action,.ce-package-export").forEach((el) => el.remove());
     doc
       .querySelectorAll(".ce-package-folder, .ce-folder-with-action")
       .forEach((el) => el.classList.remove("ce-package-folder", "ce-folder-with-action"));
@@ -698,7 +698,7 @@ class CodeEmbedPlugin extends Plugin {
     this.scheduleValidate();
   }
 
-  private packageMarker(root: string) {
+  packageMarker(root: string) {
     const path = markerPath(root);
     if (
       this.hiddenRoots.has(root === "/" ? "" : root) ||
@@ -844,6 +844,7 @@ class CodeEmbedPlugin extends Plugin {
       legacyPreview.remove();
       row.querySelector(".ce-folder-action")?.remove();
     }
+    if (!marked) row.querySelector(".ce-package-export")?.remove();
     let button = row.querySelector<HTMLButtonElement>(".ce-folder-action");
     if (!showAll && !marked) {
       button?.remove();
@@ -865,6 +866,7 @@ class CodeEmbedPlugin extends Plugin {
         operation.catch((error: unknown) => new Notice(errorMessage(error)));
       });
     }
+    if (marked) this.actions.packageExportButton(row, button, folderPath);
     button.dataset.folderPath = folder.path;
     const label = marked ? t("editDescription") : t("rootSet").replace(/^\+\s*/, "");
     if (button.dataset.label !== label || button.dataset.marked !== String(marked)) {

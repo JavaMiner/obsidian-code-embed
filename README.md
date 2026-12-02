@@ -6,6 +6,19 @@
 
 **Code Embed is now Prompt Assembly.** If you installed Code Embed from Community plugins, check for updates there as usual. The new name appears when you install a release that includes the rename. The plugin keeps the ID `code-embed`, so your settings and package markers carry over. For manual updates, copy the three [release files](../../releases/latest) into your existing `.obsidian/plugins/code-embed/` folder.
 
+## Package export and structured data
+
+Choose **📦 Export** next to **📝 Edit**. ZIP keeps the package marker, original files, attachments and relative paths. My Prompt JSON writes one prompt per Markdown note with its references expanded. Both formats exclude nested packages. A broken reference stops JSON export and identifies the source note. Import the downloaded `.mp.prompt.json` file using **Import → Local file** in [My Prompt](https://greasyfork.org/en/scripts/549921-my-prompt).
+
+| Reference | Result when the port is 443 |
+| --- | --- |
+| <code>![{host/port}]</code> | JSON object `{"port":443}` |
+| <code>![{{host/port}}]</code> | Value `443` |
+| <code>![.host/port]</code> | YAML entry `port: 443` |
+| <code>![..host/port]</code> | Value `443` |
+
+Local selectors read matching JSON or YAML fences in source order. YAML also reads frontmatter first. To name a source, use <code>![Config.json{{host/port}}]</code> or <code>![Config.yaml|..host/port]</code>. A slash after the dots keeps its path meaning in <code>![../Note]</code>.
+
 ## Package paths, fenced blocks and named arguments
 
 Paths start at the current note (./), its parent folder (../), or the package root (/). One backtick includes the fences. Two return only the content. Blocks are numbered from 1.

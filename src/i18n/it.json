@@ -196,6 +196,7 @@
   "blockToolbarTopHelp": "Distanza dal bordo superiore del blocco in modifica e in lettura (0–120 px).",
   "blockContentGapHelp": "Spazio tra la barra e la prima riga di codice (0–120 px).",
   "noteToolbarTopHelp": "Spazio aggiuntivo sotto l’intestazione della nota (0–120 px).",
+  "exportPackage": "Esporta",
   "highlight": "Evidenzia",
   "highlightCounts": "Riferimenti nella nota: {imports}. Citazioni della nota o dei suoi frammenti: {exports}.",
   "usageExternal": "Definizione citata da un’altra nota del pacchetto",

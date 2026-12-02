@@ -1,3 +1,4 @@
+import { unzipSync, strFromU8 } from "fflate";
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { loadBundle, hostFixture } from "./bundle";
@@ -645,4 +646,57 @@ test("package paths, named arguments and fenced block selectors compose", async 
   assert.equal(await expand("![/variants/Child`[2]]"), "````md pl\nTone: direct\n````");
   assert.match(await expand("![./Child]"), /not found/);
   assert.match(await expand("![../../variants/Child]"), /not found/);
+});
+
+test("structured selectors distinguish members, values and parent-note paths", async () => {
+  const { plugin } = fixture({
+    "P/.code-embed-root.md": "",
+    "P/Sub/Prompt.md": '---\nhost:\n  port: 443\n---\n~~~json\n{"host":{"port":80}}\n~~~',
+    "P/Config.json": '{"host":{"port":"local"}}',
+    "P/Config.yaml": "host:\n  port: false",
+    "P/Note.md": "parent",
+  });
+  const expand = (ref: string) => plugin.expand("![" + ref + "]", "P/Sub/Prompt.md");
+  assert.deepEqual(JSON.parse(await expand("{host/port}")), { port: 80 });
+  assert.equal(await expand("{{host/port}}"), "80");
+  assert.equal(await expand(".host/port"), "port: 443");
+  assert.equal(await expand("..host/port"), "443");
+  assert.equal(await expand("../Note"), "parent");
+  assert.equal(await expand("/Config.json{{host/port}}"), "local");
+  assert.equal(await expand("/Config.yaml|..host/port"), "false");
+  assert.match(await expand("{{host/missing}}"), /Data path not found/);
+});
+
+test("export produces raw package bytes or independently expanded My Prompt entries", async () => {
+  const { plugin, files } = fixture({
+    "P/.code-embed-root.md": "package",
+    "P/Prompt.md": "port ![Config{{host/port}}]",
+    "P/Config.md": '~~~json\n{"host":{"port":8080}}\n~~~',
+    "P/Nested/.code-embed-root.md": "",
+    "P/Nested/Private.md": "private",
+  });
+  plugin.app.vault.read = async (f) => files.find((file) => file.path === f.path)!.body;
+  const bytes = (s: string) => new TextEncoder().encode(s).buffer;
+  plugin.app.vault.readBinary = async (f) => bytes(await plugin.app.vault.read(f));
+  plugin.app.vault.adapter = hostFixture({ readBinary: async () => bytes("package") });
+  ctx.Blob = Blob;
+  const json = await plugin.actions.exportPackage("P", "json");
+  const prompts = JSON.parse(await json.text()) as { title: string; text: string }[];
+  assert.deepEqual(
+    prompts.map((p) => p.title),
+    ["Config", "Prompt"],
+  );
+  assert.deepEqual(prompts[1], {
+    title: "Prompt",
+    text: "port 8080",
+    autoExecute: false,
+    usePlaceholders: false,
+  });
+  const archive = unzipSync(
+    new Uint8Array(await (await plugin.actions.exportPackage("P", "zip")).arrayBuffer()),
+  );
+  assert.deepEqual(Object.keys(archive).sort(), [".code-embed-root.md", "Config.md", "Prompt.md"]);
+  assert.equal(strFromU8(archive["Prompt.md"]), "port ![Config{{host/port}}]");
+  files.find((f) => f.basename === "Prompt")!.body = "![Missing]";
+  await assert.rejects(plugin.actions.exportPackage("P", "json"), /Prompt.md.*Missing/);
 });

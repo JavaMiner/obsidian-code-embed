@@ -1,4 +1,5 @@
 import { copyFileSync, mkdirSync, readFileSync } from "node:fs";
+import { resolve } from "node:path";
 import { buildSync } from "esbuild";
 
 const attribution = ["NOTICE", "LICENSE"].map((file) => readFileSync(file, "utf8")).join("\n");
@@ -8,6 +9,7 @@ buildSync({
   bundle: true,
   format: "cjs",
   platform: "browser",
+  nodePaths: [resolve(__dirname, "../node_modules")],
   target: "es2018",
   external: ["obsidian", "@codemirror/view", "@codemirror/state", "@codemirror/commands"],
   outfile: "dist/main.js",
