@@ -164,6 +164,8 @@
   "freezeLabel": "Fissa",
   "settingsLabel": "Impostazioni",
   "blockOpacity": "Opacità della barra del blocco inattiva (%)",
+  "copyWholeBlock": "Copia l’intero blocco",
+  "copyWholeBlockHelp": "Includi i delimitatori Markdown di apertura e chiusura quando copi un blocco.",
   "showActionLabels": "Etichette",
   "addFormat": "Aggiungi formato",
   "removeFormat": "Rimuovi",

@@ -17,6 +17,8 @@ import {
   expandNote,
   findFences,
   selectedKinds,
+  replaceFenceBody,
+  type Fence,
   type ResolveReference,
 } from "./action-markdown";
 import type { EditorView } from "@codemirror/view";
@@ -145,9 +147,16 @@ export class NoteActions {
       });
   }
 
-  async copyBlock(body: string, path: string, source?: string) {
-    const text = await expandBlock(body, this.resolver(path, source));
-    await navigator.clipboard.writeText(applyArgs(text, [], false));
+  async copyBlock(source: string, fence: Fence, path: string, noteSource?: string) {
+    const raw = source.slice(fence.bodyStart, fence.bodyEnd);
+    const ending = raw.match(/\r?\n$/)?.[0] ?? "";
+    const body = raw.slice(0, raw.length - ending.length);
+    const expanded = await expandBlock(body, this.resolver(path, noteSource));
+    const content = applyArgs(expanded, [], false);
+    const text = this.plugin.settings.copyWholeBlock
+      ? replaceFenceBody(source, fence, content + ending).replace(/\r?\n$/, "")
+      : content;
+    await navigator.clipboard.writeText(text);
   }
 
   async showBlock(target: BlockTarget, path: string) {
@@ -336,7 +345,7 @@ export class NoteActions {
     const body = source.slice(fence.bodyStart, fence.bodyEnd);
     const normalize = (value: string) => value.replace(/\r\n/g, "\n").replace(/\n$/, "");
     if (normalize(body) !== normalize(target.body)) throw new Error(t("sourceChanged"));
-    if (action === "copy") await this.copyBlock(body.replace(/\r?\n$/, ""), path, source);
+    if (action === "copy") await this.copyBlock(source, fence, path, source);
   }
 
   private async createSnapshot(sourcePath: string, text: string) {

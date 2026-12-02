@@ -164,6 +164,8 @@
   "freezeLabel": "Utrwal",
   "settingsLabel": "Ustawienia",
   "blockOpacity": "Krycie paska bloku w spoczynku (%)",
+  "copyWholeBlock": "Kopiuj cały blok",
+  "copyWholeBlockHelp": "Dołącz do zawartości bloku wiersze z otwierającym i zamykającym znacznikiem Markdown.",
   "showActionLabels": "Etykiety",
   "addFormat": "Dodaj format",
   "removeFormat": "Usuń",

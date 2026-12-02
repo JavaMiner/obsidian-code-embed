@@ -106,6 +106,25 @@ for (const path of ["dist/main.js"]) {
   }
 }
 
+test("copy-expanded respects the whole-block setting and preserves the fence header", async () => {
+  const { plugin, commands, context } = loadPlugin("dist/main.js", "en");
+  await plugin.onload();
+  let copied = "";
+  context.navigator.clipboard = {
+    writeText: (text: string) => {
+      copied = text;
+    },
+  };
+  const block = "~~~~md Named block\r\nalpha\r\n\r\n~~~~~";
+  const editor = { getValue: () => block, getCursor: () => ({}), posToOffset: () => 0 };
+  const copy = () => commands.get("copy-expanded").editorCallback(editor, {});
+  await copy();
+  assert.equal(copied, "alpha\r\n");
+  plugin.settings.copyWholeBlock = true;
+  await copy();
+  assert.equal(copied, block);
+});
+
 test("all bundled languages define the English translation keys", () => {
   const { context } = loadPlugin("dist/main.js", "en");
   const languages = vm.runInNewContext("CE_LOCALES", context);

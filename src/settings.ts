@@ -11,6 +11,7 @@ export const DEFAULTS = {
   showAllFolderActions: false,
   packageColor: "#498b78",
   showActionLabels: true,
+  copyWholeBlock: false,
   blockOpacity: 20,
   livePreview: true,
   viewTree: true,

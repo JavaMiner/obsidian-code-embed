@@ -164,6 +164,8 @@
   "freezeLabel": "Fixieren",
   "settingsLabel": "Einstellungen",
   "blockOpacity": "Deckkraft der inaktiven Blockleiste (%)",
+  "copyWholeBlock": "Gesamten Block kopieren",
+  "copyWholeBlockHelp": "Beim Kopieren die öffnende und schließende Markdown-Markierung einschließen.",
   "showActionLabels": "Beschriftungen",
   "addFormat": "Format hinzufügen",
   "removeFormat": "Entfernen",
