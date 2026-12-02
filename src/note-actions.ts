@@ -200,7 +200,6 @@ export class NoteActions {
     const root = this.plugin.packages().root(file.path);
     let button = bar.querySelector<HTMLButtonElement>(".ce-note-root");
     if (root === null) {
-      bar.querySelector(".ce-package-export")?.remove();
       button?.remove();
       return;
     }
@@ -211,7 +210,6 @@ export class NoteActions {
       bar.prepend(button);
     }
     const name = root.split("/").pop() || this.plugin.app.vault.getName();
-    this.packageExportButton(bar, button, root);
     const label = t("editDescription");
     if (button.lastElementChild?.textContent !== label) button.lastElementChild?.setText(label);
     button.title = t("editDescription") + " · " + (root || name);
@@ -221,26 +219,11 @@ export class NoteActions {
     };
   }
 
-  packageExportButton(parent: HTMLElement, edit: HTMLElement, root: string) {
-    let button = parent.querySelector<HTMLButtonElement>(".ce-package-export");
-    if (!button) {
-      button = parent.createEl("button", {
-        cls: "ce-package-export",
-        attr: { type: "button", "aria-label": t("exportPackage"), title: t("exportPackage") },
-      });
-      button.createSpan({ text: "📦", attr: { "aria-hidden": "true" } });
-      button.createSpan({ cls: "ce-action-label", text: t("exportPackage") });
-      edit.before(button);
-      button.onpointerdown = button.onmousedown = (e) => e.stopPropagation();
-    }
-    button.onclick = (e) => {
-      e.stopPropagation();
-      e.preventDefault();
-      const name = root.split("/").pop() || this.plugin.app.vault.getName();
-      new PackageExportModal(this.plugin.app, name, (format) =>
-        this.exportPackage(root, format),
-      ).open();
-    };
+  showPackageExport(root: string, format: "zip" | "json") {
+    const name = root.split("/").pop() || this.plugin.app.vault.getName();
+    new PackageExportModal(this.plugin.app, name, format, () =>
+      this.exportPackage(root, format),
+    ).open();
   }
 
   async exportPackage(root: string, format: "zip" | "json") {

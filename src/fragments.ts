@@ -123,7 +123,11 @@ export function argumentSuffix(ref: string, parsed: ReturnType<typeof parseRef>)
 export function formatEmbed(ref: string) {
   const p = parseRef(ref);
   const source = p.name === "." ? "" : p.name;
-  const prefix = /^\d+-/.test(p.range) ? ":" : source && p.range.startsWith(".") ? "|" : "";
+  const prefix = /^\d+-/.test(p.range)
+    ? ":"
+    : source && !/\.ya?ml$/.test(source) && p.range.startsWith(".")
+      ? "|"
+      : "";
   return "![" + source + prefix + p.range + argumentSuffix(ref, p) + "]";
 }
 

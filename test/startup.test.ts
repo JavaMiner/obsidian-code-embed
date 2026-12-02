@@ -231,7 +231,7 @@ test("an explorer row left over from an upgrade opens Edit with a single click",
     opened = path;
   };
   plugin.decorateFolder(row, folder);
-  assert.deepEqual([...buttons.keys()], [".ce-folder-action", ".ce-package-export"]);
+  assert.deepEqual([...buttons.keys()], [".ce-folder-action"]);
   assert.equal(buttons.get(".ce-folder-action")?.dataset.label, "Edytuj");
   handlers.get("click")!(new Event("click"));
   assert.equal(opened, folder.path);
@@ -264,7 +264,6 @@ test("marked folders stay visible across note switches and only unmarked actions
       querySelector: (selector = ".ce-folder-action") =>
         selector === ".ce-folder-action" ? button : undefined,
       createEl(_tag: string, options: { cls: string }) {
-        if (options.cls === "ce-package-export") return folderButton();
         assert.equal(options.cls, "ce-folder-action");
         button = folderButton();
         button.remove = () => {
@@ -448,7 +447,11 @@ test("single-folder context menus support both explorer events and add one worki
   assert.ok(description.includes("pakietu `![<<sys:package>>]`"));
   const markedMenu = { ...menu };
   events.get("file-menu")(markedMenu, folder);
-  assert.equal(titles[1], "Usuń oznaczenie korzenia Prompt Assembly");
+  assert.deepEqual(titles.slice(1), [
+    "Eksportuj do ZIP",
+    "Eksportuj do My Prompt",
+    "Usuń oznaczenie korzenia Prompt Assembly",
+  ]);
   await markedMenu.click();
   assert.equal(paths.has("Prompts/.code-embed-root.md"), false);
 });

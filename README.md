@@ -8,7 +8,7 @@
 
 ## Package export and structured data
 
-Choose **📦 Export** next to **📝 Edit**. ZIP keeps the package marker, original files, attachments and relative paths. My Prompt JSON writes one prompt per Markdown note with its references expanded. Both formats exclude nested packages. A broken reference stops JSON export and identifies the source note. Import the downloaded `.mp.prompt.json` file using **Import → Local file** in [My Prompt](https://greasyfork.org/en/scripts/549921-my-prompt).
+Starting with **0.6.0**, right-click the package root folder (long-press on mobile). Choose **Export as ZIP** or **Export to My Prompt**, then select the filename to save it. ZIP keeps the package marker, original files, attachments and relative paths. My Prompt JSON writes one prompt per Markdown note with its references expanded. Both formats exclude nested packages. A broken reference stops JSON export and identifies the source note. Import the downloaded `.mp.prompt.json` file using **Import → Local file** in [My Prompt](https://greasyfork.org/en/scripts/549921-my-prompt).
 
 | Reference | Result when the port is 443 |
 | --- | --- |
@@ -17,7 +17,40 @@ Choose **📦 Export** next to **📝 Edit**. ZIP keeps the package marker, orig
 | <code>![.host/port]</code> | YAML entry `port: 443` |
 | <code>![..host/port]</code> | Value `443` |
 
-Local selectors read matching JSON or YAML fences in source order. YAML also reads frontmatter first. To name a source, use <code>![Config.json{{host/port}}]</code> or <code>![Config.yaml|..host/port]</code>. A slash after the dots keeps its path meaning in <code>![../Note]</code>.
+Local selectors read matching JSON or YAML fences in source order. YAML also reads frontmatter first. To name a source, use <code>![Config.json{{host/port}}]</code> or <code>![Config.yaml..host/port]</code>. A slash after the dots keeps its path meaning in <code>![../Note]</code>.
+
+### Combining references
+
+Each reference selects a source and one kind of fragment. Use the current note, another note by name, or a package path. Doubling a delimiter selects the content alone.
+
+| Fragment | Whole fragment | Content or value |
+| --- | --- | --- |
+| Block named `pl` | <code>![Variants`pl]</code> | <code>![Variants``pl]</code> |
+| XML tag | <code>![Description&lt;tone&gt;]</code> | <code>![Description&lt;&lt;tone&gt;&gt;]</code> |
+| JSON field | <code>![Config.json{host/port}]</code> | <code>![Config.json{{host/port}}]</code> |
+| Markdown section | <code>![Report#Summary]</code> | <code>![Report##Summary]</code> |
+| YAML field | <code>![Config.yaml.host/port]</code> | <code>![Config.yaml..host/port]</code> |
+
+A line range has one form, such as <code>![Report:3-8]</code>. Inside a data selector, a slash descends one level. A leading slash in a filename starts at the package root: <code>![/Data/Config.yaml..host/port]</code>.
+
+**Try it in two notes.** Create `Data.md` in the package folder and paste the following from the first line.
+
+~~~~markdown
+---
+host:
+  port: 443
+---
+
+```json
+{"host": {"port": 8080}}
+```
+
+## Ports
+YAML = ![..host/port]
+JSON = ![{{host/port}}]
+~~~~
+
+In another note enter <code>![Data##Ports]</code> and choose **Copy**. Pasting produces two lines: `YAML = 443` and `JSON = 8080`. The plugin selects the section, then expands references in its content relative to `Data.md`. Tags and blocks can nest references in the same way. Appending a second selector, as in <code>![Data##Ports{{host/port}}]</code>, does not create a pipeline.
 
 ## Package paths, fenced blocks and named arguments
 
