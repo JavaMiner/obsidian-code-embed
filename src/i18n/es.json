@@ -198,6 +198,7 @@
   "noteToolbarTopHelp": "Espacio adicional bajo la cabecera de la nota (0–120 px).",
   "exportZip": "Exportar como ZIP",
   "exportMyPrompt": "Exportar a My Prompt",
+  "exportProlly": "Exportar a Prolly",
   "highlight": "Resaltar",
   "highlightCounts": "Referencias en la nota: {imports}. Citas de la nota o sus fragmentos: {exports}.",
   "usageExternal": "Definición citada por otra nota del paquete",

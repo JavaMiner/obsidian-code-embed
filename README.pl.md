@@ -10,6 +10,8 @@
 
 Od wersji **0.6.0** kliknij prawym przyciskiem folder oznaczony jako korzeń pakietu (na telefonie przytrzymaj folder). Wybierz **Eksportuj do ZIP** albo **Eksportuj do My Prompt**, a następnie kliknij nazwę pliku, aby go zapisać. ZIP zachowuje znacznik pakietu, oryginalne pliki, załączniki i ścieżki względne. JSON My Prompt zapisuje każdą notatkę Markdown jako osobny prompt z rozwiniętymi odnośnikami. Oba formaty pomijają pakiety zagnieżdżone. Zerwany odnośnik przerywa eksport JSON i wskazuje notatkę. Plik `.mp.prompt.json` wczytasz przez **Import → Local file** w [My Prompt](https://greasyfork.org/en/scripts/549921-my-prompt).
 
+W menu korzenia wybierz **Eksportuj do Prolly**. Pobierz plik `.prolly.json` i w Prolly wybierz **Sync & backup → Backup → Import…**. W **Library** notatka `Prompts/Persona.md` trafi do folderu **Prompts**, a `Prompts/Praca/Persona.md` do **Prompts › Praca**. Prolly obsługuje dwa poziomy folderów. Dalsza część ścieżki zostaje w tytule. Kolejny import z tego samego skarbca i ścieżki aktualizuje poprzedni eksport Prolly. Wpisy zaimportowane wcześniej z JSON-a My Prompt mają osobne identyfikatory.
+
 | Odnośnik | Wynik dla portu 443 |
 | --- | --- |
 | <code>![{host/port}]</code> | Obiekt JSON `{"port":443}` |

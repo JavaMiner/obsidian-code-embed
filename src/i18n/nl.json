@@ -198,6 +198,7 @@
   "noteToolbarTopHelp": "Extra ruimte onder de kop van de notitie (0–120 px).",
   "exportZip": "Exporteren als ZIP",
   "exportMyPrompt": "Exporteren naar My Prompt",
+  "exportProlly": "Exporteren naar Prolly",
   "highlight": "Markeren",
   "highlightCounts": "Verwijzingen in deze notitie: {imports}. Citaten uit deze notitie: {exports}.",
   "usageExternal": "Definitie aangehaald in een andere pakketnotitie",

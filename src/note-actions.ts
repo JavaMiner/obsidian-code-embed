@@ -23,7 +23,13 @@ import type { EditorView } from "@codemirror/view";
 import { UsageDisplay } from "./usage-display";
 import { snapshotName } from "./snapshot-name";
 import { applyArgs } from "./fragments";
-import { PackageExportModal, packageArchive, promptJson } from "./package-export";
+import {
+  PackageExportModal,
+  packageArchive,
+  promptJson,
+  prollyJson,
+  type ExportFormat,
+} from "./package-export";
 import { relativeTo } from "./package-index";
 import { t } from "./locale";
 
@@ -219,14 +225,14 @@ export class NoteActions {
     };
   }
 
-  showPackageExport(root: string, format: "zip" | "json") {
+  showPackageExport(root: string, format: ExportFormat) {
     const name = root.split("/").pop() || this.plugin.app.vault.getName();
     new PackageExportModal(this.plugin.app, name, format, () =>
       this.exportPackage(root, format),
     ).open();
   }
 
-  async exportPackage(root: string, format: "zip" | "json") {
+  async exportPackage(root: string, format: ExportFormat) {
     const { vault } = this.plugin.app;
     const index = this.plugin.packages();
     if (!index.roots.has(root)) throw new Error(t("outsidePackage"));
@@ -252,7 +258,9 @@ export class NoteActions {
         throw new Error(file.path + " — " + String(error));
       }
     }
-    return new Blob([promptJson(prompts)], { type: "application/json" });
+    const json =
+      format === "prolly" ? await prollyJson(prompts, vault.getName(), root) : promptJson(prompts);
+    return new Blob([json], { type: "application/json" });
   }
 
   async run(view: MarkdownView, action: Action) {
