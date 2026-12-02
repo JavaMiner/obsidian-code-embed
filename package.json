@@ -1,6 +1,6 @@
 {
   "name": "prompt-assembly",
-  "version": "0.6.0",
+  "version": "0.7.0",
   "private": true,
   "scripts": {
     "build": "npm run typecheck && tsx scripts/build.ts",

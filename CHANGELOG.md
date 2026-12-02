@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.7.0
+
+- Export expanded prompts into Prolly Library folders from the package root context menu.
+
 ## 0.6.0
 
 - Export a package as a source ZIP or expanded My Prompt JSON from its root folder's context menu.

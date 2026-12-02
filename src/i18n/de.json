@@ -198,6 +198,7 @@
   "noteToolbarTopHelp": "Zusätzlicher Abstand unter dem Notizkopf (0–120 px).",
   "exportZip": "Als ZIP exportieren",
   "exportMyPrompt": "Für My Prompt exportieren",
+  "exportProlly": "Für Prolly exportieren",
   "highlight": "Markieren",
   "highlightCounts": "Verweise in dieser Notiz: {imports}. Zitate dieser Notiz oder ihrer Teile: {exports}.",
   "usageExternal": "In einer anderen Paketnotiz zitierte Definition",

@@ -1,3 +1,4 @@
+import { exportFormats } from "./package-export";
 import { fragmentOffsets } from "./block-usage";
 import {
   Plugin,
@@ -768,10 +769,10 @@ class CodeEmbedPlugin extends Plugin {
       populatedMenus.add(menu);
       if (this.isPackageFolder(folder)) {
         const root = folder.path === "/" ? "" : folder.path;
-        for (const format of ["zip", "json"] as const) {
+        for (const format of ["zip", "json", "prolly"] as const) {
           menu.addItem((item) =>
             item
-              .setTitle(t(format === "zip" ? "exportZip" : "exportMyPrompt"))
+              .setTitle(t(exportFormats[format].label))
               .setIcon(format === "zip" ? "archive" : "file-json")
               .onClick(() => this.actions.showPackageExport(root, format)),
           );

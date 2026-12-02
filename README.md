@@ -10,6 +10,8 @@
 
 Starting with **0.6.0**, right-click the package root folder (long-press on mobile). Choose **Export as ZIP** or **Export to My Prompt**, then select the filename to save it. ZIP keeps the package marker, original files, attachments and relative paths. My Prompt JSON writes one prompt per Markdown note with its references expanded. Both formats exclude nested packages. A broken reference stops JSON export and identifies the source note. Import the downloaded `.mp.prompt.json` file using **Import → Local file** in [My Prompt](https://greasyfork.org/en/scripts/549921-my-prompt).
 
+Choose **Export to Prolly** from the package root menu. Download the `.prolly.json` file and open **Sync & backup → Backup → Import…** in Prolly. In **Library**, `Prompts/Persona.md` appears under **Prompts** and `Prompts/Work/Persona.md` under **Prompts › Work**. Prolly supports two folder levels, so deeper paths remain in prompt titles. Reimporting from the same vault and path updates the previous Prolly export. Earlier My Prompt imports have separate IDs.
+
 | Reference | Result when the port is 443 |
 | --- | --- |
 | <code>![{host/port}]</code> | JSON object `{"port":443}` |

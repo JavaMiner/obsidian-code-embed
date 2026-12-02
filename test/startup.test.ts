@@ -450,6 +450,7 @@ test("single-folder context menus support both explorer events and add one worki
   assert.deepEqual(titles.slice(1), [
     "Eksportuj do ZIP",
     "Eksportuj do My Prompt",
+    "Eksportuj do Prolly",
     "Usuń oznaczenie korzenia Prompt Assembly",
   ]);
   await markedMenu.click();

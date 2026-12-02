@@ -198,6 +198,7 @@
   "noteToolbarTopHelp": "Espace supplémentaire sous l’en-tête de la note (0–120 px).",
   "exportZip": "Exporter en ZIP",
   "exportMyPrompt": "Exporter vers My Prompt",
+  "exportProlly": "Exporter vers Prolly",
   "highlight": "Surligner",
   "highlightCounts": "Références dans la note : {imports}. Citations de la note ou de ses fragments : {exports}.",
   "usageExternal": "Définition citée par une autre note du paquet",

@@ -702,3 +702,36 @@ test("export produces raw package bytes or independently expanded My Prompt entr
   files.find((f) => f.basename === "Prompt")!.body = "![Missing]";
   await assert.rejects(plugin.actions.exportPackage("P", "json"), /Prompt.md.*Missing/);
 });
+
+test("Prolly Library groups expanded prompts and preserves identity across exports", async () => {
+  const { plugin } = fixture({
+    "P/.code-embed-root.md": "",
+    "P/Shared.md": "shared",
+    "P/Tasks/Deep/Reply.md": "![Shared]",
+    "P/Nested/.code-embed-root.md": "",
+    "P/Nested/Private.md": "private",
+  });
+  Object.assign(ctx, { Blob, TextEncoder, crypto: globalThis.crypto });
+  plugin.app.vault.getName = () => "Test vault";
+  plugin.app.vault.read = (f) => plugin.app.vault.cachedRead(f);
+  const load = async () =>
+    JSON.parse(await (await plugin.actions.exportPackage("P", "prolly")).text()) as {
+      format: string;
+      prompts: { id: string; folder: string; title: string; text: string }[];
+    };
+  const data = await load();
+  assert.equal(data.format, "prolly");
+  assert.deepEqual(
+    data.prompts.map((p) => [p.folder, p.title, p.text]),
+    [
+      ["P", "Shared", "shared"],
+      ["P/Tasks", "Deep/Reply", "shared"],
+    ],
+  );
+  assert.match(data.prompts[0].id, /^[A-Za-z0-9_-]{1,40}$/);
+  assert.notEqual(data.prompts[0].id, data.prompts[1].id);
+  assert.deepEqual(
+    (await load()).prompts.map((p) => p.id),
+    data.prompts.map((p) => p.id),
+  );
+});
