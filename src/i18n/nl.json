@@ -164,6 +164,8 @@
   "freezeLabel": "Vastleggen",
   "settingsLabel": "Instellingen",
   "blockOpacity": "Dekking van de inactieve blokwerkbalk (%)",
+  "copyWholeBlock": "Het hele blok kopiëren",
+  "copyWholeBlockHelp": "Neem bij het kopiëren de Markdown-markeringen aan het begin en einde van het blok mee.",
   "showActionLabels": "Labels",
   "addFormat": "Formaat toevoegen",
   "removeFormat": "Verwijderen",

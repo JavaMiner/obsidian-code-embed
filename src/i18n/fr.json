@@ -164,6 +164,8 @@
   "freezeLabel": "Figer",
   "settingsLabel": "Réglages",
   "blockOpacity": "Opacité de la barre du bloc au repos (%)",
+  "copyWholeBlock": "Copier le bloc entier",
+  "copyWholeBlockHelp": "Inclure les délimiteurs Markdown de début et de fin lors de la copie du bloc.",
   "showActionLabels": "Libellés",
   "addFormat": "Ajouter un format",
   "removeFormat": "Supprimer",

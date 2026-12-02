@@ -164,6 +164,8 @@
   "freezeLabel": "Freeze",
   "settingsLabel": "Settings",
   "blockOpacity": "Idle block toolbar opacity (%)",
+  "copyWholeBlock": "Copy the whole block",
+  "copyWholeBlockHelp": "Include the opening and closing Markdown fences when copying a block.",
   "showActionLabels": "Labels",
   "addFormat": "Add format",
   "removeFormat": "Remove",

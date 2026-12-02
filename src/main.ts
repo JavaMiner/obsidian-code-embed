@@ -219,8 +219,7 @@ class CodeEmbedPlugin extends Plugin {
           new Notice(t("notInBlock"));
           return;
         }
-        const body = source.slice(fence.bodyStart, fence.bodyEnd).replace(/\r?\n$/, "");
-        await this.actions.copyBlock(body, view.file?.path ?? "", source);
+        await this.actions.copyBlock(source, fence, view.file?.path ?? "", source);
         new Notice(t("blockCopied"));
       },
     });
@@ -1994,7 +1993,25 @@ class CodeEmbedPlugin extends Plugin {
         const bar = actionBar(pre, "ce-bar", async (action) => {
           if (action === "actionSettings") return this.openActionSettings(kind);
           if (action === "view") return togglePreview();
-          if (action === "copy") return this.actions.copyBlock(raw.replace(/\r?\n$/, ""), path);
+          if (action === "copy") {
+            const section = ctx.getSectionInfo?.(pre);
+            if (section) {
+              const lines = section.text.split("\n");
+              const source =
+                lines.length > section.lineEnd
+                  ? lines.slice(section.lineStart, section.lineEnd + 1).join("\n")
+                  : section.text;
+              const fence = findFences(source).find(
+                (candidate) =>
+                  blockKind(candidate.language) === kind &&
+                  source.slice(candidate.bodyStart, candidate.bodyEnd).replace(/\r\n/g, "\n") ===
+                    raw.replace(/\r\n/g, "\n"),
+              );
+              if (fence) return this.actions.copyBlock(source, fence, path);
+            }
+            const source = this.codeFence(raw, lang);
+            return this.actions.copyBlock(source, findFences(source)[0], path);
+          }
         });
         pre.prepend(bar);
       }

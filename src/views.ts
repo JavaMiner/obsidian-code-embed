@@ -100,6 +100,13 @@ export class CodeEmbedSettings extends PluginSettingTab {
     };
   }
 
+  private blockActionControls(): SettingsRow[] {
+    return [
+      this.toggle("showActionLabels", t("showActionLabels"), ""),
+      this.toggle("copyWholeBlock", t("copyWholeBlock"), t("copyWholeBlockHelp")),
+    ];
+  }
+
   private blockOpacity() {
     return this.slider("blockOpacity", t("blockOpacity"), "", 0, 100, 1);
   }
@@ -225,7 +232,7 @@ export class CodeEmbedSettings extends PluginSettingTab {
             }),
         );
       }
-      const controls = [this.toggle("showActionLabels", t("showActionLabels"), "")];
+      const controls = this.blockActionControls();
       if (!kind) controls.push(this.templateRow());
       if (kind === "xml") controls.push(this.toggle("xmlPlain", t("xmlPlain"), t("xmlPlainHelp")));
       if (kind === "ce")
@@ -314,7 +321,7 @@ export class CodeEmbedSettings extends PluginSettingTab {
       {
         type: "group",
         heading: t("blockKinds"),
-        items: [this.toggle("showActionLabels", t("showActionLabels"), ""), ...this.blockKinds()],
+        items: [...this.blockActionControls(), ...this.blockKinds()],
       },
       { type: "group", heading: t("noteActions"), items: [this.templateRow()] },
       {
