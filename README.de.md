@@ -6,6 +6,42 @@
 
 **Code Embed heißt jetzt Prompt Assembly.** Bei einer Installation über die Community-Erweiterungen kannst du dort wie gewohnt nach Updates suchen. Der neue Name erscheint mit dem Update, das die Umbenennung enthält. Die ID `code-embed`, deine Einstellungen und Paketmarkierungen bleiben erhalten. Kopiere bei manuellen Updates die drei [Release-Dateien](../../releases/latest) in den vorhandenen Ordner `.obsidian/plugins/code-embed/`.
 
+## Dein erster Prompt
+
+Speichere in einem Paket eine Anweisung wie „Fasse dich kurz“ in `Ton.md`. Schreibe <code>![Ton]</code> in einen Markdown-Block einer zweiten Notiz und klicke auf **Kopieren**. Beim Einfügen erscheint die Anweisung. Unter ⚙️ schließt **Gesamten Block kopieren** die Markdown-Markierungen ein. Standardmäßig wird der Inhalt kopiert.
+
+### Ein Feld aus einem benannten Block lesen
+
+Speichere diesen Block in `Config.md`.
+
+```yaml api
+host:
+  port: 443
+```
+
+| Langform | Kurzform | Ergebnis |
+| --- | --- | --- |
+| <code>![Config`api&#124;.host/port]</code> | <code>![Config`api.host/port]</code> | `port: 443` |
+| <code>![Config`api&#124;..host/port]</code> | <code>![Config`api..host/port]</code> | `443` |
+
+Ein vorhandener Blockname hat Vorrang vor der Kurzform mit Punkt. Der senkrechte Strich trennt Blockname und Feld eindeutig. In derselben Notiz kannst du `Config` weglassen.
+
+### Ein Paket wiederherstellen oder übertragen
+
+Wähle im Menü des Zielordners **Paket importieren…**. ZIP stellt Quellen, Anhänge und Beschreibung wieder her. JSON aus My Prompt oder Prolly erzeugt Notizen aus dem Prompt-Text. Beim Export aufgelöste Verweise bleiben Text. Der Import erstellt einen eigenen Ordner, etwa `Prompts (2)` bei gleichem Namen.
+
+Öffne zum Exportieren das Menü des Paketstammordners. ZIP speichert eine bearbeitbare Kopie. My Prompt und Prolly speichern die aufgelösten Prompts.
+
+### Ein Fragment auswählen
+
+| Fragment | Mit Bezeichnung | Nur Inhalt |
+| --- | --- | --- |
+| Benannter Block | <code>![Config`api]</code> | <code>![Config``api]</code> |
+| Abschnitt | <code>![Report#Summary]</code> | <code>![Report##Summary]</code> |
+| XML-Tag | <code>![Style&lt;tone&gt;]</code> | <code>![Style&lt;&lt;tone&gt;&gt;]</code> |
+| Objektfeld | <code>![Config.json{host/port}]</code> | <code>![Config.json{{host/port}}]</code> |
+| YAML-Feld | <code>![Config.yaml.host/port]</code> | <code>![Config.yaml..host/port]</code> |
+
 ## Paketpfade, Codeblöcke und benannte Argumente
 
 Pfade beginnen beim Ordner der aktuellen Notiz (./), beim übergeordneten Ordner (../) oder an der Paketwurzel (/). Ein Backtick schließt die Begrenzungen ein, zwei liefern nur den Inhalt. Die Zählung beginnt bei 1.
@@ -102,13 +138,13 @@ Antworte auf Deutsch. Ton: sachlich.
 
 Oben in der Notiz erstellt und öffnet 🔒 eine neue Notiz im selben Ordner. Sie enthält aufgelöste Verweise im Text und in allen Codeblöcken. Eigenschaften und Original bleiben erhalten.
 
-Unter ⚙️ kannst du Formate entfernen oder am Listenende hinzufügen. Die Blockleiste hat standardmäßig 20 % Deckkraft. Über ⚙️ lässt sie sich anpassen. Beim Überfahren des Blocks wird sie vollständig sichtbar. 📝 Bearbeiten öffnet die Paketbeschreibung in einem Editor-Tab. Die Beschriftung lässt sich ebenfalls ausblenden. Bisherige Marker mit Unterstrich werden weiterhin erkannt.
+Unter ⚙️ kannst du Formate entfernen oder am Listenende hinzufügen. Die Blockleiste hat standardmäßig 20 % Deckkraft. Über ⚙️ lässt sie sich anpassen. Beim Überfahren des Blocks wird sie vollständig sichtbar. 🗂️ Paket öffnet die Paketbeschreibung in einem Editor-Tab. Die Beschriftung lässt sich ebenfalls ausblenden. Bisherige Marker mit Unterstrich werden weiterhin erkannt.
 
 ⚙️ → `[name].perm.[date].v[version].md` → `test.perm.20261206.v1.md` Bisherige Marker mit Unterstrich werden weiterhin erkannt.
 
 ## Suche auf ein Paket begrenzen
 
-Öffne das Ordnermenü per Rechtsklick oder langem Drücken oder wähle einen Ordner über die Befehlspalette. Bestätige beim Entfernen den Pfad der Markierung. Jeder markierte Ordner zeigt seine Farbe und **📝 Bearbeiten**. Aktiviere **Aktionen bei allen Ordnern anzeigen**, um bei unmarkierten Ordnern auch **+ Wurzel** anzuzeigen. Die Option ist standardmäßig deaktiviert.
+Öffne das Ordnermenü per Rechtsklick oder langem Drücken oder wähle einen Ordner über die Befehlspalette. Bestätige beim Entfernen den Pfad der Markierung. Jeder markierte Ordner zeigt seine Farbe und **🗂️ Paket**. Aktiviere **Aktionen bei allen Ordnern anzeigen**, um bei unmarkierten Ordnern auch **+ Wurzel** anzuzeigen. Die Option ist standardmäßig deaktiviert.
 
 Prompt Assembly verwendet die Oberflächensprache von Obsidian. Die Einstellungen zeigen die installierte Version, einen Link zur deutschen Anleitung und **Paketordner auswählen**. Lege zum manuellen Markieren im Ordner eine Notiz namens `.code-embed-root` an (Dateiname `.code-embed-root.md`).
 

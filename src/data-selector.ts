@@ -24,10 +24,37 @@ export function dataSelector(ref: string) {
     };
 }
 
+export function selectedData(source: string, range: string) {
+  if (range.startsWith("`")) return selectBlockData(source, range);
+  if (dataSelector(range)) return selectData(source, range);
+}
+
+function selectBlockData(source: string, range: string) {
+  if (!range.includes(".") || range.startsWith("``")) return;
+  const selector = range.slice(1);
+  const fences = findFences(source);
+  const explicit = selector.indexOf("|.");
+  if (explicit < 0 && fences.some((fence) => fence.name === selector)) return;
+  const fence =
+    explicit >= 0
+      ? fences.find((candidate) => candidate.name === selector.slice(0, explicit))
+      : fences
+          .filter((candidate) => candidate.name && selector.startsWith(candidate.name + "."))
+          .sort((a, b) => b.name.length - a.name.length)[0];
+  if (!fence) return;
+  const field = selector.slice(fence.name.length + Number(explicit >= 0));
+  const spec = dataSelector(field);
+  if (!spec || spec.name || spec.format !== "yaml") return;
+  if (!["yaml", "yml"].includes(fence.language)) throw new Error("Expected YAML: " + fence.name);
+  return selectRegion(
+    [{ offset: fence.bodyStart, text: source.slice(fence.bodyStart, fence.bodyEnd) }],
+    spec,
+  );
+}
+
 export function selectData(source: string, range: string) {
   const spec = dataSelector(range);
   if (!spec) throw new Error("Invalid data selector: " + range);
-  const keys = spec.path.split("/").map((key) => key.replace(/~1/g, "/").replace(/~0/g, "~"));
   const regions = findFences(source)
     .filter((f) => f.language === spec.format || (spec.format === "yaml" && f.language === "yml"))
     .map((f) => ({ offset: f.bodyStart, text: source.slice(f.bodyStart, f.bodyEnd) }));
@@ -40,6 +67,14 @@ export function selectData(source: string, range: string) {
     });
   }
   if (!regions.length) regions.push({ offset: 0, text: source });
+  return selectRegion(regions, spec);
+}
+
+function selectRegion(
+  regions: { offset: number; text: string }[],
+  spec: NonNullable<ReturnType<typeof dataSelector>>,
+) {
+  const keys = spec.path.split("/").map((key) => key.replace(/~1/g, "/").replace(/~0/g, "~"));
   for (const region of regions) {
     if (spec.format === "json") JSON.parse(region.text);
     const doc = parseDocument(region.text);

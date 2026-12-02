@@ -1,4 +1,4 @@
-import { dataSelector, selectData } from "./data-selector";
+import { selectedData } from "./data-selector";
 import { noteReferences } from "./action-markdown";
 import { parseRef, fragmentLines, tagOffsets } from "./fragments";
 import { systemKey } from "./system-variables";
@@ -19,8 +19,9 @@ export interface UsageBlock {
   scope: UsageScope;
 }
 export function fragmentOffsets(text: string, selector: string) {
-  if (dataSelector(selector)) {
-    const { from, to } = selectData(text, selector);
+  const data = selectedData(text, selector);
+  if (data) {
+    const { from, to } = data;
     return { from, to };
   }
   const tag = /^<<?([\w:.-]+)>>?$/.exec(selector);

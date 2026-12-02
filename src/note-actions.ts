@@ -220,14 +220,14 @@ export class NoteActions {
     }
     if (!button) {
       button = bar.createEl("button", { cls: "ce-note-root", attr: { type: "button" } });
-      button.createSpan({ text: "📝", attr: { "aria-hidden": "true" } });
+      button.createSpan({ text: "🗂️", attr: { "aria-hidden": "true" } });
       button.createSpan({ cls: "ce-action-label" });
       bar.prepend(button);
     }
     const name = root.split("/").pop() || this.plugin.app.vault.getName();
-    const label = t("editDescription");
+    const label = t("packageLabel");
     if (button.lastElementChild?.textContent !== label) button.lastElementChild?.setText(label);
-    button.title = t("editDescription") + " · " + (root || name);
+    button.title = t("packageLabel") + " · " + (root || name);
     button.setAttribute("aria-label", button.title);
     button.onclick = () => {
       this.plugin.editMarker(root).catch((error: unknown) => new Notice(String(error)));

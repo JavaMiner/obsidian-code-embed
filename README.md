@@ -6,6 +6,32 @@
 
 **Code Embed is now Prompt Assembly.** If you installed Code Embed from Community plugins, check for updates there as usual. The new name appears when you install a release that includes the rename. The plugin keeps the ID `code-embed`, so your settings and package markers carry over. For manual updates, copy the three [release files](../../releases/latest) into your existing `.obsidian/plugins/code-embed/` folder.
 
+## Your first prompt
+
+In a package, save one instruction such as “Write concisely” in `Ton.md`. In a Markdown block in another note, type <code>![Ton]</code> and choose **Copy**. Paste to see your instruction. Enable **Copy the whole block** in ⚙️ to include the Markdown fences. The default copies the content.
+
+### Read one field from a named block
+
+Save this block in `Config.md`.
+
+```yaml api
+host:
+  port: 443
+```
+
+| Full form | Short form | Result |
+| --- | --- | --- |
+| <code>![Config`api&#124;.host/port]</code> | <code>![Config`api.host/port]</code> | `port: 443` |
+| <code>![Config`api&#124;..host/port]</code> | <code>![Config`api..host/port]</code> | `443` |
+
+An exact block name takes precedence over the dotted shorthand. Use the vertical bar to separate the block name from the field explicitly. In the same note you can omit `Config`.
+
+### Restore or transfer a package
+
+Choose **Import package…** from the destination folder’s menu. ZIP restores sources, attachments and the description. My Prompt and Prolly JSON create notes from the prompt text. References expanded during export stay expanded. Import creates a separate folder, such as `Prompts (2)` if the name is taken.
+
+To export, open the package root folder’s menu. Choose ZIP for an editable copy, or My Prompt / Prolly for expanded prompts.
+
 ## Package export and structured data
 
 Starting with **0.6.0**, right-click the package root folder (long-press on mobile). Choose **Export as ZIP** or **Export to My Prompt**, then select the filename to save it. ZIP keeps the package marker, original files, attachments and relative paths. My Prompt JSON writes one prompt per Markdown note with its references expanded. Both formats exclude nested packages. A broken reference stops JSON export and identifies the source note. Import the downloaded `.mp.prompt.json` file using **Import → Local file** in [My Prompt](https://greasyfork.org/en/scripts/549921-my-prompt).
@@ -23,7 +49,7 @@ Local selectors read matching JSON or YAML fences in source order. YAML also rea
 
 ### Combining references
 
-Each reference selects a source and one kind of fragment. Use the current note, another note by name, or a package path. Doubling a delimiter selects the content alone.
+A reference selects its source first. A named YAML block can narrow a field lookup to that block. Use the current note, another note by name, or a package path. Doubling a delimiter selects the content alone.
 
 | Fragment | Whole fragment | Content or value |
 | --- | --- | --- |
@@ -150,13 +176,13 @@ Reply in English. Tone: direct.
 
 At the top of a note, 🔒 creates and opens a sibling note with references expanded in prose and all fenced blocks. Properties and escaped examples are preserved. The original stays editable.
 
-Use ⚙️ to remove a format or add one at the bottom of the list. The block toolbar is 20% opaque at rest. Adjust it with ⚙️. Hovering over the block shows it at full opacity. 📝 Edit opens the package description in an editor tab. The Labels setting also controls the Edit button. Existing underscore-prefixed markers are still recognized.
+Use ⚙️ to remove a format or add one at the bottom of the list. The block toolbar is 20% opaque at rest. Adjust it with ⚙️. Hovering over the block shows it at full opacity. 🗂️ Package opens the package description in an editor tab. The Labels setting also controls the Package button. Existing underscore-prefixed markers are still recognized.
 
 ⚙️ → `[name].perm.[date].v[version].md` → `test.perm.20261206.v1.md` Existing underscore-prefixed markers are still recognized.
 
 ## Limit lookup to a package
 
-Open the folder context menu with a right-click or long press, or choose a folder from the command palette. Confirm the marker path when removing a root. A marked folder always shows its color and **📝 Edit**. Enable **Show actions on all folders** to show **+ Root** on unmarked folders as well. The setting is off by default.
+Open the folder context menu with a right-click or long press, or choose a folder from the command palette. Confirm the marker path when removing a root. A marked folder always shows its color and **🗂️ Package**. Enable **Show actions on all folders** to show **+ Root** on unmarked folders as well. The setting is off by default.
 
 Prompt Assembly uses the Obsidian interface language. Its settings show the installed version, a link to the English guide, and **Choose package folder**. To mark a folder manually, create a note named `.code-embed-root` inside it (filename `.code-embed-root.md`).
 

@@ -12,7 +12,7 @@ Otwórz kopię tej notatki w Obsidianie z włączonym Prompt Assembly. Przełąc
 | [[#BA-06]] | Kliknij 🔒 u góry notatki | Otworzy się nowa kopia z datą i numerem wersji. Oryginał zachowa odwołania. |
 | [[#BA-07]] | Kliknij ⚙️ przy bloku XML | Otworzą się ustawienia XML. |
 | [[#BA-08]] | Wpisz selektor tagu między apostrofami i między znakami kodu śródliniowego. | W obu miejscach pojawi się tekst „Gotowe”. |
-| [[#BA-09]] | W pakiecie otwórz 📝 Edytuj i wyświetl podgląd nowego opisu. | W nagłówku i w bloku pojawi się nazwa folderu pakietu. |
+| [[#BA-09]] | W pakiecie otwórz 🗂️ Pakiet i wyświetl podgląd nowego opisu. | W nagłówku i w bloku pojawi się nazwa folderu pakietu. |
 | [[#BA-10]] | W długiej notatce z połączonym podglądem przewiń blisko końca i wpisz odnośnik oraz tag. | Kursor i widoczny fragment pozostaną przy wpisywanym tekście po zapisie. |
 
 ## BA-01

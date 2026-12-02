@@ -6,6 +6,42 @@
 
 **Code Embed pasa a llamarse Prompt Assembly.** Si lo instalaste desde el catálogo de complementos de la comunidad, busca las actualizaciones allí como siempre. El nuevo nombre aparecerá al instalar la versión que incluya el cambio. Se conserva el identificador `code-embed`, junto con tus ajustes y los marcadores de paquete. Para actualizar manualmente, copia los tres [archivos de la versión](../../releases/latest) en la carpeta existente `.obsidian/plugins/code-embed/`.
 
+## Tu primer prompt
+
+En un paquete, guarda una instrucción como «Escribe con brevedad» en `Ton.md`. En un bloque Markdown de otra nota escribe <code>![Ton]</code> y pulsa **Copiar**. Al pegar aparecerá la instrucción. En ⚙️, **Copiar el bloque completo** incluye los delimitadores Markdown. Por defecto se copia el contenido.
+
+### Leer un campo de un bloque con nombre
+
+Guarda este bloque en `Config.md`.
+
+```yaml api
+host:
+  port: 443
+```
+
+| Forma completa | Forma corta | Resultado |
+| --- | --- | --- |
+| <code>![Config`api&#124;.host/port]</code> | <code>![Config`api.host/port]</code> | `port: 443` |
+| <code>![Config`api&#124;..host/port]</code> | <code>![Config`api..host/port]</code> | `443` |
+
+Un nombre de bloque exacto tiene prioridad sobre la forma corta con punto. La barra vertical separa el nombre del bloque y el campo. En la misma nota puedes omitir `Config`.
+
+### Restaurar o transferir un paquete
+
+En el menú de la carpeta de destino, elige **Importar paquete…**. ZIP restaura los archivos originales, los adjuntos y la descripción. Los JSON de My Prompt y Prolly crean notas con el texto de los prompts. Las referencias expandidas al exportar quedan como texto. La importación crea otra carpeta, por ejemplo `Prompts (2)` si el nombre ya existe.
+
+Para exportar, abre el menú de la carpeta raíz del paquete. ZIP guarda una copia editable. My Prompt y Prolly guardan los prompts expandidos.
+
+### Elegir un fragmento
+
+| Fragmento | Con su etiqueta | Solo contenido |
+| --- | --- | --- |
+| Bloque con nombre | <code>![Config`api]</code> | <code>![Config``api]</code> |
+| Sección | <code>![Report#Summary]</code> | <code>![Report##Summary]</code> |
+| Etiqueta XML | <code>![Style&lt;tone&gt;]</code> | <code>![Style&lt;&lt;tone&gt;&gt;]</code> |
+| Campo de objeto | <code>![Config.json{host/port}]</code> | <code>![Config.json{{host/port}}]</code> |
+| Campo YAML | <code>![Config.yaml.host/port]</code> | <code>![Config.yaml..host/port]</code> |
+
 ## Rutas de paquete, bloques y argumentos con nombre
 
 Las rutas parten de la carpeta de la nota (./), de la carpeta superior (../) o de la raíz del paquete (/). Un acento grave incluye los delimitadores y dos devuelven solo el contenido. La numeración empieza en 1.
@@ -102,15 +138,15 @@ Responde en español. Tono: directo.
 
 En la parte superior de la nota, 🔒 crea y abre una copia en la misma carpeta, con las referencias expandidas en el texto y en todos los bloques. Conserva las propiedades y la nota original.
 
-En ⚙️ puedes eliminar formatos o añadirlos al final de la lista. La barra del bloque tiene una opacidad del 20 % en reposo, ajustable en ⚙️. Al pasar el puntero por el bloque se vuelve opaca. 📝 Editar abre la descripción del paquete en una pestaña del editor. Su etiqueta también se puede ocultar. Los marcadores anteriores con guion bajo siguen funcionando.
+En ⚙️ puedes eliminar formatos o añadirlos al final de la lista. La barra del bloque tiene una opacidad del 20 % en reposo, ajustable en ⚙️. Al pasar el puntero por el bloque se vuelve opaca. 🗂️ Paquete abre la descripción del paquete en una pestaña del editor. Su etiqueta también se puede ocultar. Los marcadores anteriores con guion bajo siguen funcionando.
 
 ⚙️ → `[name].perm.[date].v[version].md` → `test.perm.20261206.v1.md` Los marcadores anteriores con guion bajo siguen funcionando.
 
 ## Limitar la búsqueda a un paquete
 
-Abre el menú de la carpeta con un clic derecho o una pulsación larga, o elige una carpeta en la paleta de comandos. Confirma la ruta del marcador al quitarlo. Cada carpeta marcada muestra su color y **📝 Editar**. La opción, desactivada por defecto, muestra **+ Raíz** en las demás carpetas.
+Abre el menú de la carpeta con un clic derecho o una pulsación larga, o elige una carpeta en la paleta de comandos. Confirma la ruta del marcador al quitarlo. Cada carpeta marcada muestra su color y **🗂️ Paquete**. La opción, desactivada por defecto, muestra **+ Raíz** en las demás carpetas.
 
-**Mostrar acciones en todas las carpetas** — Muestra «+ Raíz» en las carpetas sin marcador y «📝 Editar» en todas las raíces de paquete.
+**Mostrar acciones en todas las carpetas** — Muestra «+ Raíz» en las carpetas sin marcador y «🗂️ Paquete» en todas las raíces de paquete.
 
 Prompt Assembly utiliza el idioma de la interfaz de Obsidian. Sus ajustes muestran la versión instalada, un enlace a la guía en español y **Elegir carpeta del paquete**. Para marcar una carpeta manualmente, crea dentro una nota `.code-embed-root` (archivo `.code-embed-root.md`).
 
