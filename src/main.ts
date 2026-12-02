@@ -337,7 +337,7 @@ class CodeEmbedPlugin extends Plugin {
                 ) ||
                   n.querySelector<HTMLElement>(".nav-folder-title") ||
                   (n.parentElement?.closest(".nav-folder-title") &&
-                    !n.matches(".ce-folder-action,.ce-package-export"))),
+                    !n.matches(".ce-folder-action"))),
             ),
         )
       )
@@ -360,7 +360,7 @@ class CodeEmbedPlugin extends Plugin {
   private detachDocument(doc: Document) {
     this.documents.get(doc)?.();
     this.documents.delete(doc);
-    doc.querySelectorAll(".ce-folder-action,.ce-package-export").forEach((el) => el.remove());
+    doc.querySelectorAll(".ce-folder-action").forEach((el) => el.remove());
     doc
       .querySelectorAll(".ce-package-folder, .ce-folder-with-action")
       .forEach((el) => el.classList.remove("ce-package-folder", "ce-folder-with-action"));
@@ -727,13 +727,17 @@ class CodeEmbedPlugin extends Plugin {
     else workspace.setActiveLeaf(leaf, { focus: true });
   }
 
-  folderActionLabel(folder: TFolder) {
+  private isPackageFolder(folder: TFolder) {
     const path = this.packageMarker(folder.path);
     const marker = this.app.vault.getAbstractFileByPath(path);
-    return this.hiddenRoots.has(folder.path === "/" ? "" : folder.path) ||
-      (marker && !isVaultFolder(marker))
-      ? t("unmarkFolder")
-      : t("markFolder");
+    return (
+      this.hiddenRoots.has(folder.path === "/" ? "" : folder.path) ||
+      Boolean(marker && !isVaultFolder(marker))
+    );
+  }
+
+  folderActionLabel(folder: TFolder) {
+    return this.isPackageFolder(folder) ? t("unmarkFolder") : t("markFolder");
   }
 
   async choosePackageFolder() {
@@ -762,6 +766,17 @@ class CodeEmbedPlugin extends Plugin {
     const addFolderAction = (menu: Menu, folder: TAbstractFile) => {
       if (!isVaultFolder(folder) || populatedMenus.has(menu)) return;
       populatedMenus.add(menu);
+      if (this.isPackageFolder(folder)) {
+        const root = folder.path === "/" ? "" : folder.path;
+        for (const format of ["zip", "json"] as const) {
+          menu.addItem((item) =>
+            item
+              .setTitle(t(format === "zip" ? "exportZip" : "exportMyPrompt"))
+              .setIcon(format === "zip" ? "archive" : "file-json")
+              .onClick(() => this.actions.showPackageExport(root, format)),
+          );
+        }
+      }
       menu.addItem((item) =>
         item
           .setTitle(this.folderActionLabel(folder))
@@ -844,7 +859,6 @@ class CodeEmbedPlugin extends Plugin {
       legacyPreview.remove();
       row.querySelector(".ce-folder-action")?.remove();
     }
-    if (!marked) row.querySelector(".ce-package-export")?.remove();
     let button = row.querySelector<HTMLButtonElement>(".ce-folder-action");
     if (!showAll && !marked) {
       button?.remove();
@@ -866,7 +880,6 @@ class CodeEmbedPlugin extends Plugin {
         operation.catch((error: unknown) => new Notice(errorMessage(error)));
       });
     }
-    if (marked) this.actions.packageExportButton(row, button, folderPath);
     button.dataset.folderPath = folder.path;
     const label = marked ? t("editDescription") : t("rootSet").replace(/^\+\s*/, "");
     if (button.dataset.label !== label || button.dataset.marked !== String(marked)) {

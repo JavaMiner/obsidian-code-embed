@@ -11,14 +11,16 @@ export function dataSelector(ref: string) {
       inner: json[2].length === 2,
       path: json[3],
     };
-  const yaml = /^(?:([^|]+)\|)?(\.{1,2})([^./#:<>`|()][^{}|#:<>`()]*)$/.exec(ref);
+  const yaml = /^(?:(.+?\.ya?ml)(?=\.)|([^|]+)\|)?(\.{1,2})([^./#:<>`|()][^{}|#:<>`()]*)$/.exec(
+    ref,
+  );
   if (yaml)
     return {
-      name: yaml[1] ?? "",
-      range: yaml[2] + yaml[3],
+      name: yaml[1] ?? yaml[2] ?? "",
+      range: yaml[3] + yaml[4],
       format: "yaml",
-      inner: yaml[2].length === 2,
-      path: yaml[3],
+      inner: yaml[3].length === 2,
+      path: yaml[4],
     };
 }
 

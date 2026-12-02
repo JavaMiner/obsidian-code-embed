@@ -21,44 +21,35 @@ export class PackageExportModal extends Modal {
   constructor(
     app: App,
     private readonly name: string,
-    private readonly build: (format: "zip" | "json") => Promise<Blob>,
+    private readonly format: "zip" | "json",
+    private readonly build: () => Promise<Blob>,
   ) {
     super(app);
   }
   onOpen() {
-    this.titleEl.setText(t("exportPackage") + " · " + this.name);
-    const choices = this.contentEl.createDiv();
-    for (const format of ["zip", "json"] as const) {
-      const button = choices.createEl("button", {
-        text: format === "zip" ? "ZIP" : "My Prompt JSON",
+    this.titleEl.setText(
+      t(this.format === "zip" ? "exportZip" : "exportMyPrompt") + " · " + this.name,
+    );
+    void this.build()
+      .then((blob) => {
+        if (!this.contentEl.isConnected) return;
+        const filename = this.name + (this.format === "zip" ? ".zip" : ".mp.prompt.json");
+        this.url = URL.createObjectURL(blob);
+        const link = this.contentEl.createEl("a", { text: filename, href: this.url });
+        link.download = filename;
+        const files = [new File([blob], filename, { type: blob.type })];
+        if (navigator.canShare?.({ files })) {
+          link.onclick = (event) => {
+            event.preventDefault();
+            void navigator.share({ files }).catch((error: unknown) => new Notice(String(error)));
+          };
+        }
+        link.focus();
+      })
+      .catch((error: unknown) => {
+        this.close();
+        new Notice(String(error));
       });
-      button.onclick = () => {
-        choices.querySelectorAll("button").forEach((b) => (b.disabled = true));
-        void this.build(format)
-          .then((blob) => {
-            if (!this.contentEl.isConnected) return;
-            const filename = this.name + (format === "zip" ? ".zip" : ".mp.prompt.json");
-            this.url = URL.createObjectURL(blob);
-            const link = this.contentEl.createEl("a", { text: filename, href: this.url });
-            link.download = filename;
-            const files = [new File([blob], filename, { type: blob.type })];
-            if (navigator.canShare?.({ files })) {
-              link.onclick = (event) => {
-                event.preventDefault();
-                void navigator
-                  .share({ files })
-                  .catch((error: unknown) => new Notice(String(error)));
-              };
-            }
-            choices.remove();
-            link.focus();
-          })
-          .catch((error: unknown) => {
-            choices.querySelectorAll("button").forEach((b) => (b.disabled = false));
-            new Notice(String(error));
-          });
-      };
-    }
   }
   onClose() {
     if (this.url) URL.revokeObjectURL(this.url);

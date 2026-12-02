@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.6.0
+
+- Export a package as a source ZIP or expanded My Prompt JSON from its root folder's context menu.
+- Embed JSON and YAML fields from package files, fenced blocks, or YAML frontmatter. Both selectors support key/value entries and value-only imports.
+
 ## 0.5.0
 
 - Code Embed is now Prompt Assembly. Existing installations keep the plugin ID `code-embed` and their settings.

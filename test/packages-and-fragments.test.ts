@@ -664,6 +664,8 @@ test("structured selectors distinguish members, values and parent-note paths", a
   assert.equal(await expand("../Note"), "parent");
   assert.equal(await expand("/Config.json{{host/port}}"), "local");
   assert.equal(await expand("/Config.yaml|..host/port"), "false");
+  assert.equal(await expand("/Config.yaml..host/port"), "false");
+  assert.equal(await expand("/Config.yaml.host/port"), "port: false");
   assert.match(await expand("{{host/missing}}"), /Data path not found/);
 });
 

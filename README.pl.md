@@ -8,7 +8,7 @@
 
 ## Eksport pakietu i dane strukturalne
 
-Wybierz **📦 Eksport** obok **📝 Edytuj**. ZIP zachowuje znacznik pakietu, oryginalne pliki, załączniki i ścieżki względne. JSON My Prompt zapisuje każdą notatkę Markdown jako osobny prompt z rozwiniętymi odnośnikami. Oba formaty pomijają pakiety zagnieżdżone. Zerwany odnośnik przerywa eksport JSON i wskazuje notatkę. Plik `.mp.prompt.json` wczytasz przez **Import → Local file** w [My Prompt](https://greasyfork.org/en/scripts/549921-my-prompt).
+Od wersji **0.6.0** kliknij prawym przyciskiem folder oznaczony jako korzeń pakietu (na telefonie przytrzymaj folder). Wybierz **Eksportuj do ZIP** albo **Eksportuj do My Prompt**, a następnie kliknij nazwę pliku, aby go zapisać. ZIP zachowuje znacznik pakietu, oryginalne pliki, załączniki i ścieżki względne. JSON My Prompt zapisuje każdą notatkę Markdown jako osobny prompt z rozwiniętymi odnośnikami. Oba formaty pomijają pakiety zagnieżdżone. Zerwany odnośnik przerywa eksport JSON i wskazuje notatkę. Plik `.mp.prompt.json` wczytasz przez **Import → Local file** w [My Prompt](https://greasyfork.org/en/scripts/549921-my-prompt).
 
 | Odnośnik | Wynik dla portu 443 |
 | --- | --- |
@@ -17,7 +17,40 @@ Wybierz **📦 Eksport** obok **📝 Edytuj**. ZIP zachowuje znacznik pakietu, o
 | <code>![.host/port]</code> | Wpis YAML `port: 443` |
 | <code>![..host/port]</code> | Wartość `443` |
 
-W bieżącej notatce selektor przeszukuje bloki JSON albo YAML w kolejności wystąpienia. Dla YAML zaczyna od właściwości notatki. Inne źródło podasz jako <code>![Config.json{{host/port}}]</code> lub <code>![Config.yaml|..host/port]</code>. Ukośnik po dwóch kropkach nadal oznacza folder nadrzędny, np. <code>![../Note]</code>.
+W bieżącej notatce selektor przeszukuje bloki JSON albo YAML w kolejności wystąpienia. Dla YAML zaczyna od właściwości notatki. Inne źródło podasz jako <code>![Config.json{{host/port}}]</code> lub <code>![Config.yaml..host/port]</code>. Ukośnik po dwóch kropkach nadal oznacza folder nadrzędny, np. <code>![../Note]</code>.
+
+### Jak łączyć odwołania
+
+Każde odwołanie wybiera jedno źródło i jeden rodzaj fragmentu. Źródłem może być bieżąca notatka, nazwa innej notatki albo ścieżka w pakiecie. Podwojenie znacznika wybiera samą treść.
+
+| Fragment | Całość | Sama treść lub wartość |
+| --- | --- | --- |
+| Blok nazwany `pl` | <code>![Warianty`pl]</code> | <code>![Warianty``pl]</code> |
+| Tag XML | <code>![Opis&lt;ton&gt;]</code> | <code>![Opis&lt;&lt;ton&gt;&gt;]</code> |
+| Pole JSON | <code>![Config.json{host/port}]</code> | <code>![Config.json{{host/port}}]</code> |
+| Sekcja Markdown | <code>![Raport#Wnioski]</code> | <code>![Raport##Wnioski]</code> |
+| Pole YAML | <code>![Config.yaml.host/port]</code> | <code>![Config.yaml..host/port]</code> |
+
+Zakres linii ma jeden wariant, np. <code>![Raport:3-8]</code>. W selektorze danych ukośnik schodzi do kolejnego pola. Przed nazwą pliku ukośnik oznacza korzeń pakietu, więc <code>![/Dane/Config.yaml..host/port]</code> pobiera wartość z konkretnego pliku.
+
+**Próba w dwóch notatkach.** W folderze pakietu utwórz plik `Dane.md` i wklej poniższą treść od pierwszej linii.
+
+~~~~markdown
+---
+host:
+  port: 443
+---
+
+```json
+{"host": {"port": 8080}}
+```
+
+## Ports
+YAML = ![..host/port]
+JSON = ![{{host/port}}]
+~~~~
+
+W drugiej notatce wpisz <code>![Dane##Ports]</code> i kliknij **Kopiuj**. Wklejony wynik zawiera dwie linie: `YAML = 443` i `JSON = 8080`. Najpierw wtyczka wybiera sekcję, potem rozwija odwołania zapisane w jej treści względem `Dane.md`. Tak samo mogą zagnieżdżać się tagi i bloki. Dopisanie drugiego selektora do pierwszego, np. <code>![Dane##Ports{{host/port}}]</code>, nie tworzy takiego łańcucha.
 
 ## Ścieżki pakietu, bloki i argumenty nazwane
 
