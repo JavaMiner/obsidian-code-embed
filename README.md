@@ -1,9 +1,6 @@
 # Prompt Assembly · Development version guide · Plugin for Obsidian
 
-[![CI](https://github.com/JavaMiner/prompt-assembly/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/JavaMiner/prompt-assembly/actions/workflows/ci.yml) 
-[![Release](https://img.shields.io/github/v/release/JavaMiner/prompt-assembly)](../../releases) 
-[![License](https://img.shields.io/badge/license-Apache_2.0-blue)](LICENSE)
-[![Obsidian 1.5+](https://img.shields.io/badge/Obsidian-1.5%2B-7C3AED)](https://obsidian.md)
+[![CI](https://github.com/JavaMiner/prompt-assembly/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/JavaMiner/prompt-assembly/actions/workflows/ci.yml) [![Release](https://img.shields.io/github/v/release/JavaMiner/prompt-assembly)](../../releases) [![License](https://img.shields.io/badge/license-Apache_2.0-blue)](LICENSE) [![Obsidian 1.5+](https://img.shields.io/badge/Obsidian-1.5%2B-7C3AED)](https://obsidian.md)
 
 
 [PL](README.pl.md) · [EN](README.md) · [DE](README.de.md) · [FR](README.fr.md) · [ES](README.es.md) · [NL](README.nl.md) · [IT](README.it.md)
