@@ -653,6 +653,7 @@ test("structured selectors distinguish members, values and parent-note paths", a
     "P/.code-embed-root.md": "",
     "P/Sub/Prompt.md": '---\nhost:\n  port: 443\n---\n~~~json\n{"host":{"port":80}}\n~~~',
     "P/Config.json": '{"host":{"port":"local"}}',
+    "P/Settings.md": "---\nhost:\n  port: 443\n---\n",
     "P/Config.yaml": "host:\n  port: false",
     "P/Note.md": "parent",
   });
@@ -665,6 +666,10 @@ test("structured selectors distinguish members, values and parent-note paths", a
   assert.equal(await expand("/Config.json{{host/port}}"), "local");
   assert.equal(await expand("/Config.yaml|..host/port"), "false");
   assert.equal(await expand("/Config.yaml..host/port"), "false");
+  assert.equal(await expand("/Config.yaml:.host/port"), "port: false");
+  assert.equal(await expand("Settings.md:.host/port"), "port: 443");
+  assert.equal(await expand("Settings.md:..host/port"), "443");
+  assert.equal(await expand("Settings.md|.host/port"), "port: 443");
   assert.equal(await expand("/Config.yaml.host/port"), "port: false");
   assert.match(await expand("{{host/missing}}"), /Data path not found/);
 });

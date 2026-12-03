@@ -134,6 +134,19 @@ Type either form beneath the blocks. The optional prefix `.:` means the current 
 
 For a port nested under `host`, use `.host/port`. The selector `.port` looks for a top-level key.
 
+### Note properties
+
+At the top of `Config.md`, enter:
+
+~~~markdown
+---
+host:
+  port: 443
+---
+~~~
+
+In another note, `![Config.md:.host/port]` returns `port: 443`. The colon separates the note name from the YAML selector. A vertical bar also works: `![Config.md|.host/port]`. Two dots in `![Config.md:..host/port]` select just the value `443`.
+
 ## Limit lookup to a package
 
 Open the folder context menu with a right-click or long press, or choose a folder from the command palette. Confirm the marker path when removing a root. A marked folder always shows its color and **🗂️ Package**. Enable **Show actions on all folders** to show **+ Root** on unmarked folders as well. The setting is off by default.
@@ -171,7 +184,7 @@ Choose **Export to Prolly** from the package root menu. Download the `.prolly.js
 | <code>![.host/port]</code> | YAML entry `port: 443` |
 | <code>![..host/port]</code> | Value `443` |
 
-Local selectors read matching JSON or YAML fences in source order. YAML also reads frontmatter first. To name a source, use <code>![Config.json{{host/port}}]</code> or <code>![Config.yaml..host/port]</code>. A slash after the dots keeps its path meaning in <code>![../Note]</code>.
+Local selectors read matching JSON or YAML fences in source order. YAML also reads frontmatter first. To name a source, use <code>![Config.md{{host/port}}]</code> or <code>![Config.md:..host/port]</code>. A slash after the dots keeps its path meaning in <code>![../Note]</code>.
 
 ### Combining references
 
@@ -181,11 +194,11 @@ A reference selects its source first. A named YAML block can narrow a field look
 | --- | --- | --- |
 | Block named `pl` | <code>![Variants`pl]</code> | <code>![Variants``pl]</code> |
 | XML tag | <code>![Description&lt;tone&gt;]</code> | <code>![Description&lt;&lt;tone&gt;&gt;]</code> |
-| JSON field | <code>![Config.json{host/port}]</code> | <code>![Config.json{{host/port}}]</code> |
+| JSON field | <code>![Config.md{host/port}]</code> | <code>![Config.md{{host/port}}]</code> |
 | Markdown section | <code>![Report#Summary]</code> | <code>![Report##Summary]</code> |
-| YAML field | <code>![Config.yaml.host/port]</code> | <code>![Config.yaml..host/port]</code> |
+| YAML field | <code>![Config.md:.host/port]</code> | <code>![Config.md:..host/port]</code> |
 
-A line range has one form, such as <code>![Report:3-8]</code>. Inside a data selector, a slash descends one level. A leading slash in a filename starts at the package root: <code>![/Data/Config.yaml..host/port]</code>.
+A line range has one form, such as <code>![Report:3-8]</code>. Inside a data selector, a slash descends one level. A leading slash in a filename starts at the package root: <code>![/Data/Config.md:..host/port]</code>.
 
 **Try it in two notes.** Create `Data.md` in the package folder and paste the following from the first line.
 

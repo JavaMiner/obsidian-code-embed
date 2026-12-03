@@ -134,6 +134,19 @@ Escribe cualquiera de las dos formas debajo de los bloques. El prefijo opcional 
 
 Para un puerto dentro de `host`, usa `.host/port`. El selector `.port` busca una clave de primer nivel.
 
+### Propiedades de la nota
+
+Al principio de `Config.md`, escribe:
+
+~~~markdown
+---
+host:
+  port: 443
+---
+~~~
+
+En otra nota, `![Config.md:.host/port]` devuelve `port: 443`. Los dos puntos separan el nombre de la nota del selector YAML. También puedes usar la barra vertical: `![Config.md|.host/port]`. Los dos puntos consecutivos de `![Config.md:..host/port]` seleccionan solo el valor `443`.
+
 ### Elegir un fragmento
 
 | Fragmento | Con su etiqueta | Solo contenido |
@@ -141,8 +154,8 @@ Para un puerto dentro de `host`, usa `.host/port`. El selector `.port` busca una
 | Bloque con nombre | <code>![Config`api]</code> | <code>![Config``api]</code> |
 | Sección | <code>![Report#Summary]</code> | <code>![Report##Summary]</code> |
 | Etiqueta XML | <code>![Style&lt;tone&gt;]</code> | <code>![Style&lt;&lt;tone&gt;&gt;]</code> |
-| Campo de objeto | <code>![Config.json{host/port}]</code> | <code>![Config.json{{host/port}}]</code> |
-| Campo YAML | <code>![Config.yaml.host/port]</code> | <code>![Config.yaml..host/port]</code> |
+| Campo de objeto | <code>![Config.md{host/port}]</code> | <code>![Config.md{{host/port}}]</code> |
+| Campo YAML | <code>![Config.md:.host/port]</code> | <code>![Config.md:..host/port]</code> |
 
 ## Limitar la búsqueda a un paquete
 
