@@ -8,13 +8,13 @@
 
 Salva un’istruzione in una nota e riutilizza la nota intera o un frammento in altri prompt. Quando copi il prompt viene inserito il testo richiamato.
 
-- `![Modelli]` — Nota intera
-- `![Modelli:3-8]` · `![:3-8]` — Righe, estremi inclusi
-- `![Modelli#Stile]` — Sezione con intestazione
-- `![Modelli##Stile]` — Contenuto della sezione
-- `![Modelli##Capitolo#Stile]` — Contenuto della sottosezione
-- `![Modelli<stile>]` — Elemento con entrambi i tag
-- `![Modelli<<stile>>]` — Contenuto dell’elemento
+- `![Nota.md]` — Nota intera
+- `![Nota.md:3-8]` · `![:3-8]` — Righe, estremi inclusi
+- `![Nota.md#Stile]` — Sezione `Stile` con il titolo
+- `![Nota.md##Stile]` — Contenuto della sezione `Stile` senza il titolo
+- `![Nota.md##Capitolo#Stile]` — Contenuto della sottosezione `Stile` in `Capitolo`
+- `![Nota.md<stile>]` — Elemento `<stile>` con i tag XML `<stile>` ed `</stile>`
+- `![Nota.md<<stile>>]` — Contenuto tra `<stile>` ed `</stile>`
 - `![#Stile]` · `![##Stile]` — Sezione locale
 - `![<stile>]` · `![<<stile>>]` — Tag locale
 

@@ -8,13 +8,13 @@
 
 W jednej notatce zapisz instrukcję, a w innych odwołuj się do niej w całości lub wybieraj potrzebny fragment. Przy kopiowaniu promptu wtyczka wstawia treść wskazanego źródła.
 
-- `![Szablony]` — Cała notatka
-- `![Szablony:3-8]` · `![:3-8]` — Linie włącznie
-- `![Szablony#Styl]` — Sekcja z nagłówkiem
-- `![Szablony##Styl]` — Treść sekcji
-- `![Szablony##Rozdział#Styl]` — Treść podsekcji
-- `![Szablony<styl>]` — Zewnętrzny tag z treścią
-- `![Szablony<<styl>>]` — Wnętrze tagu
+- `![Notatka.md]` — Cała notatka
+- `![Notatka.md:3-8]` · `![:3-8]` — Linie włącznie
+- `![Notatka.md#Styl]` — Sekcja `Styl` z nagłówkiem
+- `![Notatka.md##Styl]` — Treść sekcji `Styl` bez nagłówka
+- `![Notatka.md##Rozdział#Styl]` — Treść podsekcji `Styl` w sekcji `Rozdział`
+- `![Notatka.md<styl>]` — Element `<styl>` wraz ze znacznikami XML `<styl>` i `</styl>`
+- `![Notatka.md<<styl>>]` — Treść między `<styl>` a `</styl>`
 - `![#Styl]` · `![##Styl]` — Sekcja lokalna
 - `![<styl>]` · `![<<styl>>]` — Tag lokalny
 

@@ -8,13 +8,13 @@
 
 Keep an instruction in one note and reuse the whole note or a selected fragment in other prompts. Copying a prompt inserts the referenced text.
 
-- `![Templates]` — Whole note
-- `![Templates:3-8]` · `![:3-8]` — Lines, including both endpoints
-- `![Templates#Style]` — Section with heading
-- `![Templates##Style]` — Section body
-- `![Templates##Chapter#Style]` — Subsection body
-- `![Templates<style>]` — Element including its tags
-- `![Templates<<style>>]` — Element content
+- `![Note.md]` — Whole note
+- `![Note.md:3-8]` · `![:3-8]` — Lines, including both endpoints
+- `![Note.md#Style]` — Section `Style` including its heading
+- `![Note.md##Style]` — Body of section `Style` without its heading
+- `![Note.md##Chapter#Style]` — Body of subsection `Style` under `Chapter`
+- `![Note.md<style>]` — Element `<style>` including the XML tags `<style>` and `</style>`
+- `![Note.md<<style>>]` — Content between `<style>` and `</style>`
 - `![#Style]` · `![##Style]` — Local section
 - `![<style>]` · `![<<style>>]` — Local tag
 

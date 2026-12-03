@@ -8,13 +8,13 @@
 
 Guarda una instrucción en una nota y reutiliza la nota completa o un fragmento en otros prompts. Al copiar el prompt se inserta el texto al que haces referencia.
 
-- `![Plantillas]` — Nota completa
-- `![Plantillas:3-8]` · `![:3-8]` — Líneas, extremos incluidos
-- `![Plantillas#Estilo]` — Sección con encabezado
-- `![Plantillas##Estilo]` — Contenido de la sección
-- `![Plantillas##Capitulo#Estilo]` — Contenido de la subsección
-- `![Plantillas<estilo>]` — Elemento con sus etiquetas
-- `![Plantillas<<estilo>>]` — Contenido del elemento
+- `![Nota.md]` — Nota completa
+- `![Nota.md:3-8]` · `![:3-8]` — Líneas, extremos incluidos
+- `![Nota.md#Estilo]` — Sección `Estilo` con su encabezado
+- `![Nota.md##Estilo]` — Contenido de la sección `Estilo` sin el encabezado
+- `![Nota.md##Capitulo#Estilo]` — Contenido de la subsección `Estilo` dentro de `Capitulo`
+- `![Nota.md<estilo>]` — Elemento `<estilo>` con las etiquetas XML `<estilo>` y `</estilo>`
+- `![Nota.md<<estilo>>]` — Contenido entre `<estilo>` y `</estilo>`
 - `![#Estilo]` · `![##Estilo]` — Sección local
 - `![<estilo>]` · `![<<estilo>>]` — Etiqueta local
 

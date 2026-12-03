@@ -8,13 +8,13 @@
 
 Speichere eine Anweisung in einer Notiz und verwende die ganze Notiz oder einen Ausschnitt in anderen Prompts. Beim Kopieren wird der referenzierte Text eingefügt.
 
-- `![Vorlagen]` — Ganze Notiz
-- `![Vorlagen:3-8]` · `![:3-8]` — Zeilen einschließlich beider Grenzen
-- `![Vorlagen#Stil]` — Abschnitt mit Überschrift
-- `![Vorlagen##Stil]` — Abschnittsinhalt
-- `![Vorlagen##Kapitel#Stil]` — Inhalt des Unterabschnitts
-- `![Vorlagen<stil>]` — Element mit seinen Tags
-- `![Vorlagen<<stil>>]` — Inhalt des Elements
+- `![Notiz.md]` — Ganze Notiz
+- `![Notiz.md:3-8]` · `![:3-8]` — Zeilen einschließlich beider Grenzen
+- `![Notiz.md#Stil]` — Abschnitt `Stil` mit Überschrift
+- `![Notiz.md##Stil]` — Inhalt des Abschnitts `Stil` ohne Überschrift
+- `![Notiz.md##Kapitel#Stil]` — Inhalt des Unterabschnitts `Stil` in `Kapitel`
+- `![Notiz.md<stil>]` — Element `<stil>` einschließlich der XML-Tags `<stil>` und `</stil>`
+- `![Notiz.md<<stil>>]` — Inhalt zwischen `<stil>` und `</stil>`
 - `![#Stil]` · `![##Stil]` — Lokaler Abschnitt
 - `![<stil>]` · `![<<stil>>]` — Lokales Tag
 

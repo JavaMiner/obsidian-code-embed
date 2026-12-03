@@ -8,13 +8,13 @@
 
 Enregistrez une consigne dans une note et réutilisez la note entière ou un passage dans d’autres prompts. La copie du prompt insère le texte référencé.
 
-- `![Modèles]` — Note entière
-- `![Modèles:3-8]` · `![:3-8]` — Lignes, bornes incluses
-- `![Modèles#Style]` — Section avec son titre
-- `![Modèles##Style]` — Contenu de la section
-- `![Modèles##Chapitre#Style]` — Contenu de la sous-section
-- `![Modèles<style>]` — Élément avec ses balises
-- `![Modèles<<style>>]` — Contenu de l’élément
+- `![Note.md]` — Note entière
+- `![Note.md:3-8]` · `![:3-8]` — Lignes, bornes incluses
+- `![Note.md#Style]` — Section `Style` avec son titre
+- `![Note.md##Style]` — Contenu de la section `Style` sans son titre
+- `![Note.md##Chapitre#Style]` — Contenu de la sous-section `Style` dans `Chapitre`
+- `![Note.md<style>]` — Élément `<style>` avec les balises XML `<style>` et `</style>`
+- `![Note.md<<style>>]` — Contenu entre `<style>` et `</style>`
 - `![#Style]` · `![##Style]` — Section locale
 - `![<style>]` · `![<<style>>]` — Balise locale
 

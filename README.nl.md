@@ -8,13 +8,13 @@
 
 Bewaar een instructie in één notitie en gebruik de hele notitie of een fragment in andere prompts. Bij het kopiëren wordt de tekst uit de bron ingevoegd.
 
-- `![Sjablonen]` — Hele notitie
-- `![Sjablonen:3-8]` · `![:3-8]` — Regels inclusief beide grenzen
-- `![Sjablonen#Stijl]` — Sectie met kop
-- `![Sjablonen##Stijl]` — Inhoud van de sectie
-- `![Sjablonen##Hoofdstuk#Stijl]` — Inhoud van de subsectie
-- `![Sjablonen<stijl>]` — Element met beide tags
-- `![Sjablonen<<stijl>>]` — Inhoud van het element
+- `![Notitie.md]` — Hele notitie
+- `![Notitie.md:3-8]` · `![:3-8]` — Regels inclusief beide grenzen
+- `![Notitie.md#Stijl]` — Sectie `Stijl` met kop
+- `![Notitie.md##Stijl]` — Inhoud van sectie `Stijl` zonder kop
+- `![Notitie.md##Hoofdstuk#Stijl]` — Inhoud van subsectie `Stijl` onder `Hoofdstuk`
+- `![Notitie.md<stijl>]` — Element `<stijl>` inclusief de XML-tags `<stijl>` en `</stijl>`
+- `![Notitie.md<<stijl>>]` — Inhoud tussen `<stijl>` en `</stijl>`
 - `![#Stijl]` · `![##Stijl]` — Lokale sectie
 - `![<stijl>]` · `![<<stijl>>]` — Lokale tag
 
