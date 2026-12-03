@@ -19,9 +19,10 @@ function referencePattern() {
     /[^[\]:#<\r\n]*(?:[#<][^[\]\r\n]+|:\d+-(?:-\d+|\d*))|[^[\]:#<\r\n]+(?::[#<][^[\]\r\n]+)?/;
   const reference = [block.source, noteCall.source, existing.source].join("|");
   return new RegExp(
-    String.raw`(?<esc>\\)?(?<all>!\[(?!\s*\.\s*[:#<\]])` +
-      "(?<ref>" +
+    String.raw`(?<esc>\\)?(?<all>!\[(?!\s*\.\s*(?:[:](?![.\x60])|[#<\]]))` +
+      "(?<ref>(?:\\.:(?=[.`]))?(?:" +
       reference +
+      ")" +
       ")" +
       String.raw`\](?![[(\]]))`,
     "g",

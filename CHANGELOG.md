@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.8.1
+
+- Resolve explicit current-note YAML references and find YAML inside named Markdown blocks. Document the equivalent short forms in all seven guides.
+
 ## 0.8.0
 
 - Restore source ZIP packages and import My Prompt or Prolly JSON into a new package folder.
