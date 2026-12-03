@@ -18,7 +18,7 @@ export const DEFAULTS = {
   xmlPlain: true,
   treeOpenDepth: 2,
   inlineMax: 80,
-  blockActionKinds: "plain, markdown, xml, ce",
+  blockActionKinds: "plain, markdown, xml, yaml, json",
   showPanels: true,
   panelNested: true,
   panelMaxVh: 55,

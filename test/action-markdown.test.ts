@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { snapshotName } from "../src/snapshot-name";
-import { DEFAULT_SNAPSHOT_TEMPLATE } from "../src/settings";
+import { DEFAULTS, DEFAULT_SNAPSHOT_TEMPLATE } from "../src/settings";
 import { test } from "node:test";
 import {
   noteReferences,
@@ -11,7 +11,7 @@ import {
   selectedKinds,
 } from "../src/action-markdown";
 
-const defaults = selectedKinds("plain, markdown, xml, ce");
+const defaults = selectedKinds(DEFAULTS.blockActionKinds);
 const echo = async (ref: string) => "<" + ref + ">";
 
 test("block actions recognize backtick and tilde fences by delimiter and language", () => {
