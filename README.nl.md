@@ -134,6 +134,19 @@ Typ een van beide vormen onder de blokken. Het optionele voorvoegsel `.:` verwij
 
 Gebruik `.host/port` voor een poort onder `host`. De selector `.port` zoekt een sleutel op het hoogste niveau.
 
+### Notitie-eigenschappen
+
+Schrijf bovenaan in `Config.md`:
+
+~~~markdown
+---
+host:
+  port: 443
+---
+~~~
+
+In een andere notitie geeft `![Config.md:.host/port]` het veld `port: 443`. De dubbele punt scheidt de notitienaam van de YAML-selector. Een verticale streep werkt ook: `![Config.md|.host/port]`. De twee punten in `![Config.md:..host/port]` geven alleen de waarde `443`.
+
 ### Een fragment kiezen
 
 | Fragment | Met aanduiding | Alleen inhoud |
@@ -141,8 +154,8 @@ Gebruik `.host/port` voor een poort onder `host`. De selector `.port` zoekt een 
 | Benoemd blok | <code>![Config`api]</code> | <code>![Config``api]</code> |
 | Sectie | <code>![Report#Summary]</code> | <code>![Report##Summary]</code> |
 | XML-tag | <code>![Style&lt;tone&gt;]</code> | <code>![Style&lt;&lt;tone&gt;&gt;]</code> |
-| Objectveld | <code>![Config.json{host/port}]</code> | <code>![Config.json{{host/port}}]</code> |
-| YAML-veld | <code>![Config.yaml.host/port]</code> | <code>![Config.yaml..host/port]</code> |
+| Objectveld | <code>![Config.md{host/port}]</code> | <code>![Config.md{{host/port}}]</code> |
+| YAML-veld | <code>![Config.md:.host/port]</code> | <code>![Config.md:..host/port]</code> |
 
 ## Zoeken binnen een pakket
 

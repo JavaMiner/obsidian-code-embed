@@ -134,6 +134,19 @@ Schreibe eine der beiden Formen unter die Blöcke. Das optionale Präfix `.:` be
 
 Für einen Port unter `host` verwende `.host/port`. Der Selektor `.port` sucht auf der obersten Ebene.
 
+### Notizeigenschaften
+
+Schreibe an den Anfang von `Config.md`:
+
+~~~markdown
+---
+host:
+  port: 443
+---
+~~~
+
+In einer anderen Notiz liefert `![Config.md:.host/port]` den Eintrag `port: 443`. Der Doppelpunkt trennt den Notiznamen vom YAML-Selektor. Auch der senkrechte Strich ist möglich: `![Config.md|.host/port]`. Zwei Punkte in `![Config.md:..host/port]` liefern nur den Wert `443`.
+
 ### Ein Fragment auswählen
 
 | Fragment | Mit Bezeichnung | Nur Inhalt |
@@ -141,8 +154,8 @@ Für einen Port unter `host` verwende `.host/port`. Der Selektor `.port` sucht a
 | Benannter Block | <code>![Config`api]</code> | <code>![Config``api]</code> |
 | Abschnitt | <code>![Report#Summary]</code> | <code>![Report##Summary]</code> |
 | XML-Tag | <code>![Style&lt;tone&gt;]</code> | <code>![Style&lt;&lt;tone&gt;&gt;]</code> |
-| Objektfeld | <code>![Config.json{host/port}]</code> | <code>![Config.json{{host/port}}]</code> |
-| YAML-Feld | <code>![Config.yaml.host/port]</code> | <code>![Config.yaml..host/port]</code> |
+| Objektfeld | <code>![Config.md{host/port}]</code> | <code>![Config.md{{host/port}}]</code> |
+| YAML-Feld | <code>![Config.md:.host/port]</code> | <code>![Config.md:..host/port]</code> |
 
 ## Suche auf ein Paket begrenzen
 

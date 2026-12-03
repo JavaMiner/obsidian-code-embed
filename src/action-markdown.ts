@@ -16,7 +16,7 @@ function referencePattern() {
   const block = /[^`[\]:#<()\r\n]*`{1,2}(?:\[\d+\]|[^`[\]()\r\n]*)(?:\([^\r\n[\]]*\))?/;
   const noteCall = /[^()[\]:#<\r\n]+\([^()[\]\r\n]*=[^()[\]\r\n]*\)/;
   const existing =
-    /[^[\]:#<\r\n]*(?:[#<][^[\]\r\n]+|:\d+-(?:-\d+|\d*))|[^[\]:#<\r\n]+(?::[#<][^[\]\r\n]+)?/;
+    /[^[\]:#<\r\n]*(?:[#<][^[\]\r\n]+|:\d+-(?:-\d+|\d*))|[^[\]:#<\r\n]+(?::[#<.][^[\]\r\n]+)?/;
   const reference = [block.source, noteCall.source, existing.source].join("|");
   return new RegExp(
     String.raw`(?<esc>\\)?(?<all>!\[(?!\s*\.\s*(?:[:](?![.\x60])|[#<\]]))` +

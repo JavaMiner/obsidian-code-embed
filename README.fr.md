@@ -134,6 +134,19 @@ Sous les blocs, saisissez l’une des deux formes. Le préfixe facultatif `.:` d
 
 Pour un port sous `host`, utilisez `.host/port`. Le sélecteur `.port` cherche une clé au premier niveau.
 
+### Propriétés de la note
+
+Au début de `Config.md`, saisissez:
+
+~~~markdown
+---
+host:
+  port: 443
+---
+~~~
+
+Dans une autre note, `![Config.md:.host/port]` renvoie `port: 443`. Le caractère deux-points sépare le nom de la note du sélecteur YAML. La barre verticale convient aussi : `![Config.md|.host/port]`. Les deux points successifs dans `![Config.md:..host/port]` sélectionnent la valeur seule, `443`.
+
 ### Choisir un fragment
 
 | Fragment | Avec son libellé | Contenu seul |
@@ -141,8 +154,8 @@ Pour un port sous `host`, utilisez `.host/port`. Le sélecteur `.port` cherche u
 | Bloc nommé | <code>![Config`api]</code> | <code>![Config``api]</code> |
 | Section | <code>![Report#Summary]</code> | <code>![Report##Summary]</code> |
 | Balise XML | <code>![Style&lt;tone&gt;]</code> | <code>![Style&lt;&lt;tone&gt;&gt;]</code> |
-| Champ d’objet | <code>![Config.json{host/port}]</code> | <code>![Config.json{{host/port}}]</code> |
-| Champ YAML | <code>![Config.yaml.host/port]</code> | <code>![Config.yaml..host/port]</code> |
+| Champ d’objet | <code>![Config.md{host/port}]</code> | <code>![Config.md{{host/port}}]</code> |
+| Champ YAML | <code>![Config.md:.host/port]</code> | <code>![Config.md:..host/port]</code> |
 
 ## Limiter la recherche à un paquet
 

@@ -134,6 +134,19 @@ Pod blokami wpisz dowolne odwołanie z tabeli. Prefiks `.:` oznacza bieżącą n
 
 Jeśli pole leży pod `host`, użyj ścieżki `.host/port`. Selektor `.port` szuka klucza na najwyższym poziomie.
 
+### Właściwości notatki
+
+Na początku notatki `Config.md` wpisz:
+
+~~~markdown
+---
+host:
+  port: 443
+---
+~~~
+
+W drugiej notatce `![Config.md:.host/port]` zwróci `port: 443`. Dwukropek oddziela nazwę notatki od selektora YAML. Możesz również użyć pionowej kreski: `![Config.md|.host/port]`. Dwie kropki w `![Config.md:..host/port]` wybierają samą wartość `443`.
+
 ## Ogranicz wyszukiwanie do pakietu
 
 Otwórz menu folderu prawym kliknięciem lub długim przytrzymaniem albo wybierz folder z palety poleceń. Przy zdejmowaniu oznaczenia potwierdź ścieżkę znacznika. Każdy oznaczony folder zawsze ma kolor i **🗂️ Pakiet**. Przełącznik pokazuje **+ Korzeń** przy pozostałych folderach. Domyślnie jest wyłączony.
@@ -173,7 +186,7 @@ W menu korzenia wybierz **Eksportuj do Prolly**. Pobierz plik `.prolly.json` i w
 | <code>![.host/port]</code> | Wpis YAML `port: 443` |
 | <code>![..host/port]</code> | Wartość `443` |
 
-W bieżącej notatce selektor przeszukuje bloki JSON albo YAML w kolejności wystąpienia. Dla YAML zaczyna od właściwości notatki. Inne źródło podasz jako <code>![Config.json{{host/port}}]</code> lub <code>![Config.yaml..host/port]</code>. Ukośnik po dwóch kropkach nadal oznacza folder nadrzędny, np. <code>![../Note]</code>.
+W bieżącej notatce selektor przeszukuje bloki JSON albo YAML w kolejności wystąpienia. Dla YAML zaczyna od właściwości notatki. Inne źródło podasz jako <code>![Config.md{{host/port}}]</code> lub <code>![Config.md:..host/port]</code>. Ukośnik po dwóch kropkach nadal oznacza folder nadrzędny, np. <code>![../Note]</code>.
 
 ### Jak łączyć odwołania
 
@@ -183,11 +196,11 @@ Odwołanie najpierw wskazuje źródło. Nazwany blok YAML pozwala ograniczyć wy
 | --- | --- | --- |
 | Blok nazwany `pl` | <code>![Warianty`pl]</code> | <code>![Warianty``pl]</code> |
 | Tag XML | <code>![Opis&lt;ton&gt;]</code> | <code>![Opis&lt;&lt;ton&gt;&gt;]</code> |
-| Pole JSON | <code>![Config.json{host/port}]</code> | <code>![Config.json{{host/port}}]</code> |
+| Pole JSON | <code>![Config.md{host/port}]</code> | <code>![Config.md{{host/port}}]</code> |
 | Sekcja Markdown | <code>![Raport#Wnioski]</code> | <code>![Raport##Wnioski]</code> |
-| Pole YAML | <code>![Config.yaml.host/port]</code> | <code>![Config.yaml..host/port]</code> |
+| Pole YAML | <code>![Config.md:.host/port]</code> | <code>![Config.md:..host/port]</code> |
 
-Zakres linii ma jeden wariant, np. <code>![Raport:3-8]</code>. W selektorze danych ukośnik schodzi do kolejnego pola. Przed nazwą pliku ukośnik oznacza korzeń pakietu, więc <code>![/Dane/Config.yaml..host/port]</code> pobiera wartość z konkretnego pliku.
+Zakres linii ma jeden wariant, np. <code>![Raport:3-8]</code>. W selektorze danych ukośnik schodzi do kolejnego pola. Przed nazwą pliku ukośnik oznacza korzeń pakietu, więc <code>![/Dane/Config.md:..host/port]</code> pobiera wartość z konkretnego pliku.
 
 **Próba w dwóch notatkach.** W folderze pakietu utwórz plik `Dane.md` i wklej poniższą treść od pierwszej linii.
 
