@@ -65,7 +65,7 @@ In a package, save one instruction such as “Write concisely” in `Ton.md`. In
 
 ## Preview and copy
 
-⧉ copies the expanded text. 👁️ previews the block or opens a linked reading pane for the note. ⚙️ opens settings for the current language or note. Unlabelled, Markdown, XML and CE blocks are selected by default.
+⧉ copies the expanded text. 👁️ previews the block or opens a linked reading pane for the note. ⚙️ opens settings for the current language or note. Unlabelled, Markdown (`md` / `markdown`), XML, YAML and JSON blocks are selected by default.
 
 At the top of a note, 🔒 creates and opens a sibling note with references expanded in prose and all fenced blocks. Properties and escaped examples are preserved. The original stays editable.
 

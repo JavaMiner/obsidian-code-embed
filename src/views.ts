@@ -144,6 +144,8 @@ export class CodeEmbedSettings extends PluginSettingTab {
       plain: t("unlabelledBlocks"),
       markdown: "Markdown",
       xml: "XML",
+      yaml: "YAML",
+      json: "JSON",
       ce: "CE",
     };
     return {
@@ -164,7 +166,7 @@ export class CodeEmbedSettings extends PluginSettingTab {
   }
 
   private blockKinds(): SettingsRow[] {
-    const builtIn = selectedKinds(DEFAULTS.blockActionKinds);
+    const builtIn = selectedKinds(DEFAULTS.blockActionKinds).add("ce");
     const current = () => selectedKinds(this.plugin.settings.blockActionKinds);
     const save = (kinds: Set<string>) => this.set("blockActionKinds", [...kinds].join(", "));
     return [

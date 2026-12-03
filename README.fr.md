@@ -61,7 +61,7 @@ Dans un paquet, enregistrez une consigne comme « Soyez concis » dans `Ton.md`.
 
 ## Prévisualiser et copier
 
-⧉ copie le texte développé. 👁️ affiche le bloc ou ouvre un volet de lecture lié à la note. ⚙️ ouvre les réglages du langage ou de la note. Par défaut, les blocs sans langage, Markdown, XML et CE sont sélectionnés.
+⧉ copie le texte développé. 👁️ affiche le bloc ou ouvre un volet de lecture lié à la note. ⚙️ ouvre les réglages du langage ou de la note. Par défaut, les blocs sans langage, Markdown (`md` / `markdown`), XML, YAML et JSON sont sélectionnés.
 
 En haut de la note, 🔒 crée et ouvre une copie dans le même dossier, avec les références développées dans le texte et tous les blocs. Les propriétés et la note originale sont conservés.
 
