@@ -7,6 +7,7 @@ mkdirSync("dist", { recursive: true });
 buildSync({
   entryPoints: ["src/entry.ts"],
   bundle: true,
+  sourcemap: process.argv.includes("--coverage") ? "inline" : false,
   format: "cjs",
   platform: "browser",
   nodePaths: [resolve(__dirname, "../node_modules")],

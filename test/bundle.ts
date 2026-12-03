@@ -1,3 +1,4 @@
+import { resolve } from "node:path";
 import { readFileSync } from "node:fs";
 import { runInNewContext, type Context } from "node:vm";
 import type CodeEmbedPlugin from "../src/main";
@@ -26,7 +27,7 @@ export function loadBundle(path = "dist/main.js", globals: Context = {}) {
   const context: Context = { module: { exports: {} }, require: () => hostTypes, ...globals };
   context.window = context;
   context.createSpan = () => ({});
-  runInNewContext(readFileSync(path, "utf8"), context, { filename: path });
+  runInNewContext(readFileSync(path, "utf8"), context, { filename: resolve(path) });
   const api: TestApi = runInNewContext(
     "({ parseRef, REF_RE, formatEmbed, rewriteText, blockUsage, MarkdownEmbedWidget, t, CE_LOCALES })",
     context,
