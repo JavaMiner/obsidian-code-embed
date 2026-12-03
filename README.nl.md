@@ -10,22 +10,6 @@
 
 Sla in een pakket één instructie op in `Ton.md`, bijvoorbeeld ‘Schrijf bondig’. Typ <code>![Ton]</code> in een Markdown-blok in een andere notitie en kies **Kopiëren**. Plak de tekst om de instructie te zien. Met **Het hele blok kopiëren** onder ⚙️ neem je de Markdown-markeringen mee. Standaard kopieer je de inhoud.
 
-### Eén veld uit een benoemd blok lezen
-
-Sla dit blok op in `Config.md`.
-
-```yaml api
-host:
-  port: 443
-```
-
-| Volledige vorm | Korte vorm | Resultaat |
-| --- | --- | --- |
-| <code>![Config`api&#124;.host/port]</code> | <code>![Config`api.host/port]</code> | `port: 443` |
-| <code>![Config`api&#124;..host/port]</code> | <code>![Config`api..host/port]</code> | `443` |
-
-Een exacte bloknaam heeft voorrang op de korte vorm met een punt. De verticale streep scheidt de bloknaam expliciet van het veld. In dezelfde notitie kun je `Config` weglaten.
-
 ### Een pakket herstellen of overzetten
 
 Kies **Pakket importeren…** in het menu van de doelmap. ZIP herstelt bronbestanden, bijlagen en de beschrijving. JSON van My Prompt en Prolly maakt notities van de prompttekst. Verwijzingen die bij de export zijn uitgewerkt blijven tekst. De import maakt een aparte map, bijvoorbeeld `Prompts (2)` als de naam al bestaat.
@@ -65,6 +49,32 @@ ${tone:direct}
 → formal
 ~~~~
 
+
+### Een YAML-veld in de huidige notitie
+
+Plak dit voorbeeld in een pakketnotitie. Het eerste blok bepaalt de standaardpoort. Het Markdown-blok met de naam `api` bevat eigen YAML-instellingen.
+
+~~~~~markdown
+```yaml
+port: 80
+```
+
+~~~~md api
+```yaml
+port: 443
+```
+~~~~
+~~~~~
+
+Typ een van beide vormen onder de blokken. Het optionele voorvoegsel `.:` verwijst naar de huidige notitie. De verticale streep scheidt de bloknaam van het veld.
+
+| Volledige vorm | Korte vorm | Resultaat |
+| --- | --- | --- |
+| <code>![.:.port]</code> | <code>![.port]</code> | `port: 80` |
+| <code>![.:`api&#124;.port]</code> | <code>![`api&#124;.port]</code> | `port: 443` |
+| <code>![.:`api&#124;..port]</code> | <code>![`api&#124;..port]</code> | `443` |
+
+Gebruik `.host/port` voor een poort onder `host`. De selector `.port` zoekt een sleutel op het hoogste niveau.
 
 ## Een fragment definiëren
 

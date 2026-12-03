@@ -785,3 +785,36 @@ test("source ZIP and both JSON exports import nested prompt paths", async () => 
     assert.throws(() => ctx.importEntries(new TextEncoder().encode(json), "P.json"));
   }
 });
+
+test("current-note YAML selectors work in prose and in a prompt block", async () => {
+  const source = [
+    "~~~yaml",
+    "port: 80",
+    "~~~",
+    "~~~~md api",
+    "~~~yaml",
+    "mode: test",
+    "~~~",
+    "~~~yaml",
+    "port: 443",
+    "~~~",
+    "~~~~",
+  ].join("\n");
+  const path = "P/Example.md";
+  const { plugin } = fixture({ "P/.code-embed-root.md": "", [path]: source });
+  for (const [ref, expected] of [
+    ["![.port]", "port: 80"],
+    ["![.:.port]", "port: 80"],
+    ["![\x60api|.port]", "port: 443"],
+    ["![.:\x60api|.port]", "port: 443"],
+    ["![.:\x60api|..port]", "443"],
+  ]) {
+    assert.equal(await plugin.expand(ref, path), expected);
+    assert.equal(await plugin.expand(ref, path, [], false, ref), expected);
+  }
+  const { plugin: nested } = fixture({
+    "P/.code-embed-root.md": "",
+    [path]: source.slice(source.indexOf("~~~~md")),
+  });
+  assert.equal(await nested.expand("![.port]", path), "port: 443");
+});

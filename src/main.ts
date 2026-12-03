@@ -1126,7 +1126,12 @@ class CodeEmbedPlugin extends Plugin {
     const scope = root === null ? "" : " (" + t("package") + ": " + (root || "/") + ")";
     let localText: string | undefined;
     const isSelf = p.name === "." || p.name === "" || file?.path === sourcePath;
-    const searchBlock = isSelf && local !== null && !range.startsWith("`") && !/^\d+-/.test(range);
+    const searchBlock =
+      isSelf &&
+      local !== null &&
+      !range.startsWith("`") &&
+      !range.startsWith(".") &&
+      !/^\d+-/.test(range);
     if (searchBlock) {
       try {
         localText = slice(local, range);

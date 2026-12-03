@@ -45,19 +45,29 @@ function selectBlockData(source: string, range: string) {
   const field = selector.slice(fence.name.length + Number(explicit >= 0));
   const spec = dataSelector(field);
   if (!spec || spec.name || spec.format !== "yaml") return;
-  if (!["yaml", "yml"].includes(fence.language)) throw new Error("Expected YAML: " + fence.name);
-  return selectRegion(
-    [{ offset: fence.bodyStart, text: source.slice(fence.bodyStart, fence.bodyEnd) }],
-    spec,
-  );
+  const body = source.slice(fence.bodyStart, fence.bodyEnd);
+  const regions = ["yaml", "yml"].includes(fence.language)
+    ? [{ offset: fence.bodyStart, text: body }]
+    : fencedData(body, spec.format, fence.bodyStart);
+  return selectRegion(regions, spec);
+}
+
+function fencedData(source: string, format: string, base = 0): { offset: number; text: string }[] {
+  return findFences(source).flatMap((fence) => {
+    const body = source.slice(fence.bodyStart, fence.bodyEnd);
+    const offset = base + fence.bodyStart;
+    if (fence.language === format || (format === "yaml" && fence.language === "yml"))
+      return [{ offset, text: body }];
+    if (["", "md", "markdown", "ce", "codeembed"].includes(fence.language))
+      return fencedData(body, format, offset);
+    return [];
+  });
 }
 
 export function selectData(source: string, range: string) {
   const spec = dataSelector(range);
   if (!spec) throw new Error("Invalid data selector: " + range);
-  const regions = findFences(source)
-    .filter((f) => f.language === spec.format || (spec.format === "yaml" && f.language === "yml"))
-    .map((f) => ({ offset: f.bodyStart, text: source.slice(f.bodyStart, f.bodyEnd) }));
+  const regions = fencedData(source, spec.format);
   const front = frontmatterEnd(source);
   if (front && spec.format === "yaml") {
     const start = source.indexOf("\n") + 1;

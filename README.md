@@ -10,22 +10,6 @@
 
 In a package, save one instruction such as “Write concisely” in `Ton.md`. In a Markdown block in another note, type <code>![Ton]</code> and choose **Copy**. Paste to see your instruction. Enable **Copy the whole block** in ⚙️ to include the Markdown fences. The default copies the content.
 
-### Read one field from a named block
-
-Save this block in `Config.md`.
-
-```yaml api
-host:
-  port: 443
-```
-
-| Full form | Short form | Result |
-| --- | --- | --- |
-| <code>![Config`api&#124;.host/port]</code> | <code>![Config`api.host/port]</code> | `port: 443` |
-| <code>![Config`api&#124;..host/port]</code> | <code>![Config`api..host/port]</code> | `443` |
-
-An exact block name takes precedence over the dotted shorthand. Use the vertical bar to separate the block name from the field explicitly. In the same note you can omit `Config`.
-
 ### Restore or transfer a package
 
 Choose **Import package…** from the destination folder’s menu. ZIP restores sources, attachments and the description. My Prompt and Prolly JSON create notes from the prompt text. References expanded during export stay expanded. Import creates a separate folder, such as `Prompts (2)` if the name is taken.
@@ -103,6 +87,32 @@ ${tone:direct}
 → formal
 ~~~~
 
+
+### A YAML field in the current note
+
+Paste this example into one package note. The first block sets the default port. The Markdown block named `api` contains its own YAML settings.
+
+~~~~~markdown
+```yaml
+port: 80
+```
+
+~~~~md api
+```yaml
+port: 443
+```
+~~~~
+~~~~~
+
+Type either form beneath the blocks. The optional prefix `.:` means the current note. The vertical bar separates the block name from the field.
+
+| Full form | Short form | Result |
+| --- | --- | --- |
+| <code>![.:.port]</code> | <code>![.port]</code> | `port: 80` |
+| <code>![.:`api&#124;.port]</code> | <code>![`api&#124;.port]</code> | `port: 443` |
+| <code>![.:`api&#124;..port]</code> | <code>![`api&#124;..port]</code> | `443` |
+
+For a port nested under `host`, use `.host/port`. The selector `.port` looks for a top-level key.
 
 ## Define a fragment
 

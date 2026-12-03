@@ -61,7 +61,7 @@ test("all seven guides document the same canonical selectors, system variables a
     }
     assert.doesNotMatch(prose, /!\[[^\]\n]*?:[#<]/);
     assert.ok(guide.includes("https://ko-fi.com/x480447"));
-    assert.doesNotMatch(prose, /!\[\[|\$\[|!\[\.:/u);
+    assert.doesNotMatch(prose, /!\[\[|\$\[|!\[\.:(?![.\x60])/u);
   }
 });
 

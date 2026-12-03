@@ -10,22 +10,6 @@
 
 W pakiecie zapisz w notatce `Ton.md` jedno zdanie, np. „Pisz krótko”. W bloku Markdown drugiej notatki wpisz <code>![Ton]</code> i kliknij **Kopiuj**. Wklejony prompt zawiera to zdanie. W ⚙️ ustawienie **Kopiuj cały blok** dołącza znaczniki Markdown. Domyślnie kopiujesz samą treść.
 
-### Jedno pole z wybranego bloku
-
-W notatce `Config.md` zapisz poniższy blok.
-
-```yaml api
-host:
-  port: 443
-```
-
-| Zapis pełny | Skrót | Wynik |
-| --- | --- | --- |
-| <code>![Config`api&#124;.host/port]</code> | <code>![Config`api.host/port]</code> | `port: 443` |
-| <code>![Config`api&#124;..host/port]</code> | <code>![Config`api..host/port]</code> | `443` |
-
-Jeśli cały zapis po backticku jest nazwą istniejącego bloku, skrót wybiera ten blok. Pionowa kreska jednoznacznie oddziela nazwę od pola. W tej samej notatce możesz pominąć `Config`.
-
 ### Przywróć lub przenieś pakiet
 
 W menu folderu docelowego wybierz **Importuj pakiet…**. ZIP odtwarza źródła, załączniki i opis. JSON My Prompt i Prolly tworzy notatki z tekstem promptów. Odwołania rozwinięte podczas eksportu pozostają tekstem. Import tworzy osobny folder, np. `Prompts (2)`, jeśli nazwa jest już zajęta.
@@ -103,6 +87,32 @@ ${tone:direct}
 → formal
 ~~~~
 
+
+### Pole YAML w bieżącej notatce
+
+Wklej poniższy przykład do jednej notatki w pakiecie. Pierwszy blok określa port domyślny. Blok Markdown o nazwie `api` zawiera własne ustawienia YAML.
+
+~~~~~markdown
+```yaml
+port: 80
+```
+
+~~~~md api
+```yaml
+port: 443
+```
+~~~~
+~~~~~
+
+Pod blokami wpisz dowolne odwołanie z tabeli. Prefiks `.:` oznacza bieżącą notatkę. Możesz go pominąć. Znak `|` oddziela nazwę bloku od pola.
+
+| Zapis pełny | Skrót | Wynik |
+| --- | --- | --- |
+| <code>![.:.port]</code> | <code>![.port]</code> | `port: 80` |
+| <code>![.:`api&#124;.port]</code> | <code>![`api&#124;.port]</code> | `port: 443` |
+| <code>![.:`api&#124;..port]</code> | <code>![`api&#124;..port]</code> | `443` |
+
+Jeśli pole leży pod `host`, użyj ścieżki `.host/port`. Selektor `.port` szuka klucza na najwyższym poziomie.
 
 ## Zdefiniuj fragment
 

@@ -10,22 +10,6 @@
 
 Dans un paquet, enregistrez une consigne comme « Soyez concis » dans `Ton.md`. Dans un bloc Markdown d’une autre note, saisissez <code>![Ton]</code> et cliquez sur **Copier**. Collez le texte pour retrouver la consigne. Dans ⚙️, **Copier le bloc entier** inclut les délimiteurs Markdown. Par défaut, seul le contenu est copié.
 
-### Lire un champ dans un bloc nommé
-
-Enregistrez ce bloc dans `Config.md`.
-
-```yaml api
-host:
-  port: 443
-```
-
-| Forme complète | Forme courte | Résultat |
-| --- | --- | --- |
-| <code>![Config`api&#124;.host/port]</code> | <code>![Config`api.host/port]</code> | `port: 443` |
-| <code>![Config`api&#124;..host/port]</code> | <code>![Config`api..host/port]</code> | `443` |
-
-Un nom de bloc exact est prioritaire sur la forme courte à point. La barre verticale sépare explicitement le nom du champ. Dans la même note, vous pouvez omettre `Config`.
-
 ### Restaurer ou transférer un paquet
 
 Dans le menu du dossier de destination, choisissez **Importer un paquet…**. Le ZIP restaure les sources, les pièces jointes et la description. Le JSON My Prompt ou Prolly crée des notes à partir du texte des prompts. Les références développées à l’export restent du texte. L’import crée un dossier distinct, par exemple `Prompts (2)` si le nom existe déjà.
@@ -65,6 +49,32 @@ ${tone:direct}
 → formal
 ~~~~
 
+
+### Un champ YAML dans la note actuelle
+
+Collez cet exemple dans une note du paquet. Le premier bloc définit le port par défaut. Le bloc Markdown nommé `api` contient ses propres paramètres YAML.
+
+~~~~~markdown
+```yaml
+port: 80
+```
+
+~~~~md api
+```yaml
+port: 443
+```
+~~~~
+~~~~~
+
+Sous les blocs, saisissez l’une des deux formes. Le préfixe facultatif `.:` désigne la note actuelle. La barre verticale sépare le nom du bloc du champ.
+
+| Forme complète | Forme courte | Résultat |
+| --- | --- | --- |
+| <code>![.:.port]</code> | <code>![.port]</code> | `port: 80` |
+| <code>![.:`api&#124;.port]</code> | <code>![`api&#124;.port]</code> | `port: 443` |
+| <code>![.:`api&#124;..port]</code> | <code>![`api&#124;..port]</code> | `443` |
+
+Pour un port sous `host`, utilisez `.host/port`. Le sélecteur `.port` cherche une clé au premier niveau.
 
 ## Définir un fragment
 

@@ -10,22 +10,6 @@
 
 Speichere in einem Paket eine Anweisung wie „Fasse dich kurz“ in `Ton.md`. Schreibe <code>![Ton]</code> in einen Markdown-Block einer zweiten Notiz und klicke auf **Kopieren**. Beim Einfügen erscheint die Anweisung. Unter ⚙️ schließt **Gesamten Block kopieren** die Markdown-Markierungen ein. Standardmäßig wird der Inhalt kopiert.
 
-### Ein Feld aus einem benannten Block lesen
-
-Speichere diesen Block in `Config.md`.
-
-```yaml api
-host:
-  port: 443
-```
-
-| Langform | Kurzform | Ergebnis |
-| --- | --- | --- |
-| <code>![Config`api&#124;.host/port]</code> | <code>![Config`api.host/port]</code> | `port: 443` |
-| <code>![Config`api&#124;..host/port]</code> | <code>![Config`api..host/port]</code> | `443` |
-
-Ein vorhandener Blockname hat Vorrang vor der Kurzform mit Punkt. Der senkrechte Strich trennt Blockname und Feld eindeutig. In derselben Notiz kannst du `Config` weglassen.
-
 ### Ein Paket wiederherstellen oder übertragen
 
 Wähle im Menü des Zielordners **Paket importieren…**. ZIP stellt Quellen, Anhänge und Beschreibung wieder her. JSON aus My Prompt oder Prolly erzeugt Notizen aus dem Prompt-Text. Beim Export aufgelöste Verweise bleiben Text. Der Import erstellt einen eigenen Ordner, etwa `Prompts (2)` bei gleichem Namen.
@@ -65,6 +49,32 @@ ${tone:direct}
 → formal
 ~~~~
 
+
+### Ein YAML-Feld in der aktuellen Notiz
+
+Füge das Beispiel in eine Paketnotiz ein. Der erste Block legt den Standardport fest. Der Markdown-Block `api` enthält eigene YAML-Einstellungen.
+
+~~~~~markdown
+```yaml
+port: 80
+```
+
+~~~~md api
+```yaml
+port: 443
+```
+~~~~
+~~~~~
+
+Schreibe eine der beiden Formen unter die Blöcke. Das optionale Präfix `.:` bezeichnet die aktuelle Notiz. Der senkrechte Strich trennt Blockname und Feld.
+
+| Langform | Kurzform | Ergebnis |
+| --- | --- | --- |
+| <code>![.:.port]</code> | <code>![.port]</code> | `port: 80` |
+| <code>![.:`api&#124;.port]</code> | <code>![`api&#124;.port]</code> | `port: 443` |
+| <code>![.:`api&#124;..port]</code> | <code>![`api&#124;..port]</code> | `443` |
+
+Für einen Port unter `host` verwende `.host/port`. Der Selektor `.port` sucht auf der obersten Ebene.
 
 ## Fragment definieren
 
