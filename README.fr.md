@@ -4,27 +4,85 @@
 
 [PL](README.pl.md) · [EN](README.md) · [DE](README.de.md) · [FR](README.fr.md) · [ES](README.es.md) · [NL](README.nl.md) · [IT](README.it.md)
 
-**Code Embed devient Prompt Assembly.** Si vous avez installé le module depuis le catalogue communautaire, recherchez les mises à jour comme auparavant. Le nouveau nom apparaîtra après installation de la version qui le contient. L’identifiant `code-embed` est conservé, ainsi que vos réglages et marqueurs de paquet. Pour une mise à jour manuelle, copiez les trois [fichiers de la version](../../releases/latest) dans le dossier existant `.obsidian/plugins/code-embed/`.
+## Insérer un fragment
+
+Enregistrez une consigne dans une note et réutilisez la note entière ou un passage dans d’autres prompts. La copie du prompt insère le texte référencé.
+
+- `![Modèles]` — Note entière
+- `![Modèles:3-8]` · `![:3-8]` — Lignes, bornes incluses
+- `![Modèles#Style]` — Section avec son titre
+- `![Modèles##Style]` — Contenu de la section
+- `![Modèles##Chapitre#Style]` — Contenu de la sous-section
+- `![Modèles<style>]` — Élément avec ses balises
+- `![Modèles<<style>>]` — Contenu de l’élément
+- `![#Style]` · `![##Style]` — Section locale
+- `![<style>]` · `![<<style>>]` — Balise locale
+
+🖍️ **Surligner** — Références dans la note : ①. Citations de la note ou de ses fragments : ②. Définition citée par une autre note du paquet · Marqueur : note active · Import depuis une autre note du paquet.
+
+## Définir un fragment
+
+Conservez la consigne finale commune à plusieurs prompts dans une note nommée `Modèles`. Si vous la modifiez, la prochaine copie de chaque prompt utilisera le nouveau texte.
+
+```xml
+<VARIABLE>Donnez trois exemples.</VARIABLE>
+```
+
+Insérez le bloc suivant dans une autre note. Sélectionnez **⧉ Copy+**, puis collez le résultat : `Donnez trois exemples.`
+
+```ce
+![Modèles<<VARIABLE>>]
+```
+
+Placez ces définitions équivalentes dans deux notes distinctes ou terminez la section par un autre titre de même niveau.
+
+```markdown
+## Instructions
+Répondez en $1. Ton : ${2:direct}.
+```
+
+```xml
+<style>Répondez en $1. Ton : ${2:direct}.</style>
+```
+
+### Variables et balises en ligne
+
+Les sélecteurs de balise fonctionnent aussi entre apostrophes et dans le code en ligne. Écrivez `\![<<sys:package>>]` pour conserver le texte littéral.
+
+```md
+Paquet `![<<sys:package>>]`, note `![<<sys:note>>]`
+```
+
+[Liste des variables et règles de substitution](SYSTEM-VARIABLES.md)
 
 ## Votre premier prompt
 
 Dans un paquet, enregistrez une consigne comme « Soyez concis » dans `Ton.md`. Dans un bloc Markdown d’une autre note, saisissez <code>![Ton]</code> et cliquez sur **Copier**. Collez le texte pour retrouver la consigne. Dans ⚙️, **Copier le bloc entier** inclut les délimiteurs Markdown. Par défaut, seul le contenu est copié.
 
-### Restaurer ou transférer un paquet
+## Prévisualiser et copier
 
-Dans le menu du dossier de destination, choisissez **Importer un paquet…**. Le ZIP restaure les sources, les pièces jointes et la description. Le JSON My Prompt ou Prolly crée des notes à partir du texte des prompts. Les références développées à l’export restent du texte. L’import crée un dossier distinct, par exemple `Prompts (2)` si le nom existe déjà.
+⧉ copie le texte développé. 👁️ affiche le bloc ou ouvre un volet de lecture lié à la note. ⚙️ ouvre les réglages du langage ou de la note. Par défaut, les blocs sans langage, Markdown, XML et CE sont sélectionnés.
 
-Pour exporter, ouvrez le menu du dossier racine du paquet. ZIP conserve une copie modifiable. My Prompt et Prolly enregistrent les prompts développés.
+En haut de la note, 🔒 crée et ouvre une copie dans le même dossier, avec les références développées dans le texte et tous les blocs. Les propriétés et la note originale sont conservés.
 
-### Choisir un fragment
+Dans ⚙️, supprimez un format ou ajoutez-en un en fin de liste. La barre du bloc a une opacité de 20 % au repos, réglable via ⚙️. Elle devient opaque au survol du bloc. 🗂️ Paquet ouvre la description du paquet dans un onglet de l’éditeur. Son libellé peut aussi être masqué. Les anciens marqueurs avec un tiret bas restent reconnus.
 
-| Fragment | Avec son libellé | Contenu seul |
-| --- | --- | --- |
-| Bloc nommé | <code>![Config`api]</code> | <code>![Config``api]</code> |
-| Section | <code>![Report#Summary]</code> | <code>![Report##Summary]</code> |
-| Balise XML | <code>![Style&lt;tone&gt;]</code> | <code>![Style&lt;&lt;tone&gt;&gt;]</code> |
-| Champ d’objet | <code>![Config.json{host/port}]</code> | <code>![Config.json{{host/port}}]</code> |
-| Champ YAML | <code>![Config.yaml.host/port]</code> | <code>![Config.yaml..host/port]</code> |
+⚙️ → `[name].perm.[date].v[version].md` → `test.perm.20261206.v1.md` Les anciens marqueurs avec un tiret bas restent reconnus.
+
+## Passer des arguments
+
+Les deux appels donnent le résultat ci-dessous. `$1`–`$9` sélectionnent un argument, `$*` réunit tous les arguments et `${2:direct}` fournit une valeur par défaut lorsque le deuxième argument est absent ou vide. Entourez de guillemets les arguments contenant des virgules. Transmettez explicitement les arguments aux inclusions imbriquées.
+
+```ce
+![##Instructions(français)]
+![<<style>>(français)]
+```
+
+```text
+Répondez en français. Ton : direct.
+```
+
+`![Commun##Ton($1)]`
 
 ## Chemins de paquet, blocs et arguments nommés
 
@@ -76,81 +134,15 @@ Sous les blocs, saisissez l’une des deux formes. Le préfixe facultatif `.:` d
 
 Pour un port sous `host`, utilisez `.host/port`. Le sélecteur `.port` cherche une clé au premier niveau.
 
-## Définir un fragment
+### Choisir un fragment
 
-Conservez la consigne finale commune à plusieurs prompts dans une note nommée `Modèles`. Si vous la modifiez, la prochaine copie de chaque prompt utilisera le nouveau texte.
-
-```xml
-<VARIABLE>Donnez trois exemples.</VARIABLE>
-```
-
-Insérez le bloc suivant dans une autre note. Sélectionnez **⧉ Copy+**, puis collez le résultat : `Donnez trois exemples.`
-
-```ce
-![Modèles<<VARIABLE>>]
-```
-
-Placez ces définitions équivalentes dans deux notes distinctes ou terminez la section par un autre titre de même niveau.
-
-```markdown
-## Instructions
-Répondez en $1. Ton : ${2:direct}.
-```
-
-```xml
-<style>Répondez en $1. Ton : ${2:direct}.</style>
-```
-
-### Variables et balises en ligne
-
-Les sélecteurs de balise fonctionnent aussi entre apostrophes et dans le code en ligne. Écrivez `\![<<sys:package>>]` pour conserver le texte littéral.
-
-```md
-Paquet `![<<sys:package>>]`, note `![<<sys:note>>]`
-```
-
-[Liste des variables et règles de substitution](SYSTEM-VARIABLES.md)
-
-## Insérer un fragment
-
-Les deux-points introduisent uniquement une plage de lignes. `![:3-8]` désigne les lignes 3 à 8 de la note active.
-
-- `![Modèles]` — Note entière
-- `![Modèles:3-8]` — Lignes, bornes incluses
-- `![Modèles#Style]` — Section avec son titre
-- `![Modèles##Style]` — Contenu de la section
-- `![Modèles##Chapitre#Style]` — Contenu de la sous-section
-- `![Modèles<style>]` — Élément avec ses balises
-- `![Modèles<<style>>]` — Contenu de l’élément
-- `![#Style]` · `![##Style]` — Section locale
-- `![<style>]` · `![<<style>>]` — Balise locale
-
-🖍️ **Surligner** — Références dans la note : ①. Citations de la note ou de ses fragments : ②. Définition citée par une autre note du paquet · Marqueur : note active · Import depuis une autre note du paquet.
-
-## Passer des arguments
-
-Les deux appels donnent le résultat ci-dessous. `$1`–`$9` sélectionnent un argument, `$*` réunit tous les arguments et `${2:direct}` fournit une valeur par défaut lorsque le deuxième argument est absent ou vide. Entourez de guillemets les arguments contenant des virgules. Transmettez explicitement les arguments aux inclusions imbriquées.
-
-```ce
-![##Instructions(français)]
-![<<style>>(français)]
-```
-
-```text
-Répondez en français. Ton : direct.
-```
-
-`![Commun##Ton($1)]`
-
-## Prévisualiser et copier
-
-⧉ copie le texte développé. 👁️ affiche le bloc ou ouvre un volet de lecture lié à la note. ⚙️ ouvre les réglages du langage ou de la note. Par défaut, les blocs sans langage, Markdown, XML et CE sont sélectionnés.
-
-En haut de la note, 🔒 crée et ouvre une copie dans le même dossier, avec les références développées dans le texte et tous les blocs. Les propriétés et la note originale sont conservés.
-
-Dans ⚙️, supprimez un format ou ajoutez-en un en fin de liste. La barre du bloc a une opacité de 20 % au repos, réglable via ⚙️. Elle devient opaque au survol du bloc. 🗂️ Paquet ouvre la description du paquet dans un onglet de l’éditeur. Son libellé peut aussi être masqué. Les anciens marqueurs avec un tiret bas restent reconnus.
-
-⚙️ → `[name].perm.[date].v[version].md` → `test.perm.20261206.v1.md` Les anciens marqueurs avec un tiret bas restent reconnus.
+| Fragment | Avec son libellé | Contenu seul |
+| --- | --- | --- |
+| Bloc nommé | <code>![Config`api]</code> | <code>![Config``api]</code> |
+| Section | <code>![Report#Summary]</code> | <code>![Report##Summary]</code> |
+| Balise XML | <code>![Style&lt;tone&gt;]</code> | <code>![Style&lt;&lt;tone&gt;&gt;]</code> |
+| Champ d’objet | <code>![Config.json{host/port}]</code> | <code>![Config.json{{host/port}}]</code> |
+| Champ YAML | <code>![Config.yaml.host/port]</code> | <code>![Config.yaml..host/port]</code> |
 
 ## Limiter la recherche à un paquet
 
@@ -170,25 +162,11 @@ Prompts/
 
 Le marqueur le plus proche délimite toute la résolution. Un nom court doit être unique. En cas d’ambiguïté, choisissez un chemin proposé dans le message d’erreur. Un chemin contenant une barre oblique part de la racine du paquet. Les paquets imbriqués sont distincts. Déplacez le dossier avec son marqueur pour conserver les références.
 
-## Installation
+## Restaurer ou transférer un paquet
 
-Téléchargez `main.js`, `manifest.json` et `styles.css` depuis la [dernière version](../../releases/latest), puis copiez-les dans `.obsidian/plugins/code-embed/` de votre coffre. Activez ensuite **Prompt Assembly** dans Paramètres → Modules communautaires. Les mêmes trois fichiers fonctionnent sous Windows, macOS, Linux, iOS et Android ; le module n’est pas limité au bureau. Sur mobile, copiez le dossier avec votre service de synchronisation ou l’application Fichiers.
+Dans le menu du dossier de destination, choisissez **Importer un paquet…**. Le ZIP restaure les sources, les pièces jointes et la description. Le JSON My Prompt ou Prolly crée des notes à partir du texte des prompts. Les références développées à l’export restent du texte. L’import crée un dossier distinct, par exemple `Prompts (2)` si le nom existe déjà.
 
-Les fichiers des versions à partir de 0.3.5 portent des attestations de build GitHub. Pour les vérifier :
-
-```sh
-gh attestation verify main.js -R JavaMiner/prompt-assembly
-```
-
-Pour compiler depuis les sources :
-
-```sh
-npm ci
-npm run build
-npm test
-```
-
-Copiez ensuite `dist/{main.js,manifest.json,styles.css}` dans le même dossier.
+Pour exporter, ouvrez le menu du dossier racine du paquet. ZIP conserve une copie modifiable. My Prompt et Prolly enregistrent les prompts développés.
 
 ## Confidentialité
 

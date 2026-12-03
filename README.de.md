@@ -4,27 +4,85 @@
 
 [PL](README.pl.md) · [EN](README.md) · [DE](README.de.md) · [FR](README.fr.md) · [ES](README.es.md) · [NL](README.nl.md) · [IT](README.it.md)
 
-**Code Embed heißt jetzt Prompt Assembly.** Bei einer Installation über die Community-Erweiterungen kannst du dort wie gewohnt nach Updates suchen. Der neue Name erscheint mit dem Update, das die Umbenennung enthält. Die ID `code-embed`, deine Einstellungen und Paketmarkierungen bleiben erhalten. Kopiere bei manuellen Updates die drei [Release-Dateien](../../releases/latest) in den vorhandenen Ordner `.obsidian/plugins/code-embed/`.
+## Fragment einbetten
+
+Speichere eine Anweisung in einer Notiz und verwende die ganze Notiz oder einen Ausschnitt in anderen Prompts. Beim Kopieren wird der referenzierte Text eingefügt.
+
+- `![Vorlagen]` — Ganze Notiz
+- `![Vorlagen:3-8]` · `![:3-8]` — Zeilen einschließlich beider Grenzen
+- `![Vorlagen#Stil]` — Abschnitt mit Überschrift
+- `![Vorlagen##Stil]` — Abschnittsinhalt
+- `![Vorlagen##Kapitel#Stil]` — Inhalt des Unterabschnitts
+- `![Vorlagen<stil>]` — Element mit seinen Tags
+- `![Vorlagen<<stil>>]` — Inhalt des Elements
+- `![#Stil]` · `![##Stil]` — Lokaler Abschnitt
+- `![<stil>]` · `![<<stil>>]` — Lokales Tag
+
+🖍️ **Markieren** — Verweise in dieser Notiz: ①. Zitate dieser Notiz oder ihrer Teile: ②. In einer anderen Paketnotiz zitierte Definition · Markierung: aktuelle Notiz · Import aus einer anderen Paketnotiz.
+
+## Fragment definieren
+
+Speichere die gemeinsame Schlussanweisung mehrerer Prompts in einer Notiz namens `Vorlagen`. Wenn du sie änderst, übernimmt Copy+ beim nächsten Kopieren den neuen Text.
+
+```xml
+<VARIABLE>Nenne drei Beispiele.</VARIABLE>
+```
+
+Füge den folgenden Block in eine andere Notiz ein. Wähle **⧉ Copy+** und füge das Ergebnis ein: `Nenne drei Beispiele.`
+
+```ce
+![Vorlagen<<VARIABLE>>]
+```
+
+Lege diese gleichwertigen Definitionen in getrennten Notizen an oder schließe den Abschnitt mit einer weiteren Überschrift derselben Ebene ab.
+
+```markdown
+## Anweisungen
+Antworte auf $1. Ton: ${2:sachlich}.
+```
+
+```xml
+<stil>Antworte auf $1. Ton: ${2:sachlich}.</stil>
+```
+
+### Variablen und Inline-Tags
+
+Tag-Selektoren funktionieren auch in einfachen Anführungszeichen und Inline-Code. Mit `\![<<sys:package>>]` bleibt der Ausdruck wörtlich erhalten.
+
+```md
+Paket `![<<sys:package>>]`, Notiz `![<<sys:note>>]`
+```
+
+[Variablen und Auswertungsregeln](SYSTEM-VARIABLES.md)
 
 ## Dein erster Prompt
 
 Speichere in einem Paket eine Anweisung wie „Fasse dich kurz“ in `Ton.md`. Schreibe <code>![Ton]</code> in einen Markdown-Block einer zweiten Notiz und klicke auf **Kopieren**. Beim Einfügen erscheint die Anweisung. Unter ⚙️ schließt **Gesamten Block kopieren** die Markdown-Markierungen ein. Standardmäßig wird der Inhalt kopiert.
 
-### Ein Paket wiederherstellen oder übertragen
+## Vorschau und Kopieren
 
-Wähle im Menü des Zielordners **Paket importieren…**. ZIP stellt Quellen, Anhänge und Beschreibung wieder her. JSON aus My Prompt oder Prolly erzeugt Notizen aus dem Prompt-Text. Beim Export aufgelöste Verweise bleiben Text. Der Import erstellt einen eigenen Ordner, etwa `Prompts (2)` bei gleichem Namen.
+⧉ kopiert den aufgelösten Text. 👁️ zeigt den Block oder öffnet eine verknüpfte Leseansicht der Notiz. ⚙️ öffnet die Einstellungen der Blocksprache oder der Notiz. Standardmäßig sind Blöcke ohne Sprache, Markdown, XML und CE ausgewählt.
 
-Öffne zum Exportieren das Menü des Paketstammordners. ZIP speichert eine bearbeitbare Kopie. My Prompt und Prolly speichern die aufgelösten Prompts.
+Oben in der Notiz erstellt und öffnet 🔒 eine neue Notiz im selben Ordner. Sie enthält aufgelöste Verweise im Text und in allen Codeblöcken. Eigenschaften und Original bleiben erhalten.
 
-### Ein Fragment auswählen
+Unter ⚙️ kannst du Formate entfernen oder am Listenende hinzufügen. Die Blockleiste hat standardmäßig 20 % Deckkraft. Über ⚙️ lässt sie sich anpassen. Beim Überfahren des Blocks wird sie vollständig sichtbar. 🗂️ Paket öffnet die Paketbeschreibung in einem Editor-Tab. Die Beschriftung lässt sich ebenfalls ausblenden. Bisherige Marker mit Unterstrich werden weiterhin erkannt.
 
-| Fragment | Mit Bezeichnung | Nur Inhalt |
-| --- | --- | --- |
-| Benannter Block | <code>![Config`api]</code> | <code>![Config``api]</code> |
-| Abschnitt | <code>![Report#Summary]</code> | <code>![Report##Summary]</code> |
-| XML-Tag | <code>![Style&lt;tone&gt;]</code> | <code>![Style&lt;&lt;tone&gt;&gt;]</code> |
-| Objektfeld | <code>![Config.json{host/port}]</code> | <code>![Config.json{{host/port}}]</code> |
-| YAML-Feld | <code>![Config.yaml.host/port]</code> | <code>![Config.yaml..host/port]</code> |
+⚙️ → `[name].perm.[date].v[version].md` → `test.perm.20261206.v1.md` Bisherige Marker mit Unterstrich werden weiterhin erkannt.
+
+## Argumente übergeben
+
+Beide Aufrufe liefern das folgende Ergebnis. `$1`–`$9` wählen ein Argument aus, `$*` verbindet alle Argumente und `${2:sachlich}` liefert einen Standardwert, wenn das zweite Argument fehlt oder leer ist. Setze Argumente mit Kommas in Anführungszeichen. Übergib Argumente ausdrücklich an verschachtelte Einbettungen.
+
+```ce
+![##Anweisungen(Deutsch)]
+![<<stil>>(Deutsch)]
+```
+
+```text
+Antworte auf Deutsch. Ton: sachlich.
+```
+
+`![Gemeinsam##Ton($1)]`
 
 ## Paketpfade, Codeblöcke und benannte Argumente
 
@@ -76,81 +134,15 @@ Schreibe eine der beiden Formen unter die Blöcke. Das optionale Präfix `.:` be
 
 Für einen Port unter `host` verwende `.host/port`. Der Selektor `.port` sucht auf der obersten Ebene.
 
-## Fragment definieren
+### Ein Fragment auswählen
 
-Speichere die gemeinsame Schlussanweisung mehrerer Prompts in einer Notiz namens `Vorlagen`. Wenn du sie änderst, übernimmt Copy+ beim nächsten Kopieren den neuen Text.
-
-```xml
-<VARIABLE>Nenne drei Beispiele.</VARIABLE>
-```
-
-Füge den folgenden Block in eine andere Notiz ein. Wähle **⧉ Copy+** und füge das Ergebnis ein: `Nenne drei Beispiele.`
-
-```ce
-![Vorlagen<<VARIABLE>>]
-```
-
-Lege diese gleichwertigen Definitionen in getrennten Notizen an oder schließe den Abschnitt mit einer weiteren Überschrift derselben Ebene ab.
-
-```markdown
-## Anweisungen
-Antworte auf $1. Ton: ${2:sachlich}.
-```
-
-```xml
-<stil>Antworte auf $1. Ton: ${2:sachlich}.</stil>
-```
-
-### Variablen und Inline-Tags
-
-Tag-Selektoren funktionieren auch in einfachen Anführungszeichen und Inline-Code. Mit `\![<<sys:package>>]` bleibt der Ausdruck wörtlich erhalten.
-
-```md
-Paket `![<<sys:package>>]`, Notiz `![<<sys:note>>]`
-```
-
-[Variablen und Auswertungsregeln](SYSTEM-VARIABLES.md)
-
-## Fragment einbetten
-
-Ein Doppelpunkt leitet ausschließlich einen Zeilenbereich ein. `![:3-8]` bezeichnet die Zeilen 3–8 der aktuellen Notiz.
-
-- `![Vorlagen]` — Ganze Notiz
-- `![Vorlagen:3-8]` — Zeilen einschließlich beider Grenzen
-- `![Vorlagen#Stil]` — Abschnitt mit Überschrift
-- `![Vorlagen##Stil]` — Abschnittsinhalt
-- `![Vorlagen##Kapitel#Stil]` — Inhalt des Unterabschnitts
-- `![Vorlagen<stil>]` — Element mit seinen Tags
-- `![Vorlagen<<stil>>]` — Inhalt des Elements
-- `![#Stil]` · `![##Stil]` — Lokaler Abschnitt
-- `![<stil>]` · `![<<stil>>]` — Lokales Tag
-
-🖍️ **Markieren** — Verweise in dieser Notiz: ①. Zitate dieser Notiz oder ihrer Teile: ②. In einer anderen Paketnotiz zitierte Definition · Markierung: aktuelle Notiz · Import aus einer anderen Paketnotiz.
-
-## Argumente übergeben
-
-Beide Aufrufe liefern das folgende Ergebnis. `$1`–`$9` wählen ein Argument aus, `$*` verbindet alle Argumente und `${2:sachlich}` liefert einen Standardwert, wenn das zweite Argument fehlt oder leer ist. Setze Argumente mit Kommas in Anführungszeichen. Übergib Argumente ausdrücklich an verschachtelte Einbettungen.
-
-```ce
-![##Anweisungen(Deutsch)]
-![<<stil>>(Deutsch)]
-```
-
-```text
-Antworte auf Deutsch. Ton: sachlich.
-```
-
-`![Gemeinsam##Ton($1)]`
-
-## Vorschau und Kopieren
-
-⧉ kopiert den aufgelösten Text. 👁️ zeigt den Block oder öffnet eine verknüpfte Leseansicht der Notiz. ⚙️ öffnet die Einstellungen der Blocksprache oder der Notiz. Standardmäßig sind Blöcke ohne Sprache, Markdown, XML und CE ausgewählt.
-
-Oben in der Notiz erstellt und öffnet 🔒 eine neue Notiz im selben Ordner. Sie enthält aufgelöste Verweise im Text und in allen Codeblöcken. Eigenschaften und Original bleiben erhalten.
-
-Unter ⚙️ kannst du Formate entfernen oder am Listenende hinzufügen. Die Blockleiste hat standardmäßig 20 % Deckkraft. Über ⚙️ lässt sie sich anpassen. Beim Überfahren des Blocks wird sie vollständig sichtbar. 🗂️ Paket öffnet die Paketbeschreibung in einem Editor-Tab. Die Beschriftung lässt sich ebenfalls ausblenden. Bisherige Marker mit Unterstrich werden weiterhin erkannt.
-
-⚙️ → `[name].perm.[date].v[version].md` → `test.perm.20261206.v1.md` Bisherige Marker mit Unterstrich werden weiterhin erkannt.
+| Fragment | Mit Bezeichnung | Nur Inhalt |
+| --- | --- | --- |
+| Benannter Block | <code>![Config`api]</code> | <code>![Config``api]</code> |
+| Abschnitt | <code>![Report#Summary]</code> | <code>![Report##Summary]</code> |
+| XML-Tag | <code>![Style&lt;tone&gt;]</code> | <code>![Style&lt;&lt;tone&gt;&gt;]</code> |
+| Objektfeld | <code>![Config.json{host/port}]</code> | <code>![Config.json{{host/port}}]</code> |
+| YAML-Feld | <code>![Config.yaml.host/port]</code> | <code>![Config.yaml..host/port]</code> |
 
 ## Suche auf ein Paket begrenzen
 
@@ -170,25 +162,11 @@ Prompts/
 
 Die nächstgelegene Markierungsdatei begrenzt die gesamte Auflösung. Kurznamen müssen eindeutig sein. Wähle bei Mehrdeutigkeit einen Pfad aus der Fehlermeldung. Pfade mit Schrägstrich beginnen an der Paketwurzel. Verschachtelte Pakete sind eigenständig. Verschiebe den Ordner zusammen mit seiner Markierung, damit Verweise erhalten bleiben.
 
-## Installation
+## Ein Paket wiederherstellen oder übertragen
 
-Lade `main.js`, `manifest.json` und `styles.css` aus dem [neuesten Release](../../releases/latest) herunter und kopiere sie nach `.obsidian/plugins/code-embed/` in deinem Vault. Aktiviere danach **Prompt Assembly** unter Einstellungen → Community-Plugins. Dieselben drei Dateien funktionieren unter Windows, macOS, Linux, iOS und Android; das Plugin ist nicht auf den Desktop beschränkt. Kopiere den Ordner auf dem Smartphone über deinen Synchronisierungsdienst oder die Dateien-App.
+Wähle im Menü des Zielordners **Paket importieren…**. ZIP stellt Quellen, Anhänge und Beschreibung wieder her. JSON aus My Prompt oder Prolly erzeugt Notizen aus dem Prompt-Text. Beim Export aufgelöste Verweise bleiben Text. Der Import erstellt einen eigenen Ordner, etwa `Prompts (2)` bei gleichem Namen.
 
-Release-Dateien ab Version 0.3.5 tragen GitHub-Build-Attestierungen. Zur Prüfung:
-
-```sh
-gh attestation verify main.js -R JavaMiner/prompt-assembly
-```
-
-Aus dem Quellcode bauen:
-
-```sh
-npm ci
-npm run build
-npm test
-```
-
-Kopiere anschließend `dist/{main.js,manifest.json,styles.css}` in denselben Ordner.
+Öffne zum Exportieren das Menü des Paketstammordners. ZIP speichert eine bearbeitbare Kopie. My Prompt und Prolly speichern die aufgelösten Prompts.
 
 ## Datenschutz
 
