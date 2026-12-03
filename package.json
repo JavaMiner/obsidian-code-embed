@@ -9,7 +9,8 @@
     "version:sync": "tsx scripts/version.ts",
     "validate": "tsx --test test/release-validation.test.ts",
     "format": "prettier --write --print-width 100 \"src/*.ts\" \"scripts/*.ts\" \"test/*.ts\"",
-    "lint": "eslint \"src/**/*.ts\" manifest.json package.json LICENSE --max-warnings 0"
+    "lint": "eslint \"src/**/*.ts\" manifest.json package.json LICENSE --max-warnings 0",
+    "coverage": "tsx scripts/build.ts --coverage && mcr -c coverage.config.cjs -- npm test"
   },
   "license": "Apache-2.0",
   "devDependencies": {
@@ -21,6 +22,7 @@
     "eslint": "^9.39.5",
     "eslint-plugin-obsidianmd": "^0.6.0",
     "jiti": "^2.7.0",
+    "monocart-coverage-reports": "^2.13.2",
     "obsidian": "^1.14.4",
     "prettier": "^3.10.1",
     "tsx": "^4.23.15",
