@@ -6,6 +6,32 @@
 
 **Code Embed zmienia nazwę na Prompt Assembly.** Jeśli wtyczka pochodzi z katalogu wtyczek społeczności, sprawdzaj aktualizacje w Obsidianie jak dotąd. Nowa nazwa pojawi się po zainstalowaniu wydania zawierającego tę zmianę. Identyfikator `code-embed` zostaje, więc zachowasz ustawienia i oznaczenia pakietów. Przy aktualizacji ręcznej skopiuj trzy [pliki wydania](../../releases/latest) do dotychczasowego folderu `.obsidian/plugins/code-embed/`.
 
+## Pierwszy prompt
+
+W pakiecie zapisz w notatce `Ton.md` jedno zdanie, np. „Pisz krótko”. W bloku Markdown drugiej notatki wpisz <code>![Ton]</code> i kliknij **Kopiuj**. Wklejony prompt zawiera to zdanie. W ⚙️ ustawienie **Kopiuj cały blok** dołącza znaczniki Markdown. Domyślnie kopiujesz samą treść.
+
+### Jedno pole z wybranego bloku
+
+W notatce `Config.md` zapisz poniższy blok.
+
+```yaml api
+host:
+  port: 443
+```
+
+| Zapis pełny | Skrót | Wynik |
+| --- | --- | --- |
+| <code>![Config`api&#124;.host/port]</code> | <code>![Config`api.host/port]</code> | `port: 443` |
+| <code>![Config`api&#124;..host/port]</code> | <code>![Config`api..host/port]</code> | `443` |
+
+Jeśli cały zapis po backticku jest nazwą istniejącego bloku, skrót wybiera ten blok. Pionowa kreska jednoznacznie oddziela nazwę od pola. W tej samej notatce możesz pominąć `Config`.
+
+### Przywróć lub przenieś pakiet
+
+W menu folderu docelowego wybierz **Importuj pakiet…**. ZIP odtwarza źródła, załączniki i opis. JSON My Prompt i Prolly tworzy notatki z tekstem promptów. Odwołania rozwinięte podczas eksportu pozostają tekstem. Import tworzy osobny folder, np. `Prompts (2)`, jeśli nazwa jest już zajęta.
+
+Aby wyeksportować pakiet, otwórz menu folderu głównego pakietu. Wybierz ZIP dla kopii do dalszej edycji albo My Prompt / Prolly dla rozwiniętych promptów.
+
 ## Eksport pakietu i dane strukturalne
 
 Od wersji **0.6.0** kliknij prawym przyciskiem folder oznaczony jako korzeń pakietu (na telefonie przytrzymaj folder). Wybierz **Eksportuj do ZIP** albo **Eksportuj do My Prompt**, a następnie kliknij nazwę pliku, aby go zapisać. ZIP zachowuje znacznik pakietu, oryginalne pliki, załączniki i ścieżki względne. JSON My Prompt zapisuje każdą notatkę Markdown jako osobny prompt z rozwiniętymi odnośnikami. Oba formaty pomijają pakiety zagnieżdżone. Zerwany odnośnik przerywa eksport JSON i wskazuje notatkę. Plik `.mp.prompt.json` wczytasz przez **Import → Local file** w [My Prompt](https://greasyfork.org/en/scripts/549921-my-prompt).
@@ -23,7 +49,7 @@ W bieżącej notatce selektor przeszukuje bloki JSON albo YAML w kolejności wys
 
 ### Jak łączyć odwołania
 
-Każde odwołanie wybiera jedno źródło i jeden rodzaj fragmentu. Źródłem może być bieżąca notatka, nazwa innej notatki albo ścieżka w pakiecie. Podwojenie znacznika wybiera samą treść.
+Odwołanie najpierw wskazuje źródło. Nazwany blok YAML pozwala ograniczyć wyszukiwanie pola do tego bloku. Źródłem może być bieżąca notatka, nazwa innej notatki albo ścieżka w pakiecie. Podwojenie znacznika wybiera samą treść.
 
 | Fragment | Całość | Sama treść lub wartość |
 | --- | --- | --- |
@@ -150,15 +176,15 @@ Odpowiedz po polsku. Ton: rzeczowy.
 
 Na górze notatki 🔒 tworzy w tym samym folderze nową notatkę i ją otwiera. Rozwija odwołania w tekście i we wszystkich blokach. Zachowuje właściwości notatki i przykłady poprzedzone ukośnikiem odwrotnym. Oryginał pozostaje do dalszej edycji.
 
-W ⚙️ możesz usunąć format lub dodać go na końcu listy. Pasek bloku ma domyślnie 20% krycia. Możesz to zmienić w ⚙️. Po najechaniu na blok pasek jest w pełni widoczny. 📝 Edytuj otwiera opis pakietu w karcie edytora. Przełącznik Etykiety obejmuje również ten przycisk. Wtyczka nadal rozpoznaje wcześniejsze znaczniki z podkreśleniem.
+W ⚙️ możesz usunąć format lub dodać go na końcu listy. Pasek bloku ma domyślnie 20% krycia. Możesz to zmienić w ⚙️. Po najechaniu na blok pasek jest w pełni widoczny. 🗂️ Pakiet otwiera opis pakietu w karcie edytora. Przełącznik Etykiety obejmuje również ten przycisk. Wtyczka nadal rozpoznaje wcześniejsze znaczniki z podkreśleniem.
 
 ⚙️ → `[name].perm.[date].v[version].md` → `test.perm.20261206.v1.md` Wtyczka nadal rozpoznaje wcześniejsze znaczniki z podkreśleniem.
 
 ## Ogranicz wyszukiwanie do pakietu
 
-Otwórz menu folderu prawym kliknięciem lub długim przytrzymaniem albo wybierz folder z palety poleceń. Przy zdejmowaniu oznaczenia potwierdź ścieżkę znacznika. Każdy oznaczony folder zawsze ma kolor i **📝 Edytuj**. Przełącznik pokazuje **+ Korzeń** przy pozostałych folderach. Domyślnie jest wyłączony.
+Otwórz menu folderu prawym kliknięciem lub długim przytrzymaniem albo wybierz folder z palety poleceń. Przy zdejmowaniu oznaczenia potwierdź ścieżkę znacznika. Każdy oznaczony folder zawsze ma kolor i **🗂️ Pakiet**. Przełącznik pokazuje **+ Korzeń** przy pozostałych folderach. Domyślnie jest wyłączony.
 
-**Pokaż akcje przy wszystkich folderach** — Wyświetla „+ Korzeń” przy nieoznaczonych folderach i „📝 Edytuj” przy wszystkich korzeniach.
+**Pokaż akcje przy wszystkich folderach** — Wyświetla „+ Korzeń” przy nieoznaczonych folderach i „🗂️ Pakiet” przy wszystkich korzeniach.
 
 Wtyczka używa języka interfejsu Obsidiana. W ustawieniach Prompt Assembly znajdziesz numer wersji, odnośnik do polskiego przewodnika i przycisk **Wybierz katalog pakietu**. Aby ręcznie oznaczyć katalog, utwórz w nim notatkę `.code-embed-root` (pełna nazwa pliku to `.code-embed-root.md`).
 

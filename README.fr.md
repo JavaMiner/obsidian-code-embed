@@ -6,6 +6,42 @@
 
 **Code Embed devient Prompt Assembly.** Si vous avez installé le module depuis le catalogue communautaire, recherchez les mises à jour comme auparavant. Le nouveau nom apparaîtra après installation de la version qui le contient. L’identifiant `code-embed` est conservé, ainsi que vos réglages et marqueurs de paquet. Pour une mise à jour manuelle, copiez les trois [fichiers de la version](../../releases/latest) dans le dossier existant `.obsidian/plugins/code-embed/`.
 
+## Votre premier prompt
+
+Dans un paquet, enregistrez une consigne comme « Soyez concis » dans `Ton.md`. Dans un bloc Markdown d’une autre note, saisissez <code>![Ton]</code> et cliquez sur **Copier**. Collez le texte pour retrouver la consigne. Dans ⚙️, **Copier le bloc entier** inclut les délimiteurs Markdown. Par défaut, seul le contenu est copié.
+
+### Lire un champ dans un bloc nommé
+
+Enregistrez ce bloc dans `Config.md`.
+
+```yaml api
+host:
+  port: 443
+```
+
+| Forme complète | Forme courte | Résultat |
+| --- | --- | --- |
+| <code>![Config`api&#124;.host/port]</code> | <code>![Config`api.host/port]</code> | `port: 443` |
+| <code>![Config`api&#124;..host/port]</code> | <code>![Config`api..host/port]</code> | `443` |
+
+Un nom de bloc exact est prioritaire sur la forme courte à point. La barre verticale sépare explicitement le nom du champ. Dans la même note, vous pouvez omettre `Config`.
+
+### Restaurer ou transférer un paquet
+
+Dans le menu du dossier de destination, choisissez **Importer un paquet…**. Le ZIP restaure les sources, les pièces jointes et la description. Le JSON My Prompt ou Prolly crée des notes à partir du texte des prompts. Les références développées à l’export restent du texte. L’import crée un dossier distinct, par exemple `Prompts (2)` si le nom existe déjà.
+
+Pour exporter, ouvrez le menu du dossier racine du paquet. ZIP conserve une copie modifiable. My Prompt et Prolly enregistrent les prompts développés.
+
+### Choisir un fragment
+
+| Fragment | Avec son libellé | Contenu seul |
+| --- | --- | --- |
+| Bloc nommé | <code>![Config`api]</code> | <code>![Config``api]</code> |
+| Section | <code>![Report#Summary]</code> | <code>![Report##Summary]</code> |
+| Balise XML | <code>![Style&lt;tone&gt;]</code> | <code>![Style&lt;&lt;tone&gt;&gt;]</code> |
+| Champ d’objet | <code>![Config.json{host/port}]</code> | <code>![Config.json{{host/port}}]</code> |
+| Champ YAML | <code>![Config.yaml.host/port]</code> | <code>![Config.yaml..host/port]</code> |
+
 ## Chemins de paquet, blocs et arguments nommés
 
 Les chemins partent du dossier de la note (./), du dossier parent (../) ou de la racine du paquet (/). Un accent grave inclut les délimiteurs, deux renvoient le contenu seul. Les blocs sont numérotés à partir de 1.
@@ -102,13 +138,13 @@ Répondez en français. Ton : direct.
 
 En haut de la note, 🔒 crée et ouvre une copie dans le même dossier, avec les références développées dans le texte et tous les blocs. Les propriétés et la note originale sont conservés.
 
-Dans ⚙️, supprimez un format ou ajoutez-en un en fin de liste. La barre du bloc a une opacité de 20 % au repos, réglable via ⚙️. Elle devient opaque au survol du bloc. 📝 Modifier ouvre la description du paquet dans un onglet de l’éditeur. Son libellé peut aussi être masqué. Les anciens marqueurs avec un tiret bas restent reconnus.
+Dans ⚙️, supprimez un format ou ajoutez-en un en fin de liste. La barre du bloc a une opacité de 20 % au repos, réglable via ⚙️. Elle devient opaque au survol du bloc. 🗂️ Paquet ouvre la description du paquet dans un onglet de l’éditeur. Son libellé peut aussi être masqué. Les anciens marqueurs avec un tiret bas restent reconnus.
 
 ⚙️ → `[name].perm.[date].v[version].md` → `test.perm.20261206.v1.md` Les anciens marqueurs avec un tiret bas restent reconnus.
 
 ## Limiter la recherche à un paquet
 
-Ouvrez le menu du dossier par clic droit ou appui long, ou choisissez un dossier dans la palette de commandes. Confirmez le chemin du marqueur avant de le retirer. Chaque dossier marqué affiche sa couleur et **📝 Modifier**. Activez **Afficher les actions sur tous les dossiers** pour afficher aussi **+ Racine** sur les dossiers sans marqueur. Cette option est désactivée par défaut.
+Ouvrez le menu du dossier par clic droit ou appui long, ou choisissez un dossier dans la palette de commandes. Confirmez le chemin du marqueur avant de le retirer. Chaque dossier marqué affiche sa couleur et **🗂️ Paquet**. Activez **Afficher les actions sur tous les dossiers** pour afficher aussi **+ Racine** sur les dossiers sans marqueur. Cette option est désactivée par défaut.
 
 Prompt Assembly utilise la langue de l’interface d’Obsidian. Ses réglages affichent la version installée, un lien vers le guide français et **Choisir le dossier du paquet**. Pour marquer un dossier manuellement, créez-y une note `.code-embed-root` (fichier `.code-embed-root.md`).
 

@@ -1,4 +1,4 @@
-import { dataSelector, selectData } from "./data-selector";
+import { dataSelector, selectedData } from "./data-selector";
 import { canonicalReferences, findFences } from "./action-markdown";
 import { CE_LOCALES, t } from "./locale";
 
@@ -86,7 +86,7 @@ export function fenceAware(lines: string[]) {
 
 export function parseRef(ref: string) {
   let source = ref.trim();
-  const data = dataSelector(source);
+  const data = source.includes("`") ? undefined : dataSelector(source);
   if (data) return { name: data.name || ".", range: data.range, args: null, heading: false };
   let args: string[] | null = null;
   const call = /^([^:#<`()]+)\(([^()]*=[^()]*)\)$/.exec(source);
@@ -266,7 +266,8 @@ function sliceTag(text: string, tag: string, inner: boolean) {
 
 export function slice(text: string, range: string) {
   if (!range) return stripFrontmatter(text);
-  if (dataSelector(range)) return selectData(text, range).text;
+  const data = selectedData(text, range);
+  if (data) return data.text;
   let m;
   if ((m = /^(<<?)([\w:.-]+)>>?$/.exec(range))) return sliceTag(text, m[2], m[1] === "<<");
   const lines = fragmentLines(text, range);
@@ -280,8 +281,9 @@ export function fragmentLines(text: string, range: string) {
       start: countNewlines(text.slice(0, text.length - stripFrontmatter(text).length)),
       end: text.split("\n").length,
     };
-  if (dataSelector(range)) {
-    const { from, to } = selectData(text, range);
+  const data = selectedData(text, range);
+  if (data) {
+    const { from, to } = data;
     return { start: countNewlines(text.slice(0, from)), end: countNewlines(text.slice(0, to)) + 1 };
   }
   if (range.startsWith("`")) {

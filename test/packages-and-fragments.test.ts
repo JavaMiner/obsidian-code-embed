@@ -735,3 +735,53 @@ test("Prolly Library groups expanded prompts and preserves identity across expor
     data.prompts.map((p) => p.id),
   );
 });
+
+test("named YAML fields select one block and preserve dotted block names", async () => {
+  const { plugin } = fixture({
+    "P/.code-embed-root.md": "",
+    "P/Prompt.md": "",
+    "P/Config.md":
+      "~~~yaml other\nport: 80\n~~~\n~~~yaml api\nport: 443\n~~~\n~~~md api.port\nexample\n~~~",
+  });
+  const expand = (ref: string) => plugin.expand("![" + ref + "]", "P/Prompt.md");
+  assert.equal(await expand("Config\x60api.port"), "~~~md api.port\nexample\n~~~");
+  assert.equal(await expand("Config\x60api|.port"), "port: 443");
+  assert.equal(await expand("Config\x60api..port"), "443");
+  assert.equal(await expand("Config\x60other.port"), "port: 80");
+});
+
+test("source ZIP and both JSON exports import nested prompt paths", async () => {
+  const { plugin, files } = fixture({
+    "P/.code-embed-root.md": "description",
+    "P/A/B.md": "![Shared]",
+    "P/Shared.md": "instruction",
+  });
+  Object.assign(ctx, { Blob, TextEncoder, TextDecoder, crypto: globalThis.crypto });
+  plugin.app.vault.getName = () => "Vault";
+  plugin.app.vault.read = async (f) => files.find((file) => file.path === f.path)!.body;
+  plugin.app.vault.readBinary = async (f) =>
+    new TextEncoder().encode(await plugin.app.vault.read(f)).buffer;
+  plugin.app.vault.adapter = hostFixture({
+    readBinary: async () => new TextEncoder().encode("description").buffer,
+  });
+  for (const [format, filename] of [
+    ["zip", "P.zip"],
+    ["json", "P.mp.prompt.json"],
+    ["prolly", "P.prolly.json"],
+  ] as const) {
+    const blob = await plugin.actions.exportPackage("P", format);
+    const entries = ctx.importEntries(new Uint8Array(await blob.arrayBuffer()), filename) as Map<
+      string,
+      Uint8Array
+    >;
+    assert.equal(
+      new TextDecoder().decode(entries.get("A/B.md")),
+      format === "zip" ? "![Shared]" : "instruction",
+    );
+    assert.ok(entries.has(".code-embed-root.md"));
+  }
+  for (const title of ["../escape", "/absolute", "A/../B", ".code-embed-root"]) {
+    const json = JSON.stringify([{ title, text: "example" }]);
+    assert.throws(() => ctx.importEntries(new TextEncoder().encode(json), "P.json"));
+  }
+});

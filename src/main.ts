@@ -1,3 +1,4 @@
+import { importPackage } from "./package-import";
 import { exportFormats } from "./package-export";
 import { fragmentOffsets } from "./block-usage";
 import {
@@ -219,8 +220,7 @@ class CodeEmbedPlugin extends Plugin {
           new Notice(t("notInBlock"));
           return;
         }
-        const body = source.slice(fence.bodyStart, fence.bodyEnd).replace(/\r?\n$/, "");
-        await this.actions.copyBlock(body, view.file?.path ?? "", source);
+        await this.actions.copyBlock(source, fence, view.file?.path ?? "", source);
         new Notice(t("blockCopied"));
       },
     });
@@ -767,6 +767,27 @@ class CodeEmbedPlugin extends Plugin {
     const addFolderAction = (menu: Menu, folder: TAbstractFile) => {
       if (!isVaultFolder(folder) || populatedMenus.has(menu)) return;
       populatedMenus.add(menu);
+      menu.addItem((item) =>
+        item
+          .setTitle(t("importPackage"))
+          .setIcon("folder-input")
+          .onClick(() => {
+            const input = createEl("input");
+            input.type = "file";
+            input.accept = ".zip,.json";
+            input.onchange = () => {
+              const file = input.files?.[0];
+              if (file)
+                void importPackage(this.app, file, folder.path)
+                  .then(async (path) => {
+                    await this.scanHiddenRoots();
+                    new Notice(t("packageImported") + " · " + path);
+                  })
+                  .catch((error: unknown) => new Notice(String(error)));
+            };
+            input.click();
+          }),
+      );
       if (this.isPackageFolder(folder)) {
         const root = folder.path === "/" ? "" : folder.path;
         for (const format of ["zip", "json", "prolly"] as const) {
@@ -882,16 +903,16 @@ class CodeEmbedPlugin extends Plugin {
       });
     }
     button.dataset.folderPath = folder.path;
-    const label = marked ? t("editDescription") : t("rootSet").replace(/^\+\s*/, "");
+    const label = marked ? t("packageLabel") : t("rootSet").replace(/^\+\s*/, "");
     if (button.dataset.label !== label || button.dataset.marked !== String(marked)) {
       button.replaceChildren();
-      button.createSpan({ text: marked ? "📝" : "+", attr: { "aria-hidden": "true" } });
+      button.createSpan({ text: marked ? "🗂️" : "+", attr: { "aria-hidden": "true" } });
       button.createSpan({ cls: "ce-action-label", text: label });
       button.dataset.label = label;
       button.dataset.marked = String(marked);
     }
     button.title = marked
-      ? t("editDescription") + " · " + this.packageMarker(folder.path)
+      ? t("packageLabel") + " · " + this.packageMarker(folder.path)
       : t("markFolder");
     button.setAttribute("aria-label", button.title + " — " + folder.path);
   }
@@ -1994,7 +2015,25 @@ class CodeEmbedPlugin extends Plugin {
         const bar = actionBar(pre, "ce-bar", async (action) => {
           if (action === "actionSettings") return this.openActionSettings(kind);
           if (action === "view") return togglePreview();
-          if (action === "copy") return this.actions.copyBlock(raw.replace(/\r?\n$/, ""), path);
+          if (action === "copy") {
+            const section = ctx.getSectionInfo?.(pre);
+            if (section) {
+              const lines = section.text.split("\n");
+              const source =
+                lines.length > section.lineEnd
+                  ? lines.slice(section.lineStart, section.lineEnd + 1).join("\n")
+                  : section.text;
+              const fence = findFences(source).find(
+                (candidate) =>
+                  blockKind(candidate.language) === kind &&
+                  source.slice(candidate.bodyStart, candidate.bodyEnd).replace(/\r\n/g, "\n") ===
+                    raw.replace(/\r\n/g, "\n"),
+              );
+              if (fence) return this.actions.copyBlock(source, fence, path);
+            }
+            const source = this.codeFence(raw, lang);
+            return this.actions.copyBlock(source, findFences(source)[0], path);
+          }
         });
         pre.prepend(bar);
       }

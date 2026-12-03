@@ -6,6 +6,42 @@
 
 **Code Embed heet voortaan Prompt Assembly.** Heb je de plug-in via de communitycatalogus geïnstalleerd, zoek daar dan zoals gewoonlijk naar updates. De nieuwe naam verschijnt zodra je de versie met de naamswijziging installeert. De ID `code-embed` blijft behouden, samen met je instellingen en pakketmarkeringen. Kopieer bij een handmatige update de drie [releasebestanden](../../releases/latest) naar de bestaande map `.obsidian/plugins/code-embed/`.
 
+## Je eerste prompt
+
+Sla in een pakket één instructie op in `Ton.md`, bijvoorbeeld ‘Schrijf bondig’. Typ <code>![Ton]</code> in een Markdown-blok in een andere notitie en kies **Kopiëren**. Plak de tekst om de instructie te zien. Met **Het hele blok kopiëren** onder ⚙️ neem je de Markdown-markeringen mee. Standaard kopieer je de inhoud.
+
+### Eén veld uit een benoemd blok lezen
+
+Sla dit blok op in `Config.md`.
+
+```yaml api
+host:
+  port: 443
+```
+
+| Volledige vorm | Korte vorm | Resultaat |
+| --- | --- | --- |
+| <code>![Config`api&#124;.host/port]</code> | <code>![Config`api.host/port]</code> | `port: 443` |
+| <code>![Config`api&#124;..host/port]</code> | <code>![Config`api..host/port]</code> | `443` |
+
+Een exacte bloknaam heeft voorrang op de korte vorm met een punt. De verticale streep scheidt de bloknaam expliciet van het veld. In dezelfde notitie kun je `Config` weglaten.
+
+### Een pakket herstellen of overzetten
+
+Kies **Pakket importeren…** in het menu van de doelmap. ZIP herstelt bronbestanden, bijlagen en de beschrijving. JSON van My Prompt en Prolly maakt notities van de prompttekst. Verwijzingen die bij de export zijn uitgewerkt blijven tekst. De import maakt een aparte map, bijvoorbeeld `Prompts (2)` als de naam al bestaat.
+
+Open voor de export het menu van de hoofdmap van het pakket. ZIP bewaart een bewerkbare kopie. My Prompt en Prolly bewaren de uitgewerkte prompts.
+
+### Een fragment kiezen
+
+| Fragment | Met aanduiding | Alleen inhoud |
+| --- | --- | --- |
+| Benoemd blok | <code>![Config`api]</code> | <code>![Config``api]</code> |
+| Sectie | <code>![Report#Summary]</code> | <code>![Report##Summary]</code> |
+| XML-tag | <code>![Style&lt;tone&gt;]</code> | <code>![Style&lt;&lt;tone&gt;&gt;]</code> |
+| Objectveld | <code>![Config.json{host/port}]</code> | <code>![Config.json{{host/port}}]</code> |
+| YAML-veld | <code>![Config.yaml.host/port]</code> | <code>![Config.yaml..host/port]</code> |
+
 ## Pakketpaden, codeblokken en benoemde argumenten
 
 Paden beginnen in de map van de notitie (./), de bovenliggende map (../) of de hoofdmap van het pakket (/). Eén backtick neemt de begrenzing mee, twee geven alleen de inhoud. De nummering begint bij 1.
@@ -102,15 +138,15 @@ Antwoord in het Nederlands. Toon: direct.
 
 Bovenaan de notitie maakt en opent 🔒 een kopie in dezelfde map met uitgewerkte verwijzingen in de tekst en alle blokken. Eigenschappen en de oorspronkelijke notitie blijven behouden.
 
-In ⚙️ kun je een formaat verwijderen of onderaan toevoegen. De blokwerkbalk is standaard 20% dekkend. Pas dit aan via ⚙️. Binnen het blok wordt de balk volledig zichtbaar onder de aanwijzer. 📝 Bewerken opent de pakketbeschrijving in een editortabblad. Ook dit label kan worden verborgen. Bestaande markeringen met een onderstrepingsteken blijven werken.
+In ⚙️ kun je een formaat verwijderen of onderaan toevoegen. De blokwerkbalk is standaard 20% dekkend. Pas dit aan via ⚙️. Binnen het blok wordt de balk volledig zichtbaar onder de aanwijzer. 🗂️ Pakket opent de pakketbeschrijving in een editortabblad. Ook dit label kan worden verborgen. Bestaande markeringen met een onderstrepingsteken blijven werken.
 
 ⚙️ → `[name].perm.[date].v[version].md` → `test.perm.20261206.v1.md` Bestaande markeringen met een onderstrepingsteken blijven werken.
 
 ## Zoeken binnen een pakket
 
-Open het mapmenu met een rechtermuisklik of door de map ingedrukt te houden. Je kunt ook een map kiezen via het opdrachtenpalet. Bevestig het pad van de markering voordat je die verwijdert. Elke gemarkeerde map toont haar kleur en **📝 Bewerken**. De standaard uitgeschakelde optie toont **+ Hoofdmap** bij de overige mappen.
+Open het mapmenu met een rechtermuisklik of door de map ingedrukt te houden. Je kunt ook een map kiezen via het opdrachtenpalet. Bevestig het pad van de markering voordat je die verwijdert. Elke gemarkeerde map toont haar kleur en **🗂️ Pakket**. De standaard uitgeschakelde optie toont **+ Hoofdmap** bij de overige mappen.
 
-**Acties bij alle mappen tonen** — Toont ‘+ Hoofdmap’ bij ongemarkeerde mappen en ‘📝 Bewerken’ bij elke hoofdmap van een pakket.
+**Acties bij alle mappen tonen** — Toont ‘+ Hoofdmap’ bij ongemarkeerde mappen en ‘🗂️ Pakket’ bij elke hoofdmap van een pakket.
 
 Prompt Assembly volgt de interfacetaal van Obsidian. In de instellingen staan de geïnstalleerde versie, een link naar de Nederlandse handleiding en **Pakketmap kiezen**. Maak voor handmatige markering in de map de notitie `.code-embed-root` (bestandsnaam `.code-embed-root.md`).
 

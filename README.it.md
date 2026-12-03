@@ -6,6 +6,42 @@
 
 **Code Embed cambia nome in Prompt Assembly.** Se hai installato il plugin dal catalogo della community, cerca gli aggiornamenti come al solito. Il nuovo nome apparirà quando installerai la versione che include la modifica. L’identificatore `code-embed` resta lo stesso e conservi le impostazioni e i marcatori dei pacchetti. Per aggiornare manualmente, copia i tre [file della versione](../../releases/latest) nella cartella esistente `.obsidian/plugins/code-embed/`.
 
+## Il tuo primo prompt
+
+In un pacchetto salva in `Ton.md` una frase come «Scrivi in modo conciso». In un blocco Markdown di un’altra nota digita <code>![Ton]</code> e scegli **Copia**. Incolla per vedere la frase. In ⚙️, **Copia l’intero blocco** include i delimitatori Markdown. Per impostazione predefinita viene copiato il contenuto.
+
+### Leggere un campo di un blocco con nome
+
+Salva questo blocco in `Config.md`.
+
+```yaml api
+host:
+  port: 443
+```
+
+| Forma completa | Forma breve | Risultato |
+| --- | --- | --- |
+| <code>![Config`api&#124;.host/port]</code> | <code>![Config`api.host/port]</code> | `port: 443` |
+| <code>![Config`api&#124;..host/port]</code> | <code>![Config`api..host/port]</code> | `443` |
+
+Il nome esatto di un blocco ha la precedenza sulla forma breve con il punto. La barra verticale separa esplicitamente il nome dal campo. Nella stessa nota puoi omettere `Config`.
+
+### Ripristinare o trasferire un pacchetto
+
+Nel menu della cartella di destinazione scegli **Importa pacchetto…**. ZIP ripristina sorgenti, allegati e descrizione. I JSON di My Prompt e Prolly creano note dal testo dei prompt. I riferimenti espansi durante l’esportazione rimangono testo. L’importazione crea una cartella separata, ad esempio `Prompts (2)` se il nome esiste già.
+
+Per esportare, apri il menu della cartella radice del pacchetto. ZIP salva una copia modificabile. My Prompt e Prolly salvano i prompt espansi.
+
+### Scegliere un frammento
+
+| Frammento | Con etichetta | Solo contenuto |
+| --- | --- | --- |
+| Blocco con nome | <code>![Config`api]</code> | <code>![Config``api]</code> |
+| Sezione | <code>![Report#Summary]</code> | <code>![Report##Summary]</code> |
+| Tag XML | <code>![Style&lt;tone&gt;]</code> | <code>![Style&lt;&lt;tone&gt;&gt;]</code> |
+| Campo di un oggetto | <code>![Config.json{host/port}]</code> | <code>![Config.json{{host/port}}]</code> |
+| Campo YAML | <code>![Config.yaml.host/port]</code> | <code>![Config.yaml..host/port]</code> |
+
 ## Percorsi del pacchetto, blocchi e argomenti con nome
 
 I percorsi partono dalla cartella della nota (./), dalla cartella superiore (../) o dalla radice del pacchetto (/). Un accento grave include i delimitatori, due restituiscono solo il contenuto. La numerazione parte da 1.
@@ -102,15 +138,15 @@ Rispondi in italiano. Tono: diretto.
 
 In cima alla nota, 🔒 crea e apre una copia nella stessa cartella con i riferimenti espansi nel testo e in tutti i blocchi. Conserva le proprietà e la nota originale.
 
-In ⚙️ puoi eliminare un formato o aggiungerne uno in fondo alla lista. La barra del blocco ha un’opacità iniziale del 20 %, regolabile da ⚙️. Diventa opaca al passaggio del puntatore sul blocco. 📝 Modifica apre la descrizione del pacchetto in una scheda dell’editor. Anche questa etichetta può essere nascosta. I marcatori precedenti con trattino basso restano validi.
+In ⚙️ puoi eliminare un formato o aggiungerne uno in fondo alla lista. La barra del blocco ha un’opacità iniziale del 20 %, regolabile da ⚙️. Diventa opaca al passaggio del puntatore sul blocco. 🗂️ Pacchetto apre la descrizione del pacchetto in una scheda dell’editor. Anche questa etichetta può essere nascosta. I marcatori precedenti con trattino basso restano validi.
 
 ⚙️ → `[name].perm.[date].v[version].md` → `test.perm.20261206.v1.md` I marcatori precedenti con trattino basso restano validi.
 
 ## Limitare la ricerca a un pacchetto
 
-Apri il menu della cartella con un clic destro o una pressione prolungata, oppure scegli una cartella dalla tavolozza dei comandi. Conferma il percorso del marcatore prima di rimuoverlo. Ogni cartella contrassegnata mostra il suo colore e **📝 Modifica**. L’opzione, disattivata per impostazione predefinita, mostra **+ Radice** sulle altre cartelle.
+Apri il menu della cartella con un clic destro o una pressione prolungata, oppure scegli una cartella dalla tavolozza dei comandi. Conferma il percorso del marcatore prima di rimuoverlo. Ogni cartella contrassegnata mostra il suo colore e **🗂️ Pacchetto**. L’opzione, disattivata per impostazione predefinita, mostra **+ Radice** sulle altre cartelle.
 
-**Mostra le azioni su tutte le cartelle** — Mostra «+ Radice» sulle cartelle senza marcatore e «📝 Modifica» su tutte le radici dei pacchetti.
+**Mostra le azioni su tutte le cartelle** — Mostra «+ Radice» sulle cartelle senza marcatore e «🗂️ Pacchetto» su tutte le radici dei pacchetti.
 
 Prompt Assembly usa la lingua dell’interfaccia di Obsidian. Le impostazioni mostrano la versione installata, il collegamento alla guida italiana e **Scegli la cartella del pacchetto**. Per contrassegnare una cartella manualmente, crea al suo interno una nota `.code-embed-root` (file `.code-embed-root.md`).
 

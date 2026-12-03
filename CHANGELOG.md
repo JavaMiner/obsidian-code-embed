@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.8.0
+
+- Restore source ZIP packages and import My Prompt or Prolly JSON into a new package folder.
+- Read a YAML key or value from a named block, including nested fields and explicit selectors for dotted block names.
+- Open the package description with the Package button. Optionally copy blocks with their Markdown fences.
+- Add worked examples to all seven guides.
+
 ## 0.7.0
 
 - Export expanded prompts into Prolly Library folders from the package root context menu.

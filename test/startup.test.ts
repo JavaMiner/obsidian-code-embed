@@ -106,6 +106,25 @@ for (const path of ["dist/main.js"]) {
   }
 }
 
+test("copy-expanded respects the whole-block setting and preserves the fence header", async () => {
+  const { plugin, commands, context } = loadPlugin("dist/main.js", "en");
+  await plugin.onload();
+  let copied = "";
+  context.navigator.clipboard = {
+    writeText: (text: string) => {
+      copied = text;
+    },
+  };
+  const block = "~~~~md Named block\r\nalpha\r\n\r\n~~~~~";
+  const editor = { getValue: () => block, getCursor: () => ({}), posToOffset: () => 0 };
+  const copy = () => commands.get("copy-expanded").editorCallback(editor, {});
+  await copy();
+  assert.equal(copied, "alpha\r\n");
+  plugin.settings.copyWholeBlock = true;
+  await copy();
+  assert.equal(copied, block);
+});
+
 test("all bundled languages define the English translation keys", () => {
   const { context } = loadPlugin("dist/main.js", "en");
   const languages = vm.runInNewContext("CE_LOCALES", context);
@@ -198,7 +217,7 @@ test("the hidden root opens in one editor tab and indexed markers open in source
   assert.equal(mode, "source");
 });
 
-test("an explorer row left over from an upgrade opens Edit with a single click", async () => {
+test("an explorer row left over from an upgrade opens the package description with a single click", async () => {
   const { plugin } = loadPlugin("dist/main.js", "pl");
   const folder = hostFixture<TFolder>({ path: "Prompts", children: [] });
   const buttons = new Map<string, ReturnType<typeof folderButton>>();
@@ -232,7 +251,7 @@ test("an explorer row left over from an upgrade opens Edit with a single click",
   };
   plugin.decorateFolder(row, folder);
   assert.deepEqual([...buttons.keys()], [".ce-folder-action"]);
-  assert.equal(buttons.get(".ce-folder-action")?.dataset.label, "Edytuj");
+  assert.equal(buttons.get(".ce-folder-action")?.dataset.label, "Pakiet");
   handlers.get("click")!(new Event("click"));
   assert.equal(opened, folder.path);
 });
@@ -309,7 +328,7 @@ test("marked folders stay visible across note switches and only unmarked actions
       roots,
     );
     for (const row of rows.filter((row) => row.querySelector()))
-      assert.equal(row.querySelector()!.textContent, "📝 Edytuj");
+      assert.equal(row.querySelector()!.textContent, "🗂️ Pakiet");
   }
   check("Prompts/Nested/Note.md");
   check("Prompts/Note.md");
@@ -335,7 +354,7 @@ test("marked folders stay visible across note switches and only unmarked actions
   assert.ok(rows.every((row) => row.classes.has("ce-folder-with-action")));
   assert.deepEqual(
     rows.map((row) => row.querySelector()!.textContent),
-    ["📝 Edytuj", "📝 Edytuj", "📝 Edytuj", "+ Korzeń"],
+    ["🗂️ Pakiet", "🗂️ Pakiet", "🗂️ Pakiet", "+ Korzeń"],
   );
   assert.deepEqual(
     rows.filter((row) => row.classes.has("ce-package-folder")).map((row) => row.folder.path),
@@ -378,7 +397,7 @@ test("app language determines folder labels for every documented locale", () => 
     plugin.app.vault.getAbstractFileByPath = () => null;
     plugin.decorateFolder(hostFixture<HTMLElement>(row), hostFixture<TFolder>(folder));
     assert.equal(labels.rootSet, "+ " + root);
-    assert.equal(button.textContent, "📝 " + labels.editDescription);
+    assert.equal(button.textContent, "🗂️ " + labels.packageLabel);
     assert.ok(guide.includes(button.textContent));
     assert.ok(button.title.includes(folder.path + "/.code-embed-root.md"));
     assert.equal(button.attributes.get("aria-label"), button.title + " — " + folder.path);
@@ -440,14 +459,15 @@ test("single-folder context menus support both explorer events and add one worki
   assert.equal(titles.length, 0);
   events.get("files-menu")(menu, [folder]);
   events.get("file-menu")(menu, folder);
-  assert.deepEqual(titles, ["Ustaw katalog jako korzeń Prompt Assembly"]);
+  assert.deepEqual(titles, ["Importuj pakiet…", "Ustaw katalog jako korzeń Prompt Assembly"]);
   await menu.click();
   const description = paths.get("Prompts/.code-embed-root.md").content;
   assert.ok(description.startsWith("# Pakiet `![<<sys:package>>]`\n\n```md\n"));
   assert.ok(description.includes("pakietu `![<<sys:package>>]`"));
   const markedMenu = { ...menu };
   events.get("file-menu")(markedMenu, folder);
-  assert.deepEqual(titles.slice(1), [
+  assert.deepEqual(titles.slice(2), [
+    "Importuj pakiet…",
     "Eksportuj do ZIP",
     "Eksportuj do My Prompt",
     "Eksportuj do Prolly",
