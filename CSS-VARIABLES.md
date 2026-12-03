@@ -32,50 +32,16 @@ Enable advanced appearance to adjust these values. The three toolbar spacing fie
 | `--ce-mobile-gap` | Gap between buttons on phones | `--size-2-2` |
 | `--ce-mobile-top` | Extra top offset of the note actions on phones, added to the safe area and the header | `0px` |
 
-# Zmienne CSS (po polsku)
+## Mobile toolbar offsets
 
-Prompt Assembly stylizuje się w `styles.css`. Poniższe zmienne można nadpisać w snippecie CSS (`body { --ce-indent: 2em; }`) albo, dla wartości oznaczonych jako ustawienia, w **Ustawienia → Prompt Assembly → Zaawansowany wygląd**. Wartość z ustawień ma pierwszeństwo przed snippetem. Przycisk Przywróć przywraca wartości domyślne arkusza.
+Use `--ce-mobile-top` to move the note toolbar and `--ce-mobile-block-top` to move the code block toolbar in editing and reading views. Both settings accept offsets from −64 to +64 px. For example, enter `-16` to move a toolbar up by 16 px or `+16` to move it down. Enter 0 to restore the default position. Press Enter or tap outside the field to apply the change.
 
-## Ustawiane z ustawień
+### Mobile toolbar buttons
 
-| Zmienna | Znaczenie | Domyślnie |
+| Variable | Meaning | Settings range |
 |---|---|---|
-| `--ce-block-opacity` | Przezroczystość paska bloku w spoczynku | `.2` |
-| `--ce-panel-max` | Maksymalna wysokość przewijanych sekcji w panelach bocznych | `55vh` |
-| `--ce-package-color` | Kolor oznaczenia katalogu pakietu | `#498b78` |
-| `--ce-widget-border`, `--ce-widget-bg` | Ramka i tło rozwiniętego odwołania w edytorze | z motywu |
-| `--ce-err-border`, `--ce-err-bg`, `--ce-err-text` | Ramka, tło i tekst błędów | tekst: `--text-error` |
-| `--ce-tag`, `--ce-import` | Kolory tagów i importów w drzewie View | z motywu |
-| `--ce-chip` | Kolor znaczników linii (np. L12) w panelach bocznych | z motywu |
+| `--ce-mobile-button-height` | Minimum button height | 1–64 px |
+| `--ce-mobile-button-padding-x` | Horizontal padding inside each button | 1–24 px |
+| `--ce-mobile-note-bottom` | Space below the note toolbar | 1–48 px |
 
-## Zaawansowany wygląd
-
-Odstępy nad paskiem bloku, pod nim i nad paskiem notatki można ustawić w zakresie 0–120 px. Domyślnie wynoszą 4 px.
-
-| Zmienna | Znaczenie | Domyślnie |
-|---|---|---|
-| `--ce-block-top` | Odstęp nad paskiem bloku podczas edycji i odczytu | `4px` |
-| `--ce-block-content-gap` | Odstęp między paskiem a pierwszym wierszem kodu | `4px` |
-| `--ce-note-top` | Odstęp nad paskiem notatki | `4px` |
-| `--ce-mobile-block-top` | Dodatkowe przesunięcie paska bloku na telefonie | `0px` |
-| `--ce-gutter` | Odstęp paska od przycisku kopiowania Obsidiana | `max(44px, 3em)` |
-| `--ce-action-font` | Rozmiar czcionki przycisków paska | `--font-ui-smaller` |
-| `--ce-action-gap` | Odstęp między przyciskami paska | `.3em` (blok), `.35em` (notatka) |
-| `--ce-indent` | Wcięcie zagnieżdżonych fragmentów | `1em` |
-| `--ce-touch` | Minimalny cel dotyku przycisku akcji przy folderze na telefonie | `44px` |
-| `--ce-mobile-gap` | Odstęp między przyciskami na telefonie | `--size-2-2` |
-| `--ce-mobile-top` | Dodatkowe odsunięcie od góry paska akcji notatki na telefonie, ponad bezpieczny obszar i nagłówek | `0px` |
-
-## Pionowe przesunięcie pasków na urządzeniach mobilnych / Mobile toolbar offsets
-
-`--ce-mobile-top` — górny pasek notatki / note toolbar. `--ce-mobile-block-top` — pasek bloku kodu w edytorze i widoku czytania / code-block toolbar in editor and reading view. Zakres / range: −64…64 px; −16 przesuwa w górę / moves up, +16 w dół / moves down, 0 przywraca domyślne położenie / restores default.
-
-W ustawieniach wpisz `-16` lub `+16` i naciśnij Enter albo stuknij poza polem. / In settings, type `-16` or `+16` and press Enter or tap outside the field.
-
-### Przyciski mobilne / Mobile toolbar buttons
-
-- `--ce-mobile-button-height`: minimalna wysokość / minimum height (1–64 px).
-- `--ce-mobile-button-padding-x`: odstęp wewnętrzny po bokach / inline padding (1–24 px).
-- `--ce-mobile-note-bottom`: odstęp pod paskiem notatki / space below the note toolbar (1–48 px).
-
-W polach wpisz 0, aby przywrócić domyślną wartość. / Enter 0 in the fields to restore the default.
+Enter 0 in any of these fields to restore its default.
